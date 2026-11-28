@@ -81,7 +81,7 @@
 //     refines:         the key of the record this one specialises, on the
 //                        same level (optional, see above)
 //     kind:            what the record is, by level (a refinement inherits it).
-//                        Material: oxide | mixed oxide | halide, for a
+//                        Material: oxide | mixed oxide | halide | nitride, for a
 //                        compound; a composite has none.
 //                        Site: metal (a zero-valent metal atom) |
 //                        atom (a zero-valent non-metal, Si⁰) | cation |
@@ -1156,6 +1156,206 @@
         "cs_1p"
       ],
       "note": "ZSM-5 exchanged with Cs⁺, the largest and least polarising of the alkali cations. A refinement of ZSM-5 by its counter-cation, so a search for ZSM-5 finds it."
+    },
+    "ti_3p": {
+      "label": "Ti³⁺",
+      "level": "site",
+      "kind": "cation",
+      "element": "Ti",
+      "oxidation_state": 3,
+      "note": "Reduced titanium in TiO₂, the site of the CO band near 2114 cm⁻¹ that Borges Ordoño and Urakawa assign to CO on Ti³⁺ under UV."
+    },
+    "re_0": {
+      "label": "Re⁰",
+      "level": "site",
+      "kind": "metal",
+      "element": "Re",
+      "oxidation_state": 0
+    },
+    "re_tio2": {
+      "label": "Re/TiO₂",
+      "level": "material",
+      "parts": [
+        "re_0",
+        "tio2"
+      ],
+      "note": "3 wt% Re on TiO₂ (Phongprueksathat 2023), pre-reduced. After reduction the Re is mostly single atoms and sub-nanoclusters and partly oxidised (ReOₓ); listed with Re⁰ only so the element is carried, the paper giving no single oxidation state for the working sites."
+    },
+    "pt_tio2": {
+      "label": "Pt/TiO₂",
+      "level": "material",
+      "parts": [
+        "pt_0",
+        "tio2"
+      ],
+      "note": "0.2 wt% Pt on P25 TiO₂ calcined at 623 K (Borges Ordoño and Urakawa 2019), the photocatalyst whose CO bands separate Pt⁰, Ptⁿ⁺ and Ti³⁺. P25 is an anatase-rutile mixture, so plain TiO₂."
+    },
+    "cu_zno_al": {
+      "label": "Cu/ZnO:Al",
+      "level": "material",
+      "parts": [
+        "cu_0",
+        "zno",
+        "al_3p"
+      ],
+      "note": "The high-performance Cu/ZnO catalyst with Al-doped ZnO (Tarasov 2019): Al³⁺ as a dopant of the ZnO, not an Al₂O₃ phase, which is what separates it from a ternary Cu/ZnO/Al₂O₃."
+    },
+    "cu_zno_al2o3": {
+      "label": "Cu/ZnO/Al₂O₃",
+      "level": "material",
+      "parts": [
+        "cu_0",
+        "zno",
+        "al2o3",
+        "zno_1mx"
+      ],
+      "note": "The ternary methanol synthesis catalyst (CZA). One key for the class: Boniface 2026 used an industrially relevant CZA, Zabilskiy 2020 a commercial one from Alfa Aesar, and each claim's note names which."
+    },
+    "cuzn_sio2_ald": {
+      "label": "Cu–Zn(5)/SiO₂",
+      "level": "material",
+      "parts": [
+        "cu_0",
+        "zn_2p",
+        "sio2"
+      ],
+      "note": "Cu from surface organometallic chemistry on SiO₂-500 with Zn added by atomic layer deposition (Zhou 2023): 2.1 wt% Cu, 0.4 wt% Zn. Zn partly alloys during reduction and is re-oxidised within minutes under H₂/CO₂ to amorphous ZnOₓ dispersed on the silica; there is no ZnO phase, so the Zn is listed as Zn²⁺."
+    },
+    "ni_al2o3_300_400": {
+      "label": "Ni/Al₂O₃-300/400",
+      "level": "material",
+      "parts": [
+        "ni_0",
+        "al2o3"
+      ],
+      "note": "5 wt% Ni on Al₂O₃ (Saint Gobain) by incipient wetness, calcined at 300 °C and reduced at 400 °C (Kock 2024). The paper expects metallic Ni here. No carbonyl band at 350 °C under CO₂/H₂."
+    },
+    "ni_al2o3_500_400": {
+      "label": "Ni/Al₂O₃-500/400",
+      "level": "material",
+      "parts": [
+        "ni_2p",
+        "al2o3"
+      ],
+      "note": "The same 5 wt% Ni/Al₂O₃ calcined at 500 °C and reduced at only 400 °C (Kock 2024). From H₂-TPR the paper expects the Ni to stay Ni²⁺ in a NiAl₂O₄-like phase, which XRD cannot see at this dispersion; hence Ni²⁺, not Ni⁰."
+    },
+    "ni_al2o3_500_800": {
+      "label": "Ni/Al₂O₃-500/800",
+      "level": "material",
+      "parts": [
+        "ni_0",
+        "al2o3"
+      ],
+      "note": "The same 5 wt% Ni/Al₂O₃ calcined at 500 °C and reduced at 800 °C (Kock 2024): larger metallic Ni particles, the only one of the three that shows adsorbed CO and the only one without carbonate or bicarbonate."
+    },
+    "ru_tio2_anatase": {
+      "label": "Ru/anatase TiO₂",
+      "level": "material",
+      "parts": [
+        "ru_0",
+        "tio2_anatase"
+      ],
+      "note": "Ru from RuCl₃ on air-annealed anatase, reduced in H₂ at 300 °C (Zhou 2022, Ru/A-TiO₂-H₂). Annealing in air before reduction (Ru/A-TiO₂-air-H₂) gives strong metal-support interaction and covers the Ru."
+    },
+    "ru_tio2_rutile": {
+      "label": "Ru/rutile TiO₂",
+      "level": "material",
+      "parts": [
+        "ru_0",
+        "tio2_rutile"
+      ],
+      "note": "Ru from RuCl₃ on air-annealed rutile, reduced in H₂ at 300 °C (Zhou 2022, Ru/R-TiO₂-H₂). The rutile counterpart of the anatase catalyst, whose lattice matches RuOₓ."
+    },
+    "cu_al2o3": {
+      "label": "Cu/Al₂O₃",
+      "level": "material",
+      "parts": [
+        "cu_0",
+        "al2o3"
+      ],
+      "note": "Small, narrowly dispersed Cu particles on Al₂O₃ by surface organometallic chemistry, 3.8 wt% Cu in the operando DRIFTS (Lam 2019). Bifunctional: the alumina also dehydrates methanol to dimethyl ether."
+    },
+    "cu_zno_zro2": {
+      "label": "Cu–ZnO–ZrO₂",
+      "level": "material",
+      "parts": [
+        "cu_0",
+        "zno",
+        "zro2"
+      ],
+      "note": "Cu-ZnO-ZrO₂ (Wang 2020) in two preparations, a macroporous M-CZZ and a conventional C-CZZ; one key until a claim turns on which, and each note names the one measured."
+    },
+    "cu_zro2_dseries": {
+      "label": "Cu/ZrO₂ (Dₓ series)",
+      "level": "material",
+      "parts": [
+        "cu_0",
+        "zro2"
+      ],
+      "note": "Cu on nanocrystalline monoclinic ZrO₂ (Alfa Aesar, 42.6 m² g⁻¹) by incipient wetness, 0.13 to 3.26 wt% Cu, named Cu/ZrO₂(Dₓ) by the Cu interparticle spacing X in nm (López-Luque 2025). D15.2 is the showcase sample with the highest methanol rate. ZrO₂ carries most of the surface, so most bands are on Zr⁴⁺ Lewis sites."
+    },
+    "au_ce_la_o2": {
+      "label": "Au/Ce(La)O₂",
+      "level": "material",
+      "parts": [
+        "au_0",
+        "ceo2",
+        "la_3p"
+      ],
+      "note": "0.6AuCL, 0.6 % Au on La-doped ceria (Meunier 2007), a water-gas shift catalyst whose gold is present as Au-O-Ce surface species rather than particles before reaction. Au⁰ is listed only to carry the element; the paper gives no oxidation state."
+    },
+    "ru_sio2": {
+      "label": "Ru/SiO₂",
+      "level": "material",
+      "parts": [
+        "ru_0",
+        "sio2"
+      ],
+      "note": "0.6 wt% Ru on silica by incipient wetness, reduced in situ in H₂ at 400 °C for 1 h (Oliveira Cabral 2024), a methanation catalyst."
+    },
+    "mo_0": {
+      "label": "Mo⁰",
+      "level": "site",
+      "kind": "metal",
+      "element": "Mo",
+      "oxidation_state": 0
+    },
+    "n_3m": {
+      "label": "N³⁻",
+      "level": "site",
+      "kind": "anion",
+      "element": "N",
+      "oxidation_state": -3,
+      "note": "Nitride anion, the nitrogen of a metal nitride such as Mo₂N. The charge is the usual formal one; interstitial nitrides like Mo₂N are metallic, so it is a bookkeeping charge rather than a measured one."
+    },
+    "mo2n": {
+      "label": "Mo₂N",
+      "level": "material",
+      "kind": "nitride",
+      "formula": "Mo₂N",
+      "parts": [
+        "mo_dp",
+        "n_3m"
+      ],
+      "note": "Molybdenum nitride made by ammonolysis of Mo oxide (Sugiyama 2023), the support of h-PdMo/Mo₂N; the paper names no polymorph. Mo is listed as Moᵟ⁺ because the formal charge in Mo₂N, +1.5, is partial; that site is this collection's reading, the paper gives none."
+    },
+    "h_pdmo": {
+      "label": "hcp-PdMo",
+      "level": "material",
+      "parts": [
+        "pd_0",
+        "mo_0"
+      ],
+      "note": "Hexagonal close-packed PdMo intermetallic from ammonolysis of a Pd-Mo oxide precursor (Sugiyama 2023), alternating layers of Pd and Mo, about Pd₀.₆Mo₀.₄N₀.₁O₀.₁ by EPMA, TPD and CHN analysis; the paper identifies the phase tentatively. Stable in air. Listed as Pd⁰ and Mo⁰ only; the small N and O content is not modelled."
+    },
+    "h_pdmo_mo2n": {
+      "label": "h-PdMo/Mo₂N",
+      "level": "material",
+      "parts": [
+        "h_pdmo",
+        "mo2n"
+      ],
+      "note": "hcp-PdMo on Mo₂N made in one ammonolysis step (Sugiyama 2023), 4.4 wt% Pd by ICP-AES, 12.9 m² g⁻¹. Makes methanol from CO₂ and H₂ at 25 °C. Its counterpart Pd/Mo₂N (4.6 wt% Pd) has Pd particles instead of the intermetallic."
     }
   }
 }
