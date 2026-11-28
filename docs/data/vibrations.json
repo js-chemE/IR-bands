@@ -43,7 +43,8 @@
             "co2_hot_2sym_q",
             "co2_hot_sym_bend_q",
             "co2_combo_sym_bend_q",
-            "co2_combo_sym_bend_p"
+            "co2_combo_sym_bend_p",
+            "co2_13c_sym"
           ]
         },
         {
@@ -906,7 +907,8 @@
           "wn_end": 2890,
           "bands": [
             "formate_ch_stretch",
-            "formate_cd_stretch"
+            "formate_cd_stretch",
+            "formate_13c_ch_stretch"
           ]
         },
         {
@@ -934,7 +936,8 @@
           "bands": [
             "formate_sym",
             "formate_combo_bend_sym",
-            "formate_d_sym"
+            "formate_d_sym",
+            "formate_13c_sym"
           ]
         },
         {
@@ -985,7 +988,8 @@
           "bands": [
             "formate_asym",
             "formate_combo_bend_asym",
-            "formate_d_asym"
+            "formate_d_asym",
+            "formate_13c_asym"
           ]
         },
         {
@@ -1012,7 +1016,8 @@
           "bands": [
             "formate_och_bend",
             "formate_combo_bend_asym",
-            "formate_combo_bend_sym"
+            "formate_combo_bend_sym",
+            "formate_cd_bend"
           ]
         },
         {
@@ -1162,7 +1167,8 @@
           "wn_start": 850,
           "wn_end": 860,
           "bands": [
-            "carbonate_wagging"
+            "carbonate_wagging",
+            "carbonate_13c_wagging"
           ]
         },
         {
@@ -1303,7 +1309,8 @@
           "wn_start": 830,
           "wn_end": 850,
           "bands": [
-            "carbonate_wagging"
+            "carbonate_wagging",
+            "carbonate_13c_wagging"
           ]
         },
         {

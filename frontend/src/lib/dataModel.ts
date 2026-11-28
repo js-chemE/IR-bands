@@ -214,7 +214,7 @@ export const ENTITIES: EntitySpec[] = [
       { name: 'level', type: 'site | material', req: 'req', note: 'The scale. A site is the atom-scale spot or an ion a material is made of; a material is a piece of solid that exists physically, one compound (a phase in XRD, a support) or a composite (a catalyst, an electrode, the model a calculation used).' },
       { name: 'compound', type: 'boolean', req: 'calc', note: 'Materials only, by build.py: made only of ionic sites (cation, anion, defect, hydroxyl, bronsted) through its parts and the record it refines. One compound, so a claim naming it alone has placed the species on it; a composite named alone has not.' },
       { name: 'refines', type: 'surface key', req: 'opt', note: 'The one record, on the same level, this is a more specific version of: γ-Al₂O₃ refines Al₂O₃, Fe₃O₄(001) refines Fe₃O₄, Ga³⁺(t) refines Ga³⁺, Vₒ⁺ refines Vₒ. A refinement inherits its parent’s parts and elements and must set at least one refinement attribute. Searches flow down it: asking for Al₂O₃ finds γ-Al₂O₃, asking for γ finds only γ.' },
-      { name: 'kind', type: 'enum', req: 'opt', note: 'By level. A compound: oxide | mixed oxide | halide. A site: metal | atom | cation | anion | bronsted | hydroxyl | defect | interface. A composite has none, and a refinement inherits its parent’s.' },
+      { name: 'kind', type: 'enum', req: 'opt', note: 'By level. A compound: oxide | mixed oxide | halide | nitride. A site: metal | atom | cation | anion | bronsted | hydroxyl | defect | interface. A composite has none, and a refinement inherits its parent’s.' },
       { name: 'element', type: 'symbol', req: 'opt', note: 'On an atom-scale site, inherited along refines. What makes "every Cu site regardless of oxidation state" answerable.' },
       { name: 'oxidation_state / charge / coordination / polymorph / facet / form / stoichiometry', type: 'refinement attributes', req: 'opt', note: 'What a refinement adds to its parent: Vₒ → Vₒ⁺, Ga³⁺ → tetrahedral Ga³⁺, Al₂O₃ → γ, Fe₃O₄ → (001), Ag/Au → its film electrode, ZnO → O-deficient ZnO₁₋ₓ. A facet is never a material of its own: the cut is a termination, not a composition.' },
       { name: 'formula / composition', type: 'string', req: 'opt', note: 'A compound’s formula, or a material as the literature writes it where label and parts cannot say it. Deliberately not parsed.' },
@@ -897,7 +897,7 @@ export const LEVEL_NOTE: Record<SurfaceLevel, string> = {
 /** A kind subdivides a level: a site by what it is, a material by its class
  *  of compound where it is one. A composite has none; a refinement inherits
  *  its parent's. */
-export type MaterialKind = 'oxide' | 'mixed oxide' | 'halide';
+export type MaterialKind = 'oxide' | 'mixed oxide' | 'halide' | 'nitride';
 export type SurfaceKind = SiteKind | MaterialKind;
 export type SiteKind = 'metal' | 'atom' | 'cation' | 'anion' | 'defect' | 'interface' | 'bronsted' | 'hydroxyl';
 
@@ -905,11 +905,13 @@ export const MATERIAL_KIND_LABEL: Record<MaterialKind, string> = {
   oxide: 'Oxide',
   'mixed oxide': 'Mixed oxide',
   halide: 'Halide',
+  nitride: 'Nitride',
 };
 export const MATERIAL_KIND_NOTE: Record<MaterialKind, string> = {
   oxide: 'An oxide of one metal, whatever its valence: Al₂O₃, TiO₂, Fe₃O₄, MoOₓ.',
   'mixed oxide': 'An oxide of two or more metals as one phase, such as the NiAl₂O₄ spinel.',
   halide: 'A salt of a halogen, such as the KBr a powder is diluted in.',
+  nitride: 'A compound of a metal with nitrogen, such as the Mo₂N a PdMo catalyst is supported on.',
 };
 
 export const SITE_KIND_LABEL: Record<SiteKind, string> = {

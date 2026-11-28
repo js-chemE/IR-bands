@@ -274,7 +274,7 @@ gets plain `al2o3`, even though a catalyst support usually is γ (Elgayyar's
 Pd/Al₂O₃, Co/Siralox). A search for Al₂O₃ finds both.
 
 **Kinds subdivide a level.** A compound is an `oxide`, a `mixed oxide` (the
-NiAl₂O₄ spinel) or a `halide` (KBr); a site is a `metal` (a zero-valent metal
+NiAl₂O₄ spinel), a `halide` (KBr) or a `nitride` (Mo₂N); a site is a `metal` (a zero-valent metal
 atom), an `atom` (a zero-valent non-metal: Si⁰), a `cation`, an `anion`, a
 `bronsted` proton, a `hydroxyl`, a `defect` or an `interface`. A composite has
 none, and the Dataset page marks it "Composite" instead. A refinement authors no kind and inherits its parent's, so γ-Al₂O₃

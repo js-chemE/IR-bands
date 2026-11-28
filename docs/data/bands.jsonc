@@ -454,7 +454,7 @@
     // number (see the preamble); a new claim takes this one and the mark goes
     // up by one. It never goes down, so a deleted claim's number is never
     // handed out again.
-    "next_claim_id": 582
+    "next_claim_id": 737
   },
 
   // ---------------------------------------------------------------------------
@@ -1788,6 +1788,39 @@
       "confidence": "confirmed",
       "tags": ["ir-inactive"]
     },
+    {
+      "id": "co2_13c_sym",
+      "species": "co2",
+      "phase": "gas",
+      "group": "co2",
+      "isotopologue_of": "co2_sym",
+      "isotope": "¹³C",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "symmetric",
+        "branch": null
+      },
+      "atoms": "O=C=O",
+      "wn_start": 1365,
+      "wn_end": 1375,
+      "short": "νₛ(O¹³CO) ¹³CO₂",
+      "description": "The Raman satellite of the upper Fermi dyad component from ¹³C¹⁶O₂ at natural abundance (about 1 %), near 1370 cm⁻¹. Heavier carbon detunes the Fermi resonance, so the satellite is not a simple mass-shifted copy of the ¹²C band. It is in every CO₂ Raman spectrum and is easy to read as a separate species.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 690,
+          "key": "Cabaco.EvolutionDensityCO2.2010",
+          "medium": "supercritical",
+          "form": "free",
+          "laser_nm": 752.4,
+          "wn": 1370,
+          "technique": "raman",
+          "tags": [],
+          "note": "Fig. 5 discussion: the ¹³C¹⁶O₂ satellite (1 % natural abundance) of the upper Fermi dyad component in pure supercritical CO₂ along the 323 K isotherm, 0.1 to 35 MPa (reduced density 0.04 to 2.0), polarised Raman with a Kr⁺ laser at 752.4 nm, 0.5 cm⁻¹ resolution. It shows the same non-linear density dependence (local density enhancement) as the ¹²C dyad."
+        }
+      ],
+      "confidence": "confirmed"
+    },
       // The other half of the ν₁/2ν₂ Fermi dyad — IR-forbidden (Σg⁺) like
       // νₛ itself; listed for the same reason, and as the explicit parent
       // of the 2δ+νₐₛ combination band below.
@@ -3013,6 +3046,159 @@
           "form": "adsorbed",
           "note": "Fig. 6a of the Account, adapted from Zimmerli et al. (its ref. 42, the original not read): operando DRIFTS of Ni₆₅Ga₃₅@SiO₂ (Ni₃Ga alloy, pre-activated in H₂ at 300 °C) at 230 °C, 20 bar, CO₂/H₂/N₂ = 1:3:1, GHSV 60 L g⁻¹ h⁻¹: adsorbed CO* as an intense peak at 2054 cm⁻¹, with methoxy at 2962 and 2860 cm⁻¹. The Account reads this as the same mechanism as over Cu, Pd and Pt: the bulk alloy stays while part of the surface Ga oxidises. Topology not named; linear is the author’s reading. The Account quotes M-CO* at 2037–2063 cm⁻¹ for the Ru, Os, Rh and Ir analogues of Zhou et al. 2025, recorded there.",
           "tags": []
+        },
+        {
+          "id": 621,
+          "key": "Boniface.DynamicsCuZnO.2026",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2112,
+          "measured_on": [
+            "cu_0",
+            "cu_zno_al2o3"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 3f, operando DRIFTS of an industrially relevant CZA at 250 °C after 1 h in H₂:CO₂ = 3:1 at 1 bar: CO made in the reaction, read as CO on Cu partly decorated by ZnOₓ. Shifted up from the 2093 cm⁻¹ the paper quotes for metallic Cu (its ref. 11, not measured here); further features below 2100 cm⁻¹ are taken as uncovered Cu, matching the incomplete overlayer seen by operando TEM."
+        },
+        {
+          "id": 622,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2030,
+          "measured_on": "re_tio2",
+          "technique": "drifts",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 4c, operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹: μ₁-CO* from 0.5 min (2026 cm⁻¹ in Fig. 5). With the bridging pair at 1936 and 1880 cm⁻¹ the paper reads the carbonyls as Re(CO)₃, formed as Re crystallites disperse under CO; under CO + H₂ it gives Re(CO)₃ at 2029, 1915 and 1873 cm⁻¹."
+        },
+        {
+          "id": 623,
+          "key": "BorgesOrdono.ActiveSurfaceSpecies.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2065,
+          "measured_on": [
+            "pt_0",
+            "pt_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2a, in situ DRIFTS of 0.2 wt% Pt/TiO₂ (P25) at 423 K under water-saturated CO₂, 4.5 mL min⁻¹, with 1 h UV light on/off cycles from a Hg lamp; background under He before the switch: CO on reduced Pt (Pt⁰), one of three carbonyls that grow and fade with the dark/UV cycles; MCR separates its concentration profile (Fig. 2b). TiO₂ and Co/TiO₂ show almost nothing in this region."
+        },
+        {
+          "id": 624,
+          "key": "BorgesOrdono.ActiveSurfaceSpecies.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2084,
+          "measured_on": "pt_tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2a, in situ DRIFTS of 0.2 wt% Pt/TiO₂ (P25) at 423 K under water-saturated CO₂, 4.5 mL min⁻¹, with 1 h UV light on/off cycles from a Hg lamp; background under He before the switch: CO on oxidised Pt (Ptⁿ⁺); the paper gives no charge, so the row names the catalyst only."
+        },
+        {
+          "id": 625,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2017,
+          "measured_on": [
+            "ni_0",
+            "ni_al2o3_500_800"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6C and Table 2, Ni/Al₂O₃-500/800, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): linear CO on metallic Ni (2016 cm⁻¹ in the phase-domain spectra), seen only on this catalyst with the largest Ni particles and the highest CH₄ selectivity."
+        },
+        {
+          "id": 626,
+          "key": "Zhou.InterfacialCompatibilityCritically.2022",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2030,
+          "measured_on": [
+            "ru_0",
+            "ru_tio2_anatase"
+          ],
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "CO-DRIFTS at 25 °C after CO adsorption and Ar purging until no gas-phase CO was seen (Fig. 4), Ru/A-TiO₂-H₂: CO linearly adsorbed on Ru, part of the broad 1900 to 2070 cm⁻¹ envelope the paper gives to atop CO on Ru particles and at the Ru-TiO₂ interface. The paper reports a much weaker Ru-CO signal after air annealing before reduction (Ru/A-TiO₂-air-H₂), its evidence of SMSI."
+        },
+        {
+          "id": 627,
+          "key": "Zhou.InterfacialCompatibilityCritically.2022",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2015,
+          "measured_on": [
+            "ru_0",
+            "ru_tio2_rutile"
+          ],
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "CO-DRIFTS at 25 °C after CO adsorption and Ar purging until no gas-phase CO was seen (Fig. 4), Ru/R-TiO₂-H₂: CO linearly adsorbed on Ru, 15 cm⁻¹ below the anatase-supported counterpart."
+        },
+        {
+          "id": 628,
+          "key": "Zhou.InterfacialCompatibilityCritically.2022",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2105,
+          "measured_on": "ru_tio2_anatase",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "CO-DRIFTS at 25 °C after CO adsorption and Ar purging until no gas-phase CO was seen (Fig. 4), Ru/A-TiO₂-H₂: CO on Ru nanoclusters, written Ruₙ⁺-CO; no charge is given, so the row names the catalyst only."
+        },
+        {
+          "id": 629,
+          "key": "OliveiraCabral.KineticDRIFTSStudies.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2014,
+          "measured_on": [
+            "ru_0",
+            "ru_sio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "steady-state DRIFTS of 0.6 wt% Ru/SiO₂ reduced in situ in H₂ at 400 °C, under 4% CO₂ + 60% H₂ + 36% He with the temperature raised stepwise (Fig. 2 and 3): linear CO on Ru⁰, from 150 °C; the only band that fades and disappears as CH₄ forms."
+        },
+        {
+          "id": 630,
+          "key": "OliveiraCabral.KineticDRIFTSStudies.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2106,
+          "measured_on": "ru_sio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "steady-state DRIFTS of 0.6 wt% Ru/SiO₂ reduced in situ in H₂ at 400 °C, under 4% CO₂ + 60% H₂ + 36% He with the temperature raised stepwise (Fig. 2 and 3): CO on partially oxidised Ru^δ+, read as evidence of CO₂ dissociation; no charge is given, so the row names the catalyst only."
+        },
+        {
+          "id": 691,
+          "key": "Sugiyama.RoomTemperatureCO2Hydrogenation.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": [
+            2057,
+            2076
+          ],
+          "measured_on": [
+            "mo_0",
+            "h_pdmo_mo2n"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4c, in situ DRIFTS of h-PdMo/Mo₂N (4.4 wt% Pd) reduced in H₂ at 300 °C for 2 h, then at room temperature under CO₂:H₂ = 1:3, 20 mL min⁻¹ (SI methods): Two linearly adsorbed CO* components, formed first; the paper reads the time course as CO₂ dissociating to CO* that is then hydrogenated to CH₃O*. Both lie below linear CO on Pd metal (2083 to 2091 cm⁻¹, quoted from the literature) and near CO on Mo sites of reduced MoS₂ (2078), so the paper places the CO on Mo rather than Pd; with CO-TPD showing stronger CO binding on h-PdMo than on Pd (Fig. S18)."
         }
       ],
       "intensity": "s",
@@ -3068,6 +3254,17 @@
             "isotope-labeling"
           ],
           "note": "Section 3 of a perspective, on the isotope-dilution method rather than on one spectrum, which is why no position is recorded here; the technique is the one the perspective proposes, MIOIRS. The ¹³CO and ¹²CO singletons lie about 50 cm⁻¹ apart, enough to cut the coupling between a molecule and its neighbours by roughly an order of magnitude once one is diluted in the other; ¹³C¹⁸O against ¹²C¹⁶O gives 100 cm⁻¹ and cuts it further. Diluting at a fixed coverage separates the chemical and coupling halves of a coverage shift, and recovers bands that intensity transfer had hidden, such as CO on copper terraces. The perspective proposes running it under reaction conditions and names that MIOIRS. No measurement of its own; gas is recorded because the method is proposed for catalysts under reaction, this collection’s reading."
+        },
+        {
+          "id": 645,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1976,
+          "measured_on": "re_tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 5c caption, H₂ + ¹³CO₂ under the Fig. 4 conditions: μ₁-¹³CO*. The text's list of ¹³CO* bands in the switch experiment (1936, 1872 and 1836 cm⁻¹, Fig. 6a) does not include it; this row takes the caption's linear value."
         }
       ],
       "intensity": "s",
@@ -3245,6 +3442,59 @@
           "medium": "liquid",
           "form": "adsorbed",
           "note": "Fig. S31: Cu film electrode in CO₂-saturated 0.1 M CsHCO₃, one spectrum every 50 mV from −0.2 to −1.1 V vs. RHE. Bridged CO is labelled at 1800 cm⁻¹, weak and broad beside the *CHO band that spans 1700 to 1800; the main text calls the region \"likely CO(B) or *CHO\" and settles on *CHO from the pulsed data, so this row is the figure’s label rather than an argued attribution."
+        },
+        {
+          "id": 641,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": [
+            1936,
+            1880
+          ],
+          "measured_on": "re_tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4c, operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹: μ₂-CO*, appearing after 2 min together with μ₂-HCOO*. Part of what the paper calls Re(CO)₃ (see the 2030 cm⁻¹ claim)."
+        },
+        {
+          "id": 642,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1885,
+          "measured_on": [
+            "ni_0",
+            "ni_al2o3_500_800"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6C and Table 2, Ni/Al₂O₃-500/800, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): bridged CO on metallic Ni. In the phase-domain spectra the region resolves into 1907 and 1870 cm⁻¹, which Table 2 groups as bridged CO, COH or NiHCO."
+        },
+        {
+          "id": 643,
+          "key": "OliveiraCabral.KineticDRIFTSStudies.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1816,
+          "measured_on": [
+            "ru_0",
+            "ru_sio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "steady-state DRIFTS of 0.6 wt% Ru/SiO₂ reduced in situ in H₂ at 400 °C, under 4% CO₂ + 60% H₂ + 36% He with the temperature raised stepwise (Fig. 2 and 3): bridge-bonded CO on Ru⁰, persistent under all conditions."
+        },
+        {
+          "id": 644,
+          "key": "OliveiraCabral.KineticDRIFTSStudies.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1947,
+          "measured_on": "ru_sio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "steady-state DRIFTS of 0.6 wt% Ru/SiO₂ reduced in situ in H₂ at 400 °C, under 4% CO₂ + 60% H₂ + 36% He with the temperature raised stepwise (Fig. 2 and 3): bridge-bonded CO at interfacial sites, persistent under all conditions; the interface is not described further."
         }
       ],
       "intensity": "m",
@@ -3395,7 +3645,7 @@
         "branch": null
       },
       "atoms": "C-O",
-      "wn_start": 2120,
+      "wn_start": 2110,
       "wn_end": 2230,
       "short": "ν(CO)/Mⁿ⁺",
       "description": "Linear CO adsorbed on a Lewis-acidic cation site rather than a reduced metal atom. Markedly less metal→CO π-backdonation than on a metallic surface, blue-shifting ν(CO) above the free-gas value (2143 cm⁻¹) rather than below it — the opposite direction from every metallic-surface CO band in this dataset. Position correlates with the cation's formal charge and Lewis acidity, making this band a widely used spectroscopic probe of acid-site strength and oxidation state; the same ¹³CO isotope-shift check used for metallic sites applies here too.",
@@ -3676,6 +3926,34 @@
           ],
           "tags": [],
           "note": "Section 2.3.2, pp. 95–96 and Table 2.11, p. 99 (a monograph; the sampling geometry behind the number is not stated). One band at 2190 cm⁻¹ after CO adsorption on ZnO at 293 K, with photoelectron work on the same system showing the bond is made through the carbon and the 5σ orbital. On a coordinatively unsaturated cation the bond is essentially σ only, so ν(CO) sits above the 2143 cm⁻¹ of the free molecule, and the shift upward grows with the cation's ratio of charge to radius. Such complexes are relatively unstable and are usually removed by degassing at room temperature, which is one way to tell them from the far more stable M⁺ and M⁰ carbonyls (p. 274). Measured under CO: the complex is removed by degassing at room temperature."
+        },
+        {
+          "id": 619,
+          "key": "Boniface.DynamicsCuZnO.2026",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2125,
+          "measured_on": [
+            "zno_1mx",
+            "cu_zno_al2o3"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 3e, in situ DRIFTS of an industrially relevant CZA after reductive activation at 250 °C and 1 bar (25 °C in the text, 50 °C in the caption). Assigned to CO on graphitic ZnOₓ, the 1 to 2 nm layer the TEM shows around the Cu particles. ZnO₁₋ₓ stands for the paper's partially reduced ZnOₓ; filing a CO on that overlayer under the cation band is this collection's reading. Where the CO came from is not stated in the passage read."
+        },
+        {
+          "id": 620,
+          "key": "BorgesOrdono.ActiveSurfaceSpecies.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2114,
+          "measured_on": [
+            "ti_3p",
+            "pt_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2a, in situ DRIFTS of 0.2 wt% Pt/TiO₂ (P25) at 423 K under water-saturated CO₂, 4.5 mL min⁻¹, with 1 h UV light on/off cycles from a Hg lamp; background under He before the switch: CO bound to Ti³⁺, rising under UV together with the carbonate bands. Ti⁴⁺-CO at 2180 to 2200 cm⁻¹ was not detected, possibly being too weakly bound."
         }
       ],
       "intensity": "s",
@@ -3939,6 +4217,32 @@
             "direct-dosing"
           ],
           "note": "Sect. 3.1.3 (Cu-ZSM-5, Si/Al 25 and 1.01 wt% Cu, ion-exchanged from copper acetate, calcined at 673 K, reduced in 5 kPa CO at 473 K and evacuated; self-supporting pellet, transmission, 2 cm⁻¹): CO dosed at 100 K in increasing amounts first gives Cu⁺–CO at 2157 cm⁻¹, then the Cu⁺(CO)₂ dicarbonyl, νₐₛ at 2151 with νₛ at 2180. Under gas-phase CO much of it goes on to the tricarbonyl (2191, 2167 cm⁻¹); evacuation at 100 K removes the tricarbonyl and leaves the dicarbonyl. The geminal structure rests on Sect. 3.3.1: the same pair forms when NO is dosed onto a sample precovered with equal ¹²CO and ¹³CO, and the mixed-isotope bands match a force-field calculation; those positions are their own bands. Corrected: this note once described that test as adsorbing the isotopic mixture alone."
+        },
+        {
+          "id": 674,
+          "key": "Zhou.InterfacialCompatibilityCritically.2022",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2080,
+          "measured_on": "ru_tio2_anatase",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "CO-DRIFTS at 25 °C after CO adsorption and Ar purging until no gas-phase CO was seen (Fig. 4), Ru/A-TiO₂-H₂: the lower band of Ru(CO)ₓ, with 2140 cm⁻¹."
+        },
+        {
+          "id": 675,
+          "key": "Zhou.InterfacialCompatibilityCritically.2022",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2075,
+          "measured_on": "ru_tio2_rutile",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "CO-DRIFTS at 25 °C after CO adsorption and Ar purging until no gas-phase CO was seen (Fig. 4), Ru/R-TiO₂-H₂: the lower band of Ru(CO)ₓ, with 2138 cm⁻¹."
         }
       ],
       "tags": ["site-sensitive"],
@@ -4023,6 +4327,32 @@
             "direct-dosing"
           ],
           "note": "Sect. 3.1.3 (Cu-ZSM-5, Si/Al 25 and 1.01 wt% Cu, ion-exchanged from copper acetate, calcined at 673 K, reduced in 5 kPa CO at 473 K and evacuated; self-supporting pellet, transmission, 2 cm⁻¹; CO at 100 K): νₛ of Cu⁺(CO)₂ at 2180 cm⁻¹, 29 cm⁻¹ above νₐₛ at 2151. At low coverage a second component near 2182 cm⁻¹ belongs to the dicarbonyls of a minor, more electrophilic Cu⁺ family (monocarbonyl 2166 cm⁻¹), absent on a water-precovered sample (Sect. 3.2.1). The paper's own tricarbonyl bands are at 2191 and 2167 cm⁻¹. Corrected: this note once gave 2190, 2164 and 2140 cm⁻¹, Zecchina's 1994 values that the paper only quotes in its introduction."
+        },
+        {
+          "id": 672,
+          "key": "Zhou.InterfacialCompatibilityCritically.2022",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2140,
+          "measured_on": "ru_tio2_anatase",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "CO-DRIFTS at 25 °C after CO adsorption and Ar purging until no gas-phase CO was seen (Fig. 4), Ru/A-TiO₂-H₂: multicarbonyl Ru(CO)ₓ (x = 2, 3) on Ru sites of low coordination, with 2080 cm⁻¹. The paper does not give the charge of these Ru sites."
+        },
+        {
+          "id": 673,
+          "key": "Zhou.InterfacialCompatibilityCritically.2022",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2138,
+          "measured_on": "ru_tio2_rutile",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "CO-DRIFTS at 25 °C after CO adsorption and Ar purging until no gas-phase CO was seen (Fig. 4), Ru/R-TiO₂-H₂: Ru(CO)ₓ on low-coordinated Ru, with 2075 cm⁻¹."
         }
       ],
       "tags": ["site-sensitive"],
@@ -4193,6 +4523,17 @@
           "medium": "liquid",
           "form": "adsorbed",
           "note": "Fig. S31: Cu film electrode in CO₂-saturated 0.1 M CsHCO₃, one spectrum every 50 mV from −0.2 to −1.1 V vs. RHE, against open circuit in Ar-saturated CsHCO₃. The figure labels a broad *CHO band across 1700 to 1800 cm⁻¹ beside a separate bridged CO at 1800; the main text calls the feature \"likely CO(B) or *CHO\". Under pulsed electrolysis (Fig. 4) it shows only at −1.1 V and alternates with linear CO under −0.8 V pulses, and on that behaviour they assign it to the C=O stretch of *CHO, the next intermediate after *CO. No single position is given, so none is recorded."
+        },
+        {
+          "id": 612,
+          "key": "Tarasov.SituQuantificationReaction.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1760,
+          "measured_on": "cu_zno_al",
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 4B and 5A, same conditions as the 2890 cm⁻¹ claim: CO stretch supporting formyl, with a C-H band near 2600 cm⁻¹ that lies below this collection's formyl C-H window and is not recorded. The paper also gives 1760 cm⁻¹ to a carboxylate (with 3040 and 1230 cm⁻¹) when switching from H₂/CO, and says broad bands leave carboxylates possible."
         }
       ],
       "tags": []
@@ -4451,7 +4792,7 @@
       },
       "atoms": "O-C-O",
       "wn_start": 1430,
-      "wn_end": 1532,
+      "wn_end": 1545,
       "short": "νₐₛ(OCO) m-CO₃²⁻",
       "description": "Monodentate carbonate asymmetric stretch (m-CO₃²⁻*); small splitting (Δν ~100 cm⁻¹).",
       "based_on": [],
@@ -4529,6 +4870,39 @@
           "form": "adsorbed",
           "tags": [],
           "note": "Fig. 1A and Table 1 (operando DRIFTS, 6 wt% Cu/ZrO₂, 220 °C, 3 bar, 20 % CO₂ + 60 % H₂ in He): carbonate on the zirconia at 1468 cm⁻¹, and an ill-defined negative feature at 1465 in the difference spectrum of Fig. 3b where carbonate is being lost 9 s after CO₂ removal. The paper writes only carbonates on ZrO₂ and gives no dentation, so the monodentate placement is the author's reading of the position. Integrating the formate with the carbonate (region 4) and without it (region 3) gives the same decay, which is the paper's evidence that the carbonate contributes little. It reads these as the carbonates far from the copper, reduced slowly because hydrogen spillover does not reach them."
+        },
+        {
+          "id": 677,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "form": "adsorbed",
+          "medium": "gas",
+          "wn": 1532,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2A, in situ DRIFTS of M-CZZ at 220 °C and 3.0 MPa after switching the feed from CO₂ to H₂: monodentate carbonate, present under CO₂ and disappearing quickly as formate grows, which the paper reads as formate made from carbonate."
+        },
+        {
+          "id": 732,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1540,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-300/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): monodentate carbonate, with 1360 cm⁻¹. The window was widened to 1545 cm⁻¹ for these rows."
+        },
+        {
+          "id": 734,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1540,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): monodentate carbonate, with 1360 cm⁻¹. The window was widened to 1545 cm⁻¹ for these rows."
         }
       ],
       "intensity": "s",
@@ -4603,6 +4977,39 @@
           "technique": "transmission",
           "tags": ["direct-dosing"],
           "note": "Fig. 3b, the symmetric partner of the 1446 cm⁻¹ band in the same Gaussian fit, on nanoparticulate Fe₂O₃ after evacuation. The 63 cm⁻¹ splitting is at the low end of what is usually quoted for monodentate carbonate."
+        },
+        {
+          "id": 654,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1369,
+          "measured_on": "tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text on the Fig. 4 experiment repeated over bare TiO₂ (cited as Fig. S8, SI not read): κ¹-CO₃*. Its partner at 1583 cm⁻¹ lies above this collection's monodentate antisymmetric window and is not recorded. Without Re only carbonate, bicarbonate and weakly bound CO₂ (1334 cm⁻¹) form."
+        },
+        {
+          "id": 655,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1360,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-300/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): monodentate carbonate, with 1540 cm⁻¹ on the antisymmetric band."
+        },
+        {
+          "id": 656,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1360,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): monodentate carbonate, with 1540 cm⁻¹ on the antisymmetric band."
         }
       ],
       "intensity": "m",
@@ -4780,8 +5187,84 @@
 
           "note": "Fig. S56 (operando DRIFTS, 320 °C, 20 bar, the protocol of Fig. 6a): bidentate carbonate νₐₛ(OCO) at 1525 cm⁻¹ on 90ZnHfOₓ, against 1532 cm⁻¹ on 30ZnHfOₓ (claim 125), which carries the full account. 90ZnHfOₓ is mostly segregated ZnO with HfOₓ clusters, so a value this close to the solid solutions is the paper’s evidence for the same site on both."
 
+        },
+        {
+          "id": 668,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1627,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-300/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): bidentate carbonate, with 1422 cm⁻¹, which the paper shares with bicarbonate and is not recorded on the bidentate symmetric band."
+        },
+        {
+          "id": 669,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1627,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): bidentate carbonate, with 1422 cm⁻¹, which the paper shares with bicarbonate and is not recorded on the bidentate symmetric band."
+        },
+        {
+          "id": 670,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1596,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2A, in situ DRIFTS of M-CZZ at 220 °C and 3.0 MPa after switching the feed from CO₂ to H₂: bidentate carbonate, with 1358 cm⁻¹."
+        },
+        {
+          "id": 671,
+          "key": "Lopez-Luque.EngineeringPeripheralMetalOxide.2025",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1623,
+          "measured_on": [
+            "zro2",
+            "cu_zro2_dseries"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 3, operando DRIFTS of the Cu/ZrO₂ series at 493 K and 0.5 MPa, CO₂:H₂:Ar = 1:3:6, 200 mL min⁻¹, Table S5 and Fig. 3 (D15.2 as the showcase): the band used to follow carbonate on ZrO₂; Table S5 gives 1600 to 1750 cm⁻¹ for bidentate νₐₛ."
+        },
+        {
+          "id": 698,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1587,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2 (transmission, self-supporting β-Ga₂O₃ wafer prereduced in H₂, pure CO₂ at 0.1 MPa and 323 K, deconvoluted): νₐₛ(CO₃) of bidentate carbonate, νₛ 1325. Δν₃ 262 cm⁻¹, which the authors use to rule out bridged carbonate (expected above 400 cm⁻¹). Decomposes on heating in CO₂; under H₂/CO₂ gone by 473 K."
+        },
+        {
+          "id": 726,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1587,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): νₐₛ(CO₃) of bidentate carbonate, νₛ 1325, Δν₃ 262 cm⁻¹; remains, with polydentate carbonate, after outgassing at 323 K. The same paper assigns 1680/1280 (Δν₃ 400) to bridged carbonate and 1750/1170 (Δν₃ 580) to carboxylate, both gone above 450 K; the atlas has no band for either yet."
         }
-
       ],
       "intensity": "s",
       "width": "medium",
@@ -4912,6 +5395,47 @@
             "znhfox"
           ],
           "note": "Fig. S56 (operando DRIFTS, 320 °C, 20 bar, the protocol of Fig. 6a): bidentate carbonate νₛ(OCO) at 1380 cm⁻¹ on 90ZnHfOₓ, against 1358 cm⁻¹ on 30ZnHfOₓ (claim 132), which carries the full account. 90ZnHfOₓ is mostly segregated ZnO with HfOₓ clusters, so a value this close to the solid solutions is the paper’s evidence for the same site on both."
+        },
+        {
+          "id": 678,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1358,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2A, in situ DRIFTS of M-CZZ at 220 °C and 3.0 MPa after switching the feed from CO₂ to H₂: bidentate carbonate, with 1596 cm⁻¹."
+        },
+        {
+          "id": 699,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1325,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2 (transmission, self-supporting β-Ga₂O₃ wafer prereduced in H₂, pure CO₂ at 0.1 MPa and 323 K, deconvoluted): νₛ(CO₃) of the bidentate carbonate (νₐₛ 1587); the bidentate marker in the TPR intensity plots (Fig. 5)."
+        },
+        {
+          "id": 727,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1325,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): νₛ(CO₃) of bidentate carbonate (νₐₛ 1587)."
         }
       ],
       "intensity": "m",
@@ -4930,7 +5454,7 @@
         "branch": null
       },
       "atoms": "O-C-O",
-      "wn_start": 1480,
+      "wn_start": 1455,
       "wn_end": 1530,
       "short": "νₐₛ(OCO) p-CO₃²⁻",
       "description": "Asymmetric OCO stretch of polydentate carbonate: a carbonate bound through more than two oxygens, or bridging several cations, typically built into the top layer of a basic oxide rather than sitting on it. It overlaps the monodentate νₐₛ band and the bottom of the bidentate one, and its splitting from the symmetric partner falls between theirs, so position and spacing alone rarely identify it. What does is stability: polydentate carbonate outlasts the other two on heating and under hydrogen. No binding-geometry field is set, because the carbonate vibration-modes page has only monodentate and bidentate forms so far.",
@@ -4946,6 +5470,36 @@
           "technique": "drifts",
           "tags": ["direct-dosing"],
           "note": "Fig. S56f and the accompanying SI text (ZnO reference, 20 vol% CO₂ in N₂, 320 °C, 20 bar): polydentate carbonate, p-CO₃*, paired with 1324 cm⁻¹ for a splitting of 187 cm⁻¹. It sits 84 cm⁻¹ below the bidentate carbonate of the same spectrum and has no counterpart on any ZnHfOₓ catalyst."
+        },
+        {
+          "id": 700,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1460,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2 (transmission, self-supporting β-Ga₂O₃ wafer prereduced in H₂, pure CO₂ at 0.1 MPa and 323 K, deconvoluted): νₐₛ(CO₃) of polydentate carbonate, νₛ 1406, Δν₃ about 54 cm⁻¹. The only carbonate that survives heating to 723 K in CO₂; under H₂/CO₂ it is the species hydrogenated above 473 K, after the Ga-H band appears, to formate and then methoxy."
+        },
+        {
+          "id": 728,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1460,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): νₐₛ(CO₃) of polydentate carbonate, νₛ 1406, Δν₃ below 100 cm⁻¹; the most stable carbonate on all polymorphs, partly kept after evacuation."
         }
       ],
       "confidence": "likely",
@@ -4963,7 +5517,7 @@
       },
       "atoms": "O-C-O",
       "wn_start": 1300,
-      "wn_end": 1370,
+      "wn_end": 1410,
       "short": "νₛ(OCO) p-CO₃²⁻",
       "description": "Symmetric OCO stretch of polydentate carbonate, the partner of νₐₛ(OCO) p-CO₃²⁻. It lands in the same window as the bidentate symmetric stretch and on top of formate's, so it is the less useful of the pair: the two carbonates are told apart by their asymmetric partners and by how long they survive heating, not here.",
       "based_on": [],
@@ -4978,6 +5532,36 @@
           "technique": "drifts",
           "tags": ["direct-dosing"],
           "note": "Fig. S56f and the accompanying SI text (ZnO reference, 20 vol% CO₂ in N₂, 320 °C, 20 bar): the symmetric partner of polydentate carbonate at 1511 cm⁻¹, seen only on the Hf-free oxide."
+        },
+        {
+          "id": 701,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1406,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2 (transmission, self-supporting β-Ga₂O₃ wafer prereduced in H₂, pure CO₂ at 0.1 MPa and 323 K, deconvoluted): νₛ(CO₃) of the polydentate carbonate (νₐₛ 1460), thermally the most stable carbonate on β-Ga₂O₃."
+        },
+        {
+          "id": 729,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1406,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): νₛ(CO₃) of polydentate carbonate (νₐₛ 1460)."
         }
       ],
       "confidence": "likely",
@@ -5154,9 +5738,55 @@
           "technique": "drifts",
           "tags": [],
           "note": "Table 3 and Fig. 3A, 1 bar. CZ, a coprecipitated Cu/ZnO with Cu:Zn 2.1:1, diluted to 8 wt% in KBr and activated in H₂ at 513 K; 3H₂/CO₂ at 20 NmL min⁻¹, 513 K, 4 cm⁻¹, 64 scans. π(CO₂) out of plane at 834 cm⁻¹, assigned to carbonate the authors take to sit in the bulk rather than on the surface, against a cited literature value of 837 cm⁻¹. Reported only at 1 bar: at 30 bar everything below 1100 cm⁻¹ is buried under the combination bands and overtones of pressurised gaseous CO₂, which is why Fig. 3B is cut there."
+        },
+        {
+          "id": 683,
+          "key": "Meunier.QuantitativeAnalysisReactivity.2007",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 853,
+          "measured_on": "au_ce_la_o2",
+          "technique": "drifts",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 3a, operando DRIFTS of 0.6AuCL at 493 K under 2% CO + 7% H₂O in Ar, background under 7% H₂O/Ar at the same temperature: carbonate, followed in the 750 to 1000 cm⁻¹ region in the exchange experiments."
         }
       ],
       "tags": []
+    },
+    {
+      "id": "carbonate_13c_wagging",
+      "species": "carbonate",
+      "phase": "adsorbed",
+      "group": "carbonate",
+      "isotopologue_of": "carbonate_wagging",
+      "isotope": "¹³C",
+      "vibration": {
+        "category": "bend",
+        "subtype": "wagging",
+        "branch": null
+      },
+      "atoms": "O-C-O",
+      "wn_start": 825,
+      "wn_end": 845,
+      "short": "γ(O¹³CO) ¹³CO₃²⁻",
+      "description": "Out-of-plane bend of carbonate carrying ¹³C, about 20 cm⁻¹ below the ¹²C band. The carbon is the atom that moves out of the CO₃ plane, so this mode shifts strongly with ¹³C and is a clean handle on carbonate exchange in an isotope switch.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 684,
+          "key": "Meunier.QuantitativeAnalysisReactivity.2007",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 834,
+          "measured_on": "au_ce_la_o2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 3b, same conditions with ¹³CO: the carbonate band after exchange, from 853 cm⁻¹. The out-of-plane assignment is this collection's reading of the position; the paper says carbonates."
+        }
+      ],
+      "confidence": "confirmed"
     },
     {
       "id": "carbonate_scissoring",
@@ -5197,7 +5827,7 @@
       },
       "atoms": "O-C-O",
       "wn_start": 1600,
-      "wn_end": 1650,
+      "wn_end": 1660,
       "short": "νₐₛ(OCO) HCO₃⁻*",
       "description": "Bicarbonate asymmetric OCO stretch, the strongest band of the species together with its symmetric partner. Its splitting from that partner, around 210 to 220 cm⁻¹, is the geometry diagnostic: adsorbed bicarbonate bridges two neighbouring metal sites through both of its non-protonated oxygens rather than binding through one, and the splitting comes out the same on oxides as different as iron and aluminium. Distinguishing it from carbonate rests on the COH bend near 1220 cm⁻¹ and on its disappearance under deuteration, since carbonate has no proton to lose.",
       "based_on": [],
@@ -5321,6 +5951,80 @@
             "znhfox"
           ],
           "note": "Fig. S56 (operando DRIFTS, 320 °C, 20 bar, the protocol of Fig. 6a): bidentate bicarbonate at 1604 cm⁻¹ on 90ZnHfOₓ, against 1622 cm⁻¹ on 30ZnHfOₓ (claim 145), which carries the full account. 90ZnHfOₓ is mostly segregated ZnO with HfOₓ clusters, so a value this close to the solid solutions is the paper’s evidence for the same site on both."
+        },
+        {
+          "id": 660,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1618,
+          "measured_on": "tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text on the bare-TiO₂ run (Fig. S8, SI not read), conditions as Fig. 4: κ²-HCO₃*, one of 1223, 1503 and 1618 cm⁻¹. The paper gives the three positions without naming modes; this mode is this collection's reading."
+        },
+        {
+          "id": 695,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1630,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2 (transmission, self-supporting β-Ga₂O₃ wafer prereduced in H₂, pure CO₂ at 0.1 MPa and 323 K, deconvoluted): νₐₛ(CO₃) of surface bicarbonate, with νₛ 1431 and δ(OH) 1225; Δν₃ 199 cm⁻¹. It forms from CO₂ and surface Ga-OH (the broad ν(OH) near 3600 cm⁻¹ decays as it grows) and decomposes on heating in CO₂; under H₂/CO₂ it is gone by 473 K."
+        },
+        {
+          "id": 720,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1630,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): νₐₛ(CO₃) of bicarbonate, common to the monodentate (νₛ 1431) and bidentate (νₛ 1455) forms; δ(OH) 1225. Formed on basic surface OH; the amount scales with the surface OD on predeuterated samples. Monodentate prevails on α- and β-gallia."
+        },
+        {
+          "id": 730,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1656,
+          "measured_on": "tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text on the Fig. 4 experiment repeated over bare TiO₂ (cited as Fig. S8, SI not read): κ¹-HCO₃*, with 1429 cm⁻¹. The window was widened to 1660 cm⁻¹ for this row and Kock 2024's 1655."
+        },
+        {
+          "id": 731,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1655,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-300/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): bicarbonate, with 1422 cm⁻¹. Seen only in the modulated spectra, where it changes with the stimulus."
+        },
+        {
+          "id": 733,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1655,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): bicarbonate, with 1422 cm⁻¹. Seen only in the modulated spectra, where it changes with the stimulus."
         }
       ],
       "intensity": "s",
@@ -5342,7 +6046,7 @@
       },
       "atoms": "O-C-O",
       "wn_start": 1410,
-      "wn_end": 1440,
+      "wn_end": 1460,
       "short": "νₛ(OCO) HCO₃⁻*",
       "description": "Bicarbonate symmetric OCO stretch (HCO₃⁻*). Shifts together with νₐₛ(OCO) above; the gap between the two (Δν) is itself diagnostic of binding geometry, with this bridged/bidentate structure giving a smaller split than a monodentate one would.",
       "based_on": [],
@@ -5408,6 +6112,84 @@
             "direct-dosing"
           ],
           "note": "Table 2, ν₃(OCO)ₛ of bicarbonate on hydroxylated γ-Al₂O₃ (Degussa, 101 m² g⁻¹), 274 mTorr CO₂ at 296 K: 1438 cm⁻¹, against 1433 on α-Al₂O₃. With C¹⁸O₂ on the unlabelled ¹⁶OH surface (HC¹⁶O¹⁸O₂⁻, Table 3) it moves to 1416, recorded on the ¹⁸O band."
+        },
+        {
+          "id": 657,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1429,
+          "measured_on": "tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text on the bare-TiO₂ run (Fig. S8, SI not read), conditions as Fig. 4: κ¹-HCO₃*. Its partner at 1656 cm⁻¹ is recorded on the antisymmetric band."
+        },
+        {
+          "id": 658,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1422,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-300/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): bicarbonate, with 1655 cm⁻¹ on the antisymmetric band. Seen only in the modulated spectra, where it changes with the stimulus, so the paper counts it as possibly involved."
+        },
+        {
+          "id": 659,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1422,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/400, ME-PSD-DRIFTS at 350 °C and 1 bar, switching H₂/He and CO₂/H₂/He, phase-domain spectra (Fig. 6D-E, Table 2): bicarbonate, with 1655 cm⁻¹ on the antisymmetric band. Seen only in the modulated spectra, where it changes with the stimulus, so the paper counts it as possibly involved."
+        },
+        {
+          "id": 696,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1431,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2 (transmission, self-supporting β-Ga₂O₃ wafer prereduced in H₂, pure CO₂ at 0.1 MPa and 323 K, deconvoluted): νₛ(CO₃) of the surface bicarbonate (νₐₛ 1630, δ(OH) 1225)."
+        },
+        {
+          "id": 721,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1431,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): νₛ(CO₃) of monodentate bicarbonate (m-HCO₃⁻), Δν₃ 199 cm⁻¹."
+        },
+        {
+          "id": 722,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1455,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): νₛ(CO₃) of bidentate bicarbonate (b-HCO₃⁻), Δν₃ 175 cm⁻¹."
         }
       ],
       "intensity": "s",
@@ -5485,6 +6267,47 @@
             "direct-dosing"
           ],
           "note": "Table 2, δ₄(COH) of bicarbonate on hydroxylated γ-Al₂O₃ (Degussa, 101 m² g⁻¹), 274 mTorr CO₂ at 296 K: 1231 cm⁻¹, against 1230 on α-Al₂O₃. With C¹⁸O₂ on the unlabelled ¹⁶OH surface (HC¹⁶O¹⁸O₂⁻, Table 3) it moves to 1215, recorded on the ¹⁸O band."
+        },
+        {
+          "id": 661,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1223,
+          "measured_on": "tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text on the bare-TiO₂ run (Fig. S8, SI not read), conditions as Fig. 4: κ²-HCO₃* (1223, 1503, 1618 cm⁻¹). The δ(COH) assignment is this collection's reading of the position."
+        },
+        {
+          "id": 697,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1225,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2 (transmission, self-supporting β-Ga₂O₃ wafer prereduced in H₂, pure CO₂ at 0.1 MPa and 323 K, deconvoluted): δ(OH) of the surface bicarbonate; the bicarbonate marker in the TPR intensity plots (Fig. 5)."
+        },
+        {
+          "id": 723,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 1225,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 8 and Table 3 (transmission, self-supporting wafers of α-, β- and γ-Ga₂O₃ activated in O₂ and H₂, CO₂ adsorption at 323 K up to 600 Torr; resolved spectrum shown for γ(105)): δ(OH) of bicarbonate on the gallia polymorphs."
         }
       ],
       "intensity": "m",
@@ -5661,6 +6484,21 @@
           "technique": "transmission",
           "tags": ["direct-dosing"],
           "note": "Table 3 (nanoparticulate Fe₂O₃ with its surface hydroxyls exchanged by D₂O at 295 K, then dosed with 274 mTorr C¹⁶O₂ at 296 K): ν₁(OD) of DC¹⁶O₃⁻, shifted 948 cm⁻¹ from the 3619 cm⁻¹ of the protonated species."
+        },
+        {
+          "id": 724,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 2665,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 12 (transmission, γ-Ga₂O₃ prereduced in D₂, CO₂ at 323 K): ν(OD) of DCO₃⁻, appearing on CO₂ adsorption together with δ(OD) 973 cm⁻¹, as expected from the isotopic shift of the bicarbonate ν(OH) and δ(OH)."
         }
       ],
       "intensity": "w",
@@ -5699,6 +6537,21 @@
           "technique": "transmission",
           "tags": ["direct-dosing"],
           "note": "Table 3 (D₂O-exchanged nanoparticulate Fe₂O₃, 274 mTorr C¹⁶O₂ at 296 K): δ₄(COD) of DC¹⁶O₃⁻, 251 cm⁻¹ below the protonated bend. The OCO stretches of the same species barely move by comparison, 16 cm⁻¹ for the asymmetric one and not at all for the symmetric one, so they are recorded as shifts on the ordinary bands rather than as bands of their own."
+        },
+        {
+          "id": 725,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredSpectroscopicStudy.2006",
+          "wn": 973,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 12 (transmission, γ-Ga₂O₃ prereduced in D₂, CO₂ at 323 K): δ(OD) of DCO₃⁻, with ν(OD) 2665 cm⁻¹."
         }
       ],
       "intensity": "m",
@@ -6324,6 +7177,140 @@
           ],
           "wn": 2890,
           "note": "Fig. 5c, 5e and Table S5 (operando DRIFTS, 220 °C, 6 bar, 25 mL min⁻¹, switching H₂/CO₂ 3/1 → He/CO₂ 3/1), CuGa(0.20): ν(CH) of bidentate formate at 2890 cm⁻¹, the frequency the paper calls similar to the one on unpromoted Cu/SiO₂, its argument that this formate forms on Cu⁰ and not at the Cu-Ga₂O₃ interface. It grows when the hydrogen is cut and vanishes when it returns."
+        },
+        {
+          "id": 582,
+          "key": "Tarasov.SituQuantificationReaction.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2890,
+          "measured_on": [
+            "cu_0",
+            "cu_zno_al"
+          ],
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 4B, high-pressure in situ IR of Cu/ZnO:Al at 523 K and 30 bar, CO₂/H₂/He 12/59/29, 120 mL min⁻¹, gas-phase signals subtracted; four spectra of 2048 scans averaged because the catalyst transmits little IR. The cell geometry is given only by citation. Broad maximum read as the C-H stretch of bidentate formate on Cu, distinct from gas-phase CH₃OH at 2950 cm⁻¹ and paired with the 1390 cm⁻¹ symmetric stretch. Carbonates are ruled out because CO₂ does not adsorb at 483 to 523 K and 30 bar (Fig. S5B, SI not read)."
+        },
+        {
+          "id": 583,
+          "key": "Zhou.CombiningAtomicLayer.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2856,
+          "measured_on": [
+            "cu_0",
+            "cu_sio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6a, operando DRIFTS of Cu/SiO₂ from surface organometallic chemistry (2.0 wt% Cu) at 230 °C, 20 bar, H₂/CO₂ = 3:1, 20 mL min⁻¹, about 30 mg catalyst: μ-HCOO*(Cu), the main surface species, with 2931 cm⁻¹. Not seen on Cu-Zn(5)/SiO₂, where formate sits on ZnOₓ at 2893 cm⁻¹ instead. MCR gives two kinetically separable spectra (Fig. 7)."
+        },
+        {
+          "id": 584,
+          "key": "Zhou.CombiningAtomicLayer.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2893,
+          "measured_on": [
+            "zn_2p",
+            "cuzn_sio2_ald"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6b, operando DRIFTS of Cu-Zn(5)/SiO₂ at 230 °C, 20 bar, H₂/CO₂ = 3:1, 20 mL min⁻¹, about 30 mg catalyst: μ-HCOO*(ZnOₓ), the key species at steady state, which the paper argues turns over to methanol faster than μ-HCOO*(Cu) on Cu/SiO₂. ZnOₓ is amorphous ZnO dispersed on silica; Zn²⁺ is used because in situ XAS shows the Zn oxidised under the feed, a choice of site that is this collection's reading of 'ZnOₓ'."
+        },
+        {
+          "id": 585,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2869,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4a, operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹: bridging or chelating bidentate formate on TiO₂ (κ²-HCOO*), with 2950, 1560 and 1357 cm⁻¹, appearing at once with Re-H. Over bare TiO₂ there is no C-H signal at all, so the formate on the support needs Re."
+        },
+        {
+          "id": 586,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2878,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4B, in situ DRIFTS of CZZ (which preparation is not stated in the passage read) at 220 °C and atmospheric pressure under CO₂ + H₂, 30 mL min⁻¹: formate C-H stretch."
+        },
+        {
+          "id": 587,
+          "key": "Lopez-Luque.EngineeringPeripheralMetalOxide.2025",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2852,
+          "measured_on": [
+            "cu_0",
+            "cu_zro2_dseries"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table S5 and Fig. S10c, operando DRIFTS of the Cu/ZrO₂ series at 493 K and 0.5 MPa, CO₂:H₂:Ar = 1:3:6, 200 mL min⁻¹, Table S5 and Fig. 3 (D15.2 as the showcase): bidentate HCOO* on Cu⁰, in line with Cu single crystals; too weak to follow on the 0.16 wt% Cu sample."
+        },
+        {
+          "id": 588,
+          "key": "Lopez-Luque.EngineeringPeripheralMetalOxide.2025",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2871,
+          "measured_on": [
+            "zr_4p",
+            "cu_zro2_dseries"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table S5, operando DRIFTS of the Cu/ZrO₂ series at 493 K and 0.5 MPa, CO₂:H₂:Ar = 1:3:6, 200 mL min⁻¹, Table S5 and Fig. 3 (D15.2 as the showcase): bidentate HCOO* on Zr(IV) Lewis sites of the ZrO₂, the primary formate on these catalysts. Its fraction showing turnover in the modulation experiment peaks at about 15 nm Cu spacing."
+        },
+        {
+          "id": 589,
+          "key": "Meunier.QuantitativeAnalysisReactivity.2007",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2832,
+          "measured_on": "au_ce_la_o2",
+          "technique": "drifts",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 3a, operando DRIFTS of 0.6AuCL at 493 K under 2% CO + 7% H₂O in Ar, background under 7% H₂O/Ar at the same temperature: ν(C-H) of bidentate formate (2830 cm⁻¹ in Fig. 2b). Shifts to 2816 cm⁻¹ under ¹³CO; its area is what the paper calibrates to quantify formate (Fig. 10b). The exchange is only 95 % complete after 30 min at 493 K, and the paper concludes formate is a minority intermediate."
+        },
+        {
+          "id": 590,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2905,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: the C-H band of the formate group (with 1590, 1390, 1375 cm⁻¹)."
+        },
+        {
+          "id": 707,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 2898,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): ν(CH) of bidentate formate on gallia, 2176 cm⁻¹ as DCOO (ν(H)/ν(D) 1.33)."
         }
       ],
       "intensity": "s",
@@ -6604,6 +7591,169 @@
           "measured_on": "ru_na2o_al2o3",
           "wn": 1520,
           "note": "Fig. 3a (5%Ru-6.1%\"Na₂O\"/Al₂O₃ dual function material, methanation step, 320 °C, 20% H₂/N₂ after 1 h of 15% CO₂/N₂): νₐₛ(OCO) of formate at 1520 cm⁻¹, the same position as on Ru/Al₂O₃ although it forms by another route, after bidentate carbonates on Al-O⁻-Na⁺ sites spill over to the Ru-support interface."
+        },
+        {
+          "id": 600,
+          "key": "Tarasov.SituQuantificationReaction.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1520,
+          "measured_on": "cu_zno_al",
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 4B, same conditions as the 2890 cm⁻¹ claim. The paper leaves the placement open: formate on the ZnO:Al support or at its interface with Cu, or the antisymmetric stretch of formate on Cu. Recorded on the catalyst for that reason."
+        },
+        {
+          "id": 601,
+          "key": "Zhou.CombiningAtomicLayer.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1604,
+          "measured_on": [
+            "cu_0",
+            "cu_sio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text on Fig. S67 (SI figure not read): ν(C-O) of μ-HCOO*(Cu) on Cu/SiO₂, discernible only after diluting the catalyst with SiO₂ to raise the IR throughput below 2000 cm⁻¹, under the same operando conditions (230 °C, 20 bar, H₂/CO₂ = 3:1, 20 mL min⁻¹, about 30 mg catalyst). Features at 2250 to 2050 cm⁻¹ are combination bands of pressurised CO₂, not carbonyls (Fig. S68)."
+        },
+        {
+          "id": 602,
+          "key": "Zhou.CombiningAtomicLayer.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1590,
+          "measured_on": [
+            "zn_2p",
+            "cuzn_sio2_ald"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text on Fig. S67 (SI figure not read): ν(C-O) of μ-HCOO*(ZnOₓ) on Cu-Zn(5)/SiO₂ 'at ca. 1590', seen after dilution with SiO₂, under 230 °C, 20 bar, H₂/CO₂ = 3:1, 20 mL min⁻¹, about 30 mg catalyst. The partner of the 2893 cm⁻¹ C-H band."
+        },
+        {
+          "id": 603,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1560,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 4b, operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹: κ²-HCOO* on TiO₂; 1565 cm⁻¹ is the position followed in Fig. 5. Returns from 1527 cm⁻¹ in the ¹³CO₂ to ¹²CO₂ switch (Fig. 6b)."
+        },
+        {
+          "id": 604,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1591,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6A-C and Table 2, Ni/Al₂O₃-300/400, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): formate, the main band on all three catalysts; 1583 cm⁻¹ in the phase-domain spectra."
+        },
+        {
+          "id": 605,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1591,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6A-C and Table 2, Ni/Al₂O₃-500/400, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): formate, the main band on all three catalysts; 1583 cm⁻¹ in the phase-domain spectra."
+        },
+        {
+          "id": 606,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1591,
+          "measured_on": "ni_al2o3_500_800",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6A-C and Table 2, Ni/Al₂O₃-500/800, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): formate, the main band on all three catalysts; 1583 cm⁻¹ in the phase-domain spectra."
+        },
+        {
+          "id": 607,
+          "key": "Lam.CO2HydrogenationCu.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1640,
+          "measured_on": [
+            "al2o3",
+            "cu_al2o3"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4, transient operando DRIFTS of 3.8 wt% Cu/Al₂O₃ at 5 bar and 230 °C, switching CO₂/H₂/Ar against CO₂/H₂/Ar/CH₃OH or Ar, resolved by MCR: one of two kinetically different formates 'at ca. 1640 and 1670', both proposed to be bound to Al₂O₃. It decays more slowly when CO₂/H₂ is switched to Ar than with methanol present, read as methanol helping to remove it."
+        },
+        {
+          "id": 608,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1589,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2A, in situ DRIFTS of M-CZZ at 220 °C and 3.0 MPa after switching the feed from CO₂ to H₂: νₐₛ(OCO) of formate, strong within 1 min of H₂."
+        },
+        {
+          "id": 609,
+          "key": "OliveiraCabral.KineticDRIFTSStudies.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1580,
+          "measured_on": "ru_sio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "steady-state DRIFTS of 0.6 wt% Ru/SiO₂ reduced in situ in H₂ at 400 °C, under 4% CO₂ + 60% H₂ + 36% He with the temperature raised stepwise (Fig. 2 and 3): formate, growing as the (bi)carbonate bands at 1686 and 1529 cm⁻¹ decline with temperature."
+        },
+        {
+          "id": 610,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1590,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: formate, grown from methoxy (1590, 1390, 1375, 2905 cm⁻¹). The 1590 band is used to follow formate formation; the paper gives the four positions without modes."
+        },
+        {
+          "id": 611,
+          "key": "Zabilskiy.UniqueInterplayCopper.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1596,
+          "measured_on": "cu_zno_al2o3",
+          "technique": "infrared",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1b, SSITKA-FTIR difference spectra of the commercial CZA (Alfa Aesar) at 533 K and 15 bar, H₂/CO₂ = 3, 25 cm³ min⁻¹, switching ¹²CO₂/H₂ and ¹³CO₂/H₂: ¹²C formate, decaying at once after the switch to ¹³CO₂. The paper concludes, with operando XANES, that zinc formate is the principal observable reactive intermediate."
+        },
+        {
+          "id": 702,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1580,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₐₛ(OCO) of bidentate formate, appearing above 453 K and peaking near 550 K; 1575 cm⁻¹ as DCOO under D₂/CO₂. The whole formate set shifts on deuteration (ν(H)/ν(D) 1.33 to 1.37), which rules out CO₂ bound to Ga cations; no formyl band near 1700 cm⁻¹."
         }
       ],
       "intensity": "s",
@@ -6626,7 +7776,7 @@
         "branch": null
       },
       "atoms": "O-C-O",
-      "wn_start": 1650,
+      "wn_start": 1635,
       "wn_end": 1690,
       "short": "νₐₛ(OCO) m-HCOO*",
       "description": "Asymmetric OCO stretch of formate bound through one oxygen. With the other oxygen free the mode is close to a C=O stretch, and papers often name it that. It lies above the 1515 to 1650 cm⁻¹ of bridging and chelating formate because the two C-O bonds no longer share the bond order equally, and that gap is what identifies the geometry. It overlaps carbonyls, hollow-site CO and the water bend, so a lone band here needs a second argument (the symmetric partner, a calculation, isotope substitution) before it is read as formate.",
@@ -6675,6 +7825,35 @@
           "medium": "liquid",
           "form": "adsorbed",
           "note": "Supplementary Note 4, Figs. S24 and S25, Table S4: SnO₂ nanoparticles cast on the Au/Si prism, CO₂-saturated 0.1 M CsHCO₃, static at −1.1 V or pulsed with E(c) = −1.1 V and E(a) = −0.35 or −0.2 V vs. RHE; the reference is the single-beam spectrum at 0.65 V before electrolysis, and the deconvolutions are the 10th cycle (t(c) = 188.3 s, t(a) = 198.3 s). An extra peak near 1675 cm⁻¹ appears only when the potential steps to either anodic value, as a shoulder on the water bend, and is assigned to the C=O stretch of monodentate formate, *OCHO(M), the intermediate to formate, matching the silver result."
+        },
+        {
+          "id": 676,
+          "key": "Lam.CO2HydrogenationCu.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1670,
+          "measured_on": [
+            "al2o3",
+            "cu_al2o3"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4, same transient operando DRIFTS as the 1640 cm⁻¹ claim: the second Al₂O₃-bound formate from MCR. The paper does not name its geometry; the monodentate placement is this collection's reading of the position."
+        },
+        {
+          "id": 709,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1640,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₐₛ(OCO) of monodentate formate (δ(CH) 1350, νₛ 1298), 1630 cm⁻¹ as DCOO; the monodentate marker in the TPR intensity plots (Fig. 5)."
         }
       ]
     },
@@ -6754,7 +7933,7 @@
         "branch": null
       },
       "atoms": "O-C-O",
-      "wn_start": 1305,
+      "wn_start": 1295,
       "wn_end": 1390,
       "short": "νₛ(OCO) HCOO*",
       "description": "Formate symmetric OCO stretch (HCOO*), paired with νₐₛ(OCO) above. The splitting Δν = νₐₛ − νₛ between the two paired bands is a standard diagnostic for adsorption geometry — how it compares between a more bridging-like and a more chelating-like coordination is a recurring theme in formate vibrational attributions. Where multiple coordination geometries coexist and overlap, polarization-dependent IRRAS/DRIFTS can resolve components that look like a single broad feature in an unpolarized spectrum.",
@@ -6973,6 +8152,148 @@
           "measured_on": "ru_na2o_al2o3",
           "wn": 1320,
           "note": "Fig. 3a (5%Ru-6.1%\"Na₂O\"/Al₂O₃ dual function material, methanation step, 320 °C, 20% H₂/N₂ after 1 h of 15% CO₂/N₂): νₛ(OCO) of formate at 1320 cm⁻¹, paired with νₐₛ at 1520, here formed from bidentate carbonate spilling over to the Ru-support interface."
+        },
+        {
+          "id": 591,
+          "key": "Tarasov.SituQuantificationReaction.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1390,
+          "measured_on": [
+            "cu_0",
+            "cu_zno_al"
+          ],
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 4B, same conditions as the 2890 cm⁻¹ claim: the symmetric OCO stretch of bidentate formate on Cu. In the switch from H₂/CO to H₂/CO₂ (Fig. 5A) the maximum moves to about 1420 cm⁻¹, which the paper attributes to the growing antisymmetric formate modes overlapping it."
+        },
+        {
+          "id": 592,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1357,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 4b, operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹: κ²-HCOO* on TiO₂, the partner of 1560 cm⁻¹; returns from 1334 cm⁻¹ in the ¹³CO₂ to ¹²CO₂ switch (Fig. 6b). Under D₂ the Re-D stretch lands on it."
+        },
+        {
+          "id": 593,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1376,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-300/400, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): νₛ(OCO) of formate, 1370 cm⁻¹ in the phase-domain spectra."
+        },
+        {
+          "id": 594,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1376,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/400, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): νₛ(OCO) of formate, 1370 cm⁻¹ in the phase-domain spectra."
+        },
+        {
+          "id": 595,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1376,
+          "measured_on": "ni_al2o3_500_800",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/800, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): νₛ(OCO) of formate, 1370 cm⁻¹ in the phase-domain spectra."
+        },
+        {
+          "id": 596,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1362,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2A, in situ DRIFTS of M-CZZ at 220 °C and 3.0 MPa after switching the feed from CO₂ to H₂: νₛ(OCO) of formate."
+        },
+        {
+          "id": 597,
+          "key": "Lopez-Luque.EngineeringPeripheralMetalOxide.2025",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1371,
+          "measured_on": [
+            "zr_4p",
+            "cu_zro2_dseries"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 3 and 4, operando DRIFTS of the Cu/ZrO₂ series at 493 K and 0.5 MPa, CO₂:H₂:Ar = 1:3:6, 200 mL min⁻¹, Table S5 and Fig. 3 (D15.2 as the showcase): the fingerprint band used to follow formate on ZrO₂ in the modulation experiments. The text elsewhere gives a doublet at about 1374 and 1390 cm⁻¹ as δ(CH) and νₛ, so the paper's own numbers for νₛ are not consistent."
+        },
+        {
+          "id": 598,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1375,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: formate. Mode assignment of the 1390/1375 pair is this collection's reading."
+        },
+        {
+          "id": 599,
+          "key": "Zabilskiy.UniqueInterplayCopper.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1372,
+          "measured_on": "cu_zno_al2o3",
+          "technique": "infrared",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1b, SSITKA-FTIR difference spectra of the commercial CZA (Alfa Aesar) at 533 K and 15 bar, H₂/CO₂ = 3, 25 cm³ min⁻¹, switching ¹²CO₂/H₂ and ¹³CO₂/H₂: ¹²C formate, with 1596 cm⁻¹."
+        },
+        {
+          "id": 705,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1372,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₛ(OCO) of bidentate formate, 1342 cm⁻¹ as DCOO."
+        },
+        {
+          "id": 706,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1298,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₛ(OCO) of monodentate formate (νₐₛ 1640), 1284 cm⁻¹ as DCOO. Monodentate formate has the higher νₐₛ and the lower νₛ of the two."
         }
       ],
       "intensity": "s",
@@ -7069,6 +8390,102 @@
           "id": 470,
           "wn": 1280,
           "note": "Table 1 (IRRAS, UHV, formic acid dosed at room temperature): δ(CH) of chelating formate (δchel) at 1280 cm⁻¹, in s-polarized light, 105 cm⁻¹ below the quasi-bidentate species: far more than this mode usually moves, and the lowest position the atlas holds for a formate C-H bend."
+        },
+        {
+          "id": 662,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1393,
+          "measured_on": "ni_al2o3_300_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-300/400, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): δ(CH) of formate, with 1591 and 1376 cm⁻¹."
+        },
+        {
+          "id": 663,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1393,
+          "measured_on": "ni_al2o3_500_400",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/400, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): δ(CH) of formate, with 1591 and 1376 cm⁻¹."
+        },
+        {
+          "id": 664,
+          "key": "Kock.ProbingReactiveIntermediates.2024",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1393,
+          "measured_on": "ni_al2o3_500_800",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table 2, Ni/Al₂O₃-500/800, steady-state DRIFTS at 350 °C and 1 bar under CO₂/H₂/He 4/12/104 mL min⁻¹ (Table 2, ±5 cm⁻¹): δ(CH) of formate, with 1591 and 1376 cm⁻¹."
+        },
+        {
+          "id": 665,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1386,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2A, in situ DRIFTS of M-CZZ at 220 °C and 3.0 MPa after switching the feed from CO₂ to H₂: δ(CH) of formate, with 1589 and 1362 cm⁻¹."
+        },
+        {
+          "id": 666,
+          "key": "Lopez-Luque.EngineeringPeripheralMetalOxide.2025",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1374,
+          "measured_on": "cu_zro2_dseries",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text and Table S5, operando DRIFTS of the Cu/ZrO₂ series at 493 K and 0.5 MPa, CO₂:H₂:Ar = 1:3:6, 200 mL min⁻¹, Table S5 and Fig. 3 (D15.2 as the showcase): δ(CH) of bidentate formate, the lower member of a doublet with 1390 cm⁻¹ (νₛ). The paper does not place this band on Cu or ZrO₂."
+        },
+        {
+          "id": 667,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1390,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: formate. Mode assignment of the 1390/1375 pair is this collection's reading."
+        },
+        {
+          "id": 703,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1386,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): δ(CH) of bidentate formate, 1029 cm⁻¹ as DCOO (ν(H)/ν(D) 1.35)."
+        },
+        {
+          "id": 704,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1350,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): δ(CH) of monodentate formate, a shoulder; 986 cm⁻¹ as DCOO (ν(H)/ν(D) 1.37)."
         }
       ],
       "intensity": "m",
@@ -7088,7 +8505,7 @@
       },
       "atoms": "diverse",
       "wn_start": 2920,
-      "wn_end": 2985,
+      "wn_end": 2995,
       "short": "δ(OCH)+νₐₛ(OCO) HCOO*",
       "description": "Formate combination band (HCOO*): bending + asymmetric stretch; diagnostic for HCOO*. Runs low enough on cationic-promoted Cu (~2923 cm⁻¹) to sit right on top of methoxy νₐₛ(CH₃) — the two are told apart by deuteration, which moves this combination out of the C-H region altogether while methoxy's own fundamental simply shifts down to its C-D position.",
       "based_on": [
@@ -7258,6 +8675,73 @@
           ],
           "wn": 2956,
           "note": "Fig. 5c and Table S5 (operando DRIFTS, 220 °C, 6 bar, 25 mL min⁻¹, switching H₂/CO₂ 3/1 → He/CO₂ 3/1), CuGa(0.20): δ(CH)+νₐₛ(OCO) of bidentate formate at 2956 cm⁻¹, unchanged from Cu/SiO₂, the paper’s argument that this formate is on Cu⁰ and not at the Cu-Ga₂O₃ interface."
+        },
+        {
+          "id": 631,
+          "key": "Zhou.CombiningAtomicLayer.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2931,
+          "measured_on": [
+            "cu_0",
+            "cu_sio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6a, Cu/SiO₂ (2.0 wt% Cu) at 230 °C, 20 bar, H₂/CO₂ = 3:1, 20 mL min⁻¹, about 30 mg catalyst: the second band the paper gives for μ-HCOO*(Cu), with 2856 cm⁻¹. The combination assignment is this collection's reading of the position; the paper names only the species."
+        },
+        {
+          "id": 632,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2950,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4a, operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹: one of the four κ²-HCOO* bands on TiO₂ (2950, 2869, 1560, 1357 cm⁻¹). The combination assignment is this collection's reading of the position; the paper lists it with the formate bands."
+        },
+        {
+          "id": 633,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2975,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4B, in situ DRIFTS of CZZ (which preparation is not stated in the passage read) at 220 °C and atmospheric pressure under CO₂ + H₂, 30 mL min⁻¹: one of the formate bands (2975, 2878, 1588, 1386, 1365 cm⁻¹). Switching to H₂ and raising the pressure converts the formate largely to methoxy, which vanishes when water vapour is added (Fig. 4C), the paper's case for methoxy hydrolysis to methanol."
+        },
+        {
+          "id": 634,
+          "key": "Meunier.QuantitativeAnalysisReactivity.2007",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2945,
+          "measured_on": "au_ce_la_o2",
+          "technique": "drifts",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 3a, operando DRIFTS of 0.6AuCL at 493 K under 2% CO + 7% H₂O in Ar, background under 7% H₂O/Ar at the same temperature: combination ν(C-H) + νₛ(OCO) of bidentate formate (2946 cm⁻¹ in Fig. 2b). Placement on the support is not stated."
+        },
+        {
+          "id": 708,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 2991,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): the νₐₛ(OCO) + δ(CH) combination of bidentate formate (1580 + 1386), 2567 cm⁻¹ as DCOO. It widened this band's window upward."
         }
       ],
       "tags": []
@@ -7417,6 +8901,33 @@
           ],
           "technique": "drifts",
           "note": "Fig. S17 (H₂/D₂ switching, 10 bar): MCR-resolved spectra of CuIn/SiO₂, 230 °C, H₂/CO₂ = 3, 10 NmL min⁻¹, after H₂ at 300 °C, under D₂/CO₂. κ²-DCOO* on Cu at 2169 cm⁻¹. No In³⁺-bound formate is resolved in this region."
+        },
+        {
+          "id": 646,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2180,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 5b, D₂ + CO₂ under the Fig. 4 conditions: κ²-DCOO* (2181 cm⁻¹ in the caption). It grows with the same profile as HCOO*, which the paper reads as no kinetic isotope effect on CO₂ activation to formate, while CD₃OD forms much more slowly than CH₃OH. On TiO₂ by the paper's placement of κ²-formate."
+        },
+        {
+          "id": 710,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 2176,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in D₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): ν(CD) of bidentate DCOO (2898 as HCOO)."
         }
       ],
       "intensity": "s",
@@ -7442,7 +8953,7 @@
       },
       "atoms": "O-C-O",
       "wn_start": 1560,
-      "wn_end": 1620,
+      "wn_end": 1635,
       "short": "νₐₛ(OCO) DCOO*",
       "description": "Asymmetric OCO stretch of deuterated formate. The OCO frame carries almost none of the hydrogen's motion, so this band moves by ten wavenumbers or so rather than by the mass factor that drags ν(CH) down to 2160 cm⁻¹. That near-invariance is the useful part: a band in this window that stays put under D₂ while the C-H window empties is the OCO stretch and nothing else. It remains the strongest formate feature under deuterium, so a deuterated spectrum still reads as formate here.",
       "based_on": [],
@@ -7457,6 +8968,46 @@
           "technique": "drifts",
           "tags": [],
           "note": "D₂-TPSR after CO₂ adsorption on precipitated Ga₂O₃ (Fig. S14): DCOO* made by the surface Ga-D, and the dominant band of the spectrum exactly as its protiated twin is at 1581 cm⁻¹ under H₂ (Fig. S13). Deuteration moves it up by 11 cm⁻¹, which is the whole shift. The Ga-D that made it is visible at 1429 cm⁻¹ in the same spectrum, so hydride and product are seen together."
+        },
+        {
+          "id": 689,
+          "key": "Yang.MechanisticStudiesMethanol.2013",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1590,
+          "measured_on": [
+            "cu_0",
+            "cu_sio2"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "transmission FTIR of 10 wt% Cu/SiO₂ pressed onto a tungsten mesh, pre-reduced, at 413 K and 6 bar in D₂/CO₂ = 3:1 (Fig. 3 inset, steady state): νₐₛ of bidentate DCOO on Cu. The δ(CH) of H-formate at 1360 cm⁻¹ moves off scale with D."
+        },
+        {
+          "id": 711,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1575,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in D₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₐₛ(OCO) of bidentate DCOO (1580 as HCOO)."
+        },
+        {
+          "id": 712,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1630,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in D₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₐₛ(OCO) of monodentate DCOO (1640 as HCOO)."
         }
       ],
       "intensity": "s",
@@ -7477,7 +9028,7 @@
         "branch": null
       },
       "atoms": "O-C-O",
-      "wn_start": 1310,
+      "wn_start": 1280,
       "wn_end": 1370,
       "short": "νₛ(OCO) DCOO*",
       "description": "Symmetric OCO stretch of deuterated formate, the partner of νₐₛ(OCO) DCOO*. Read the two together: the splitting between them is the same geometry diagnostic as on the protiated species, and comparing the pair against its protiated counterpart separates a real change of binding from the isotope shift. Deuteration is what clears this window, since δ(OCH) near 1380 cm⁻¹ moves away and leaves the symmetric stretch alone where the two normally sit on top of each other.",
@@ -7493,12 +9044,227 @@
           "technique": "drifts",
           "tags": [],
           "note": "D₂-TPSR after CO₂ adsorption on precipitated Ga₂O₃ (Fig. S14): the weak lower partner of the 1592 cm⁻¹ band. It sits 29 cm⁻¹ below the 1370 cm⁻¹ νₛ(OCO) the same group reports for HCOO* under H₂, a larger move than the asymmetric partner makes. The δ(CH) at 1386 cm⁻¹ that crowds this region under H₂ is gone, which is why the deuterated spectrum shows one component here where the protiated one shows two."
+        },
+        {
+          "id": 688,
+          "key": "Yang.MechanisticStudiesMethanol.2013",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1330,
+          "measured_on": [
+            "cu_0",
+            "cu_sio2"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "transmission FTIR of 10 wt% Cu/SiO₂ pressed onto a tungsten mesh, pre-reduced, at 413 K and 6 bar in D₂/CO₂ = 3:1 (Fig. 3 inset, steady state): sharp νₛ of bidentate DCOO on Cu, used to follow formate build-up. On adding ¹³CO it disappears while the antisymmetric band near 1600 cm⁻¹ remains."
+        },
+        {
+          "id": 713,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1342,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in D₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₛ(OCO) of bidentate DCOO (1372 as HCOO)."
+        },
+        {
+          "id": 714,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1284,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in D₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): νₛ(OCO) of monodentate DCOO (1298 as HCOO)."
         }
       ],
       "intensity": "w",
       "width": "medium",
       "confidence": "confirmed",
       "tags": []
+    },
+
+    {
+      "id": "formate_cd_bend",
+      "species": "formate",
+      "phase": "adsorbed",
+      "group": "formate",
+      "isotopologue_of": "formate_och_bend",
+      "isotope": "D",
+      "vibration": {
+        "category": "bend",
+        "subtype": "scissoring",
+        "branch": null
+      },
+      "atoms": "O-C-H",
+      "wn_start": 980,
+      "wn_end": 1040,
+      "short": "δ(OCD) DCOO*",
+      "description": "O-C-D bend of DCOO*, the deuterated twin of δ(OCH) HCOO*, moved down by a factor of about 1.35, from near 1385 to near 1030 cm⁻¹ for bidentate formate; monodentate formate sits lower, near 990. Deuteration takes it out of the crowded carboxylate window but drops it among the C-O stretches of methoxy and methanol and the gas CO₂ hot bands near 1046 and 1064, so read it together with ν(CD) DCOO*.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 735,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1029,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 3 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in D₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): δ(CD) of bidentate DCOO on gallia, 1386 cm⁻¹ as HCOO (ν(H)/ν(D) 1.35, calculated 1.36)."
+        },
+        {
+          "id": 736,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 986,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 3 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in D₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): δ(CD) of monodentate DCOO, 1350 cm⁻¹ as HCOO (ν(H)/ν(D) 1.37)."
+        }
+      ]
+    },
+    {
+      "id": "formate_13c_asym",
+      "species": "formate",
+      "phase": "adsorbed",
+      "group": "formate",
+      "isotopologue_of": "formate_asym",
+      "isotope": "¹³C",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "asymmetric",
+        "branch": null
+      },
+      "atoms": "O-C-O",
+      "wn_start": 1520,
+      "wn_end": 1560,
+      "short": "νₐₛ(O¹³CO) H¹³COO*",
+      "description": "Asymmetric OCO stretch of formate carrying ¹³C, about 40 to 45 cm⁻¹ below the ¹²C band. Its appearance and the matching loss of the ¹²C band in a ¹²CO₂/¹³CO₂ switch is what identifies the formate as built from the fed CO₂, and the rate of exchange is what SSITKA-IR reads.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 650,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1527,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6b, steady state in H₂ + ¹³CO₂ under the Fig. 4 conditions before the switch to ¹²CO₂: κ²-H¹³COO* on TiO₂, replaced by κ²-H¹²COO* at 1560 cm⁻¹ after the switch. 1527 is also the value in the Fig. 5 caption."
+        },
+        {
+          "id": 651,
+          "key": "Zabilskiy.UniqueInterplayCopper.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1551,
+          "measured_on": "cu_zno_al2o3",
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 1b, SSITKA-FTIR difference spectra of the commercial CZA (Alfa Aesar) at 533 K and 15 bar, H₂/CO₂ = 3, 25 cm³ min⁻¹, switching ¹²CO₂/H₂ and ¹³CO₂/H₂: ¹³C-labelled formate appearing as the 1596 cm⁻¹ band decays."
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "formate_13c_sym",
+      "species": "formate",
+      "phase": "adsorbed",
+      "group": "formate",
+      "isotopologue_of": "formate_sym",
+      "isotope": "¹³C",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "symmetric",
+        "branch": null
+      },
+      "atoms": "O-C-O",
+      "wn_start": 1320,
+      "wn_end": 1340,
+      "short": "νₛ(O¹³CO) H¹³COO*",
+      "description": "Symmetric OCO stretch of formate carrying ¹³C, roughly 25 to 45 cm⁻¹ below the ¹²C band, the partner of νₐₛ(O¹³CO). It moves out from under δ(OCH), which helps when the ordinary pair overlaps.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 652,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1334,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6b, steady state in H₂ + ¹³CO₂ under the Fig. 4 conditions: the symmetric partner of 1527 cm⁻¹, replaced by 1357 cm⁻¹ after the switch to ¹²CO₂."
+        },
+        {
+          "id": 653,
+          "key": "Zabilskiy.UniqueInterplayCopper.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1328,
+          "measured_on": "cu_zno_al2o3",
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 1b, SSITKA-FTIR difference spectra of the commercial CZA (Alfa Aesar) at 533 K and 15 bar, H₂/CO₂ = 3, 25 cm³ min⁻¹, switching ¹²CO₂/H₂ and ¹³CO₂/H₂: ¹³C-labelled formate, with 1551 cm⁻¹."
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "formate_13c_ch_stretch",
+      "species": "formate",
+      "phase": "adsorbed",
+      "group": "formate",
+      "isotopologue_of": "formate_ch_stretch",
+      "isotope": "¹³C",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-H",
+      "wn_start": 2805,
+      "wn_end": 2825,
+      "short": "ν(¹³CH) H¹³COO*",
+      "description": "C-H stretch of formate carrying ¹³C. The heavier carbon moves it only about 15 cm⁻¹, far less than the OCO stretches, because the hydrogen does nearly all the moving; a small shift here is expected, not a sign of a different species.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 682,
+          "key": "Meunier.QuantitativeAnalysisReactivity.2007",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2816,
+          "measured_on": "au_ce_la_o2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 3b, same conditions with 2% ¹³CO + 7% H₂O in Ar: the formate C-H band after exchange, from 2832 cm⁻¹."
+        }
+      ],
+      "confidence": "confirmed"
     },
 
     // ---------------------------------------------------------------------------
@@ -7777,6 +9543,110 @@
           "form": "adsorbed",
           "note": "Fig. 6a of the Account, adapted from Zimmerli et al. (its ref. 42, the original not read): operando DRIFTS of Ni₆₅Ga₃₅@SiO₂ (Ni₃Ga alloy, pre-activated in H₂ at 300 °C) at 230 °C, 20 bar, CO₂/H₂/N₂ = 1:3:1, GHSV 60 L g⁻¹ h⁻¹: minor peak at 2962 cm⁻¹, with 2860 cm⁻¹, assigned to methoxy; the Account ties its growth to the methanol formation rate (Fig. 6b). Ni₆₅Ga₃₅ makes methanol at 54 % selectivity and no methane, against about 88 % CH₄ over Ni without Ga.",
           "tags": []
+        },
+        {
+          "id": 613,
+          "key": "Tarasov.SituQuantificationReaction.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2950,
+          "measured_on": "cu_zno_al",
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 4B, H₂/CO feed (CO/H₂/Ar/He 14/59/4/23) at 523 K and 30 bar, gas phase subtracted: clearly identified as the methoxy C-H stretch, with small contributions near 1020 cm⁻¹ and not part of gas-phase CH₃OH. Under H₂/CO₂ the same position is only a shoulder. The paper says C-H stretch; the antisymmetric band is this collection's reading of the position."
+        },
+        {
+          "id": 614,
+          "key": "Zhou.CombiningAtomicLayer.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2958,
+          "measured_on": [
+            "sio2",
+            "cuzn_sio2_ald"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6b, Cu-Zn(5)/SiO₂ at 230 °C, 20 bar, H₂/CO₂ = 3:1, 20 mL min⁻¹, about 30 mg catalyst: the second band of CH₃O*(SiO₂), with 2858 cm⁻¹."
+        },
+        {
+          "id": 615,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2926,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4B, in situ DRIFTS of CZZ (which preparation is not stated in the passage read) at 220 °C and atmospheric pressure under CO₂ + H₂, 30 mL min⁻¹: methoxy (2926, 2821, 1145, 1043 cm⁻¹), formed from formate and removed by water (Fig. 4C)."
+        },
+        {
+          "id": 616,
+          "key": "Lopez-Luque.EngineeringPeripheralMetalOxide.2025",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2942,
+          "measured_on": [
+            "cu_0",
+            "cu_zro2_dseries"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table S5, operando DRIFTS of the Cu/ZrO₂ series at 493 K and 0.5 MPa, CO₂:H₂:Ar = 1:3:6, 200 mL min⁻¹, Table S5 and Fig. 3 (D15.2 as the showcase): H₃CO* on Cu⁰."
+        },
+        {
+          "id": 617,
+          "key": "Lopez-Luque.EngineeringPeripheralMetalOxide.2025",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2929,
+          "measured_on": [
+            "zr_4p",
+            "cu_zro2_dseries"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Table S5, operando DRIFTS of the Cu/ZrO₂ series at 493 K and 0.5 MPa, CO₂:H₂:Ar = 1:3:6, 200 mL min⁻¹, Table S5 and Fig. 3 (D15.2 as the showcase): monodentate H₃CO* on Zr(IV) of the ZrO₂."
+        },
+        {
+          "id": 618,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2945,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: C-H band of bridging methoxy (with 1090 and 2845 cm⁻¹). The antisymmetric assignment is this collection's reading."
+        },
+        {
+          "id": 694,
+          "key": "Sugiyama.RoomTemperatureCO2Hydrogenation.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2925,
+          "measured_on": [
+            "mo_0",
+            "h_pdmo_mo2n"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4c, in situ DRIFTS of h-PdMo/Mo₂N (4.4 wt% Pd) reduced in H₂ at 300 °C for 2 h, then at room temperature under CO₂:H₂ = 1:3, 20 mL min⁻¹ (SI methods): νₐₛ(CH) of CH₃O*, against 2915 cm⁻¹ on Mo of reduced MoS₂ and 2960 on Pd metal (both quoted)."
+        },
+        {
+          "id": 715,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 2942,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): methoxy from 523 K upwards, with 2831 and ν(CO) 1056. The paper labels 2942 νₛ(CH) and 2831 νₐₛ(CH); the atlas files the higher one as νₐₛ. Formed from the polydentate carbonate via formate on gallia alone."
         }
       ],
       "intensity": "m",
@@ -8082,6 +9952,84 @@
           "form": "adsorbed",
           "note": "Fig. 6a of the Account, adapted from Zimmerli et al. (its ref. 42, the original not read): operando DRIFTS of Ni₆₅Ga₃₅@SiO₂ (Ni₃Ga alloy, pre-activated in H₂ at 300 °C) at 230 °C, 20 bar, CO₂/H₂/N₂ = 1:3:1, GHSV 60 L g⁻¹ h⁻¹: minor peak at 2860 cm⁻¹, the partner of 2962 cm⁻¹, assigned to methoxy.",
           "tags": []
+        },
+        {
+          "id": 635,
+          "key": "Zhou.CombiningAtomicLayer.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2858,
+          "measured_on": [
+            "sio2",
+            "cuzn_sio2_ald"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 6b, Cu-Zn(5)/SiO₂ at 230 °C, 20 bar, H₂/CO₂ = 3:1, 20 mL min⁻¹, about 30 mg catalyst: CH₃O*(SiO₂), methoxy on the silica, with 2958 cm⁻¹ and alongside adsorbed CH₃OH* at 2981 cm⁻¹."
+        },
+        {
+          "id": 636,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2821,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4B, in situ DRIFTS of CZZ (which preparation is not stated in the passage read) at 220 °C and atmospheric pressure under CO₂ + H₂, 30 mL min⁻¹: methoxy, with 2926 cm⁻¹."
+        },
+        {
+          "id": 637,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2845,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: C-H band of bridging methoxy (with 1090 and 2945 cm⁻¹)."
+        },
+        {
+          "id": 638,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2825,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: C-H band of linear methoxy, with 1190 and 1150 cm⁻¹. The paper gives 1190 cm⁻¹ to ν(C-O) of linear methoxy while noting it has also been read as δ(CH₃) of bridging methoxy; it lies above the monodentate C-O window and is not recorded."
+        },
+        {
+          "id": 693,
+          "key": "Sugiyama.RoomTemperatureCO2Hydrogenation.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2852,
+          "measured_on": [
+            "mo_0",
+            "h_pdmo_mo2n"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4c, in situ DRIFTS of h-PdMo/Mo₂N (4.4 wt% Pd) reduced in H₂ at 300 °C for 2 h, then at room temperature under CO₂:H₂ = 1:3, 20 mL min⁻¹ (SI methods): νₛ(CH) of CH₃O*, against 2846 cm⁻¹ on Mo of reduced MoS₂ and 2860 on Pd metal (both quoted). The same methoxy bands are seen on bulk h-PdMo, growing from 25 to 80 °C (Fig. S19)."
+        },
+        {
+          "id": 716,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 2831,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): the lower methoxy C-H band (labelled νₐₛ in the paper, see the 2942 claim)."
         }
       ],
       "intensity": "m",
@@ -8262,6 +10210,17 @@
           "form": "adsorbed",
           "tags": [],
           "note": "Fig. 1A and Table 1 (conditions as on the formate C–H stretch): the C–O stretch of the paper's methoxy type I at 1150 cm⁻¹, paired with 2927 and 2822 in the C–H region. The 1159 cm⁻¹ value is from the difference spectrum of Fig. 3b, where it appears pointing downward 9 s after CO₂ removal, meaning methoxy newly formed. The paper places that one on the zirconia rather than on the copper, because the C–O stretch of methoxy on Cu(100) is reported at 998 cm⁻¹, far below anything seen here. Type I and type II are named as such and not resolved into binding geometries, so the monodentate placement is the author's."
+        },
+        {
+          "id": 679,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1146,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2A, in situ DRIFTS of M-CZZ at 220 °C and 3.0 MPa after switching the feed from CO₂ to H₂, after 10 min: methoxy, alongside methanol bands. The paper says only methoxy; the monodentate C-O assignment is this collection's reading of the position."
         }
       ],
       "intensity": "s",
@@ -8339,6 +10298,57 @@
           "form": "adsorbed",
           "tags": [],
           "note": "Fig. 1A and Table 1 (conditions as on the formate C–H stretch): the C–O stretch of the paper's methoxy type II at 1049 cm⁻¹, sharing 2927 and 2822 with type I. The two types are named I and II and never resolved into binding geometries, so the bidentate placement is the author's reading of the position rather than the paper's claim."
+        },
+        {
+          "id": 680,
+          "key": "Wang.StrongEvidenceRole.2020",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1043,
+          "measured_on": "cu_zno_zro2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4B, in situ DRIFTS of CZZ (which preparation is not stated in the passage read) at 220 °C and atmospheric pressure under CO₂ + H₂, 30 mL min⁻¹: methoxy. The bidentate C-O assignment is this collection's reading of the position; the paper names only methoxy, and gas or adsorbed methanol has bands nearby at 1056 and 1032 cm⁻¹."
+        },
+        {
+          "id": 681,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1090,
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: ν(C-O) of bridging methoxy, used to follow it; two bridging methoxy groups give dimethyl ether when methanol is removed."
+        },
+        {
+          "id": 692,
+          "key": "Sugiyama.RoomTemperatureCO2Hydrogenation.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1051,
+          "measured_on": [
+            "mo_0",
+            "h_pdmo_mo2n"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 4c, in situ DRIFTS of h-PdMo/Mo₂N (4.4 wt% Pd) reduced in H₂ at 300 °C for 2 h, then at room temperature under CO₂:H₂ = 1:3, 20 mL min⁻¹ (SI methods): ν(CO) of CH₃O*, placed on Mo sites like the CO. The paper says only ν(CO); the bidentate band is this collection's reading of the position."
+        },
+        {
+          "id": 717,
+          "medium": "gas",
+          "form": "adsorbed",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1056,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): ν(CO) of methoxy on β-Ga₂O₃, 1060 cm⁻¹ in the Fig. 5 legend. The paper does not name the coordination; filed under the bridged band by position."
         }
       ],
       "intensity": "m",
@@ -8365,7 +10375,7 @@
         "branch": null
       },
       "atoms": "H-C-H",
-      "wn_start": 2072,
+      "wn_start": 2058,
       "wn_end": 2088,
       "short": "νₛ(CD₃) CD₃O*",
       "description": "CD₃ symmetric stretch of deuterated methoxy, the one methoxy band that survives deuteration as a cleanly resolvable feature. In the ordinary C-H region methoxy overlaps formate's combination band and adsorbed methanol; here it sits about 80 cm⁻¹ clear of the deuterated formate bands and can be integrated on its own. The neighbourhood is crowded in a different way, since CO on reduced metals and CO₂ combination bands absorb here.",
@@ -8422,6 +10432,20 @@
           ],
           "wn": 2080,
           "note": "Fig. S17 (H₂/D₂ switching, 10 bar, 230 °C, H₂/CO₂ = 3, 10 NmL min⁻¹, after H₂ at 300 °C, under D₂/CO₂), CuIn/SiO₂ made by surface organometallic chemistry: CD₃O* on the silica at 2080 cm⁻¹, unshifted by the promoter."
+        },
+        {
+          "id": 647,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2061,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 5b, D₂ + CO₂ under the Fig. 4 conditions: CD₃O* (2063 cm⁻¹ in the caption), tracking the slow CD₃OD formation and running opposite to OD* at 2704 cm⁻¹. Methanol adsorption followed by D₂ titration puts this methoxy on Ti-OH sites of the TiO₂ support. The ¹³C methoxy of the ¹³CO₂ run, at 2827 cm⁻¹, has no band here."
         }
       ],
       "intensity": "m",
@@ -10010,6 +12034,45 @@
           "technique": "drifts",
           "tags": [],
           "note": "Fig. 2 (the same silica at 50, 150 and 250 °C in Ar, referenced to its own spectrum at 350 °C): new free silanols at 3743 cm⁻¹ and hydrogen-bonded hydroxyls around 3445 cm⁻¹, both clearer the lower the temperature, as the surface partly rehydrates. The same difference spectra grow spurious bands in the carbonyl region (see lattice overtones SiO₂)."
+        },
+        {
+          "id": 685,
+          "key": "Meunier.QuantitativeAnalysisReactivity.2007",
+          "form": "surface",
+          "medium": "gas",
+          "wn": 3658,
+          "measured_on": "au_ce_la_o2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 2a, 0.6AuCL at 493 K under 7% H₂O in Ar: doubly coordinated (type II) hydroxyls on a strongly hydroxylated surface, above a broad hydrogen-bonded OH band from 3700 to 2500 cm⁻¹."
+        },
+        {
+          "id": 686,
+          "key": "OliveiraCabral.KineticDRIFTSStudies.2024",
+          "form": "surface",
+          "medium": "gas",
+          "wn": 3747,
+          "measured_on": [
+            "sioh",
+            "ru_sio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 1 and 2, steady-state DRIFTS of 0.6 wt% Ru/SiO₂ reduced in situ in H₂ at 400 °C: a negative band, silanols of the support consumed under the CO₂-containing feeds, with a second at 3400 cm⁻¹."
+        },
+        {
+          "id": 687,
+          "key": "Matyshak.PropertiesSurfaceCompounds.2009",
+          "form": "surface",
+          "medium": "gas",
+          "wn": [
+            3725,
+            3685
+          ],
+          "measured_on": "al2o3_gamma",
+          "technique": "transmission",
+          "tags": [],
+          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: two hydroxyl types consumed as methoxy forms (negative bands); 3725 cm⁻¹ grows back as methoxy desorbs."
         }
       ],
       "tags": []
@@ -10029,7 +12092,7 @@
       },
       "atoms": "O-H",
       "wn_start": 2580,
-      "wn_end": 2720,
+      "wn_end": 2760,
       "short": "ν(OD) surface",
       "description": "A surface hydroxyl measured under D₂ or D₂O. The O-D stretch sits at about 1/1.36 of the O-H position, moving the hydroxyl region from 3400 to 3750 cm⁻¹ down into 2500 to 2750 cm⁻¹, where little else on an oxide absorbs. The pattern of components survives the shift, so it is the cleanest way to prove a band is a hydroxyl and to count how many kinds a surface carries. It overlaps the C-D stretches of deuterated adsorbates.",
       "based_on": [],
@@ -10044,6 +12107,34 @@
           "technique": "drifts",
           "tags": [],
           "note": "Figs. 1 and S3 (precipitated Ga₂O₃, 0.1 MPa D₂ at 450 °C): the deuterated counterpart of the 3685 and 3532 cm⁻¹ hydroxyl pair, formed alongside the Ga-D bands. Both components are recorded on this one band because the paper reports them together and does not pair each with its own hydroxyl, though the ratios (1.37 and 1.36) follow the same order."
+        },
+        {
+          "id": 648,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "form": "surface",
+          "medium": "gas",
+          "wn": 2704,
+          "measured_on": [
+            "tio2",
+            "re_tio2"
+          ],
+          "technique": "drifts",
+          "tags": [],
+          "note": "Fig. 5b, D₂ + CO₂ under the Fig. 4 conditions: terminal deuteroxyl OD*, which the paper calls Ti-OD, behaving opposite to CD₃O*. Not formed over bare TiO₂ under the same treatment (Fig. S9, SI not read), which the paper takes as proof that Re dissociates H₂ and spills it over to the support."
+        },
+        {
+          "id": 649,
+          "key": "Yang.MechanisticStudiesMethanol.2013",
+          "form": "surface",
+          "medium": "gas",
+          "wn": 2755,
+          "measured_on": [
+            "sioh",
+            "cu_sio2"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "transmission FTIR of 10 wt% Cu/SiO₂ pressed onto a tungsten mesh, pre-reduced, at 413 K and 6 bar in D₂/CO₂ = 3:1 (Fig. 3 inset, steady state): silanol OD of the silica support during D₂ transients, with adsorbed D₂O as a weak broad band at 2580 cm⁻¹. A broad 2500 to 2700 cm⁻¹ absorption after adding D₂O is given to OD on copper."
         }
       ],
       "intensity": "w",
@@ -10459,6 +12550,21 @@
           "technique": "drifts",
           "tags": ["isotope-labeling"],
           "note": "Fig. 1: the dominant component of the hydride pair on precipitated Ga₂O₃ under 0.1 MPa H₂ at 450 °C, assigned to H on octahedrally coordinated gallium with the O-H at 3532 cm⁻¹. Formation needs temperature: the band is weak at room temperature and grows monotonically above 150 °C (Fig. 2a), matching the onset of H₂-D₂ exchange. Ar purging removes it within 30 min at 450 °C and it returns on re-admitting H₂, so the dissociation is reversible (Figs. S5, S6). Coverage tracks the pretreatment, O₂ < Ar < H₂ (Fig. S9). It is inert to CO₂, CO, O₂, N₂ and Ar at 150 °C; at 200 °C both O₂ and CO₂ consume it, giving water and formate, while N₂ and CO leave it untouched even above 450 °C (Fig. 4)."
+        },
+        {
+          "id": 718,
+          "medium": "gas",
+          "form": "surface",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1990,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 1 and Table 2 (transmission, prereduced β-Ga₂O₃ wafer, TPR in H₂/CO₂ = 3 at 0.1 MPa, 323 to 723 K): Gaᵟ⁺-H stretch. Seen during the H₂ reduction (about four times stronger in pure H₂), it emerges under H₂/CO₂ and grows above 473 K to a plateau near 650 K; its onset coincides with the hydrogenation of polydentate carbonate to formate. Confirmed by H/D exchange, Ga-D at 1430 cm⁻¹ on another gallia sample."
         }
       ],
       "intensity": "w",
@@ -10495,6 +12601,19 @@
           "technique": "drifts",
           "tags": [],
           "note": "Figs. 1 and S3 (in-situ DRIFTS, precipitated Ga₂O₃, 0.1 MPa D₂ at 450 °C): the deuteride pair, with the same shoulder-plus-main shape as the hydride pair and in the same intensity order, so 1442 cm⁻¹ pairs with 2011 cm⁻¹ and 1430 cm⁻¹ with 1988 cm⁻¹. The measured ν(Ga-H)/ν(Ga-D) ratio is 1.39 against 1.40 from the reduced masses. The paper does not assign the two deuteride components to the two Ga coordinations itself, so only the generic Ga centre is recorded here. A D₂ temperature-programmed surface reaction after CO₂ adsorption puts the band at 1429 cm⁻¹ (Fig. S14)."
+        },
+        {
+          "id": 719,
+          "medium": "gas",
+          "form": "surface",
+          "key": "Collins.InfraredStudyIntermediates.2004",
+          "wn": 1430,
+          "measured_on": [
+            "ga2o3"
+          ],
+          "technique": "transmission",
+          "tags": [],
+          "note": "Section 3.1 text (transmission, gallium oxide exposed to D₂): Gaᵟ⁺-D, quoted as the H/D exchange check of the 1990 cm⁻¹ Ga-H band; measured on another gallia sample, conditions not given in this paper."
         }
       ],
       "intensity": "m",
@@ -10543,6 +12662,72 @@
       "tags": [
         "misassignment-warning"
       ]
+    },
+    {
+      "id": "reh_stretch",
+      "species": "hydride",
+      "phase": "surface",
+      "group": "hydride",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "Re-H",
+      "wn_start": 1955,
+      "wn_end": 1975,
+      "short": "ν(Re-H)",
+      "description": "Terminal hydride on rhenium, formed when H₂ is dissociated on supported Re. It sits in the carbonyl region and is usually hidden under Re carbonyls; shifting the carbonyls with ¹³CO or the hydride itself with D₂ is what makes it visible as a band of its own.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 639,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "form": "surface",
+          "medium": "gas",
+          "wn": 1965,
+          "measured_on": "re_tio2",
+          "technique": "drifts",
+          "tags": [
+            "isotope-labeling"
+          ],
+          "note": "Fig. 4c, operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹. Present from reduction and appearing with κ²-HCOO* within 0.25 min. It normally overlaps the carbonyls and is resolved by shifting them with ¹³CO₂ (Fig. S6) and by exchanging it to Re-D with D₂ (Fig. S5), SI figures not read. The paper leaves open whether the hydride feeds formate via carbonate on TiO₂ or by direct hydride transfer on Re. Placed on the catalyst only: the paper names rhenium, not its oxidation state."
+        }
+      ],
+      "confidence": "confirmed"
+    },
+    {
+      "id": "red_stretch",
+      "species": "hydride",
+      "phase": "surface",
+      "group": "hydride",
+      "isotopologue_of": "reh_stretch",
+      "isotope": "D",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "Re-H",
+      "wn_start": 1345,
+      "wn_end": 1365,
+      "short": "ν(Re-D)",
+      "description": "The Re-H stretch after exchange with D₂, near 1/1.4 of the hydride position. It lands on the symmetric OCO stretch of formate, so its growth can be mistaken for formate.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 640,
+          "key": "Phongprueksathat.BifunctionalityReSupported.2023",
+          "form": "surface",
+          "medium": "gas",
+          "wn": 1355,
+          "measured_on": "re_tio2",
+          "technique": "drifts",
+          "tags": [],
+          "note": "Main text, D₂ + CO₂ under the Fig. 4 conditions (operando DRIFTS of 10 mg pre-reduced 3 wt% Re/TiO₂ at 150 °C and 10 bar, H₂/CO₂ = 3, 10 NmL min⁻¹; Fig. S5, SI not read): the Re-H formed during reduction is consumed by D₂ exchange, red-shifted to Re-D at 1355 cm⁻¹, where it overlaps κ²-HCOO*."
+        }
+      ],
+      "confidence": "likely"
     },
 
     {

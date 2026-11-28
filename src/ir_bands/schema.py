@@ -138,8 +138,8 @@ REFINEMENT_ATTRIBUTES = (
 # inherits its parent's kind and authors none of its own.
 SiteKind = Literal["metal", "atom", "cation", "anion", "defect", "interface", "bronsted", "hydroxyl"]
 VALID_SITE_KINDS = {"metal", "atom", "cation", "anion", "defect", "interface", "bronsted", "hydroxyl"}
-MaterialKind = Literal["oxide", "mixed oxide", "halide"]
-VALID_MATERIAL_KINDS = {"oxide", "mixed oxide", "halide"}
+MaterialKind = Literal["oxide", "mixed oxide", "halide", "nitride"]
+VALID_MATERIAL_KINDS = {"oxide", "mixed oxide", "halide", "nitride"}
 #: Which kinds each level may carry.
 KINDS_BY_LEVEL = {"site": VALID_SITE_KINDS, "material": VALID_MATERIAL_KINDS}
 

@@ -25,7 +25,7 @@ export type Form = 'free' | 'dissolved' | 'adsorbed' | 'surface' | 'lattice';
 /** A key of data/techniques.jsonc. */
 export type Technique = string;
 export type SurfaceLevel = 'site' | 'material';
-export type MaterialKind = 'oxide' | 'mixed oxide' | 'halide';
+export type MaterialKind = 'oxide' | 'mixed oxide' | 'halide' | 'nitride';
 /** How far a claim places its species: on a site, on a material (a part of
  *  the specimen, or a specimen that is one compound), or only on a composite
  *  specimen, seen there and not located in it. */
