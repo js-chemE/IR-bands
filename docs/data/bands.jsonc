@@ -454,7 +454,7 @@
     // number (see the preamble); a new claim takes this one and the mark goes
     // up by one. It never goes down, so a deleted claim's number is never
     // handed out again.
-    "next_claim_id": 737
+    "next_claim_id": 775
   },
 
   // ---------------------------------------------------------------------------
@@ -527,6 +527,14 @@
       "label": "Carbonyl*",
       "color": "#7D6128"
     },
+    "formyl": {
+      "label": "Formyl*",
+      "color": "#B07A2A"
+    },
+    "carboxyl": {
+      "label": "Carboxyl*",
+      "color": "#9E4A3A"
+    },
     "carbonate": {
       "label": "Carbonate*",
       "color": "#5A1B00"
@@ -539,9 +547,17 @@
       "label": "Methoxy*",
       "color": "#184E37"
     },
+    "ethoxy": {
+      "label": "Ethoxy*",
+      "color": "#5B7F1E"
+    },
     "methanol_product": {
       "label": "MeOH",
       "color": "#02985F"
+    },
+    "ethanol": {
+      "label": "EtOH",
+      "color": "#55B88A"
     },
     "co2": {
       "label": "CO₂",
@@ -624,11 +640,15 @@
     ["co_metal"],
     ["co_cation"],
     ["carbonyl"],
+    ["formyl"],
+    ["carboxyl"],
     ["carbonate"],
     ["bicarbonate"],
     ["formate"],
     ["methoxy"],
+    ["ethoxy"],
     ["methanol_product"],
+    ["ethanol"],
     ["water"],
     ["hydride"],
     ["support_oh"],
@@ -668,7 +688,7 @@
       "note": "Everything the CO₂-to-oxygenates/RWGS/methanation story touches.",
       "groups": [
         "water", "formate", "carbonate", "bicarbonate",
-        "methoxy", "methanol_product", "co2", "co", "ch4",
+        "methoxy", "ethoxy", "methanol_product", "ethanol", "co2", "co", "ch4",
         "co_metal", "co_cation", "hydride"
       ]
     },
@@ -693,9 +713,9 @@
       "note": "Everything that only exists because there is a solid under it.",
       "groups": [
         "support_oh", "support", "alumina", "silica", "hydride",
-        "formate", "carbonate", "bicarbonate", "carbonyl", "methoxy",
+        "formate", "carbonate", "bicarbonate", "carbonyl", "formyl", "carboxyl", "methoxy", "ethoxy",
         "co_metal", "co_cation",
-        "co2", "methanol_product"
+        "co2", "methanol_product", "ethanol"
       ],
       "phases": ["adsorbed", "surface", "solid"]
     },
@@ -4486,7 +4506,7 @@
       "id": "formyl_co_stretch",
       "species": "formyl",
       "phase": "adsorbed",
-      "group": "carbonyl",
+      "group": "formyl",
       "vibration": {
         "category": "stretch",
         "subtype": null,
@@ -4542,7 +4562,7 @@
       "id": "formyl_ch_stretch",
       "species": "formyl",
       "phase": "adsorbed",
-      "group": "carbonyl",
+      "group": "formyl",
       "vibration": {
         "category": "stretch",
         "subtype": null,
@@ -4556,6 +4576,69 @@
       "based_on": [],
       "references": [],
       "tags": []
+    },
+    {
+      "id": "carboxyl_co_stretch",
+      "species": "carboxyl",
+      "phase": "adsorbed",
+      "group": "carboxyl",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C=O",
+      "wn_start": 1740,
+      "wn_end": 1780,
+      "short": "ν(C=O) COOH*",
+      "description": "C=O stretch of carboxyl (hydroxycarbonyl, COOH*), CO₂ hydrogenated on oxygen and bound through carbon. Overlaps formyl and formic acid carbonyls in the same region, so an assignment from this band alone is weak.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 759,
+          "key": "Tarasov.SituQuantificationReaction.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1760,
+          "measured_on": "cu_zno_al",
+          "technique": "infrared",
+          "tags": [],
+          "note": "Fig. 5A, high-pressure in situ IR of Cu/ZnO:Al at 523 K and 30 bar, switching from H₂/CO to H₂/CO₂, gas phase subtracted: part of a 'carboxylate species' given with 3040, 1760 and 1230 cm⁻¹. The paper's word is carboxylate; filing it as COOH* is this collection's reading, from the C=O and C-O pair. The same 1760 cm⁻¹ is also given to formyl in this paper, and the paper says broad bands leave carboxylates only possible."
+        }
+      ],
+      "confidence": "tentative"
+    },
+    {
+      "id": "carboxyl_coh_stretch",
+      "species": "carboxyl",
+      "phase": "adsorbed",
+      "group": "carboxyl",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-O",
+      "wn_start": 1035,
+      "wn_end": 1055,
+      "short": "ν(C-OH) COOH*",
+      "description": "C-OH stretch of carboxyl (COOH*), its single C-O bond. Lies on the methoxy and ethoxy C-O stretches and on adsorbed carbonate, so on its own it is a weak marker.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 760,
+          "key": "Ma.DirectElectroreductionCarbonate.2023",
+          "medium": "liquid",
+          "form": "adsorbed",
+          "wn": 1045,
+          "measured_on": "cu_0",
+          "technique": "raman",
+          "laser_nm": 633,
+          "tags": [],
+          "note": "Fig. 1a, in situ Raman of a polished and anodically roughened Cu electrode in CO₂-saturated 0.1 M KHCO₃, swept from open circuit to −1.2 V vs. RHE, 633 nm He-Ne laser through a Teflon-wrapped water-immersion objective: a shoulder ascribed to ν(C-OH) of *COOH, beside the adsorbed carbonate band at 1079 to 1070 cm⁻¹. The potential at which the shoulder is seen is not stated in the passage read."
+        }
+      ],
+      "confidence": "tentative"
     },
     {
       "id": "formaldehyde_co_stretch",
@@ -10488,6 +10571,447 @@
       "confidence": "likely",
       "tags": []
     },
+    {
+      "id": "ethoxy_ch3_asym",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "asymmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 2960,
+      "wn_end": 2980,
+      "short": "νₐₛ(CH₃) C₂H₅O*",
+      "description": "Antisymmetric stretch of the ethoxy methyl group, the highest of its C-H stretches. It sits on top of the same mode of adsorbed ethanol, so the C-H region alone does not tell ethoxy from undissociated ethanol; the O-H bend and the C-O stretches do.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 737,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 2971,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: νₐₛ(CH₃) of C₂H₅O*, the paper following Hussein et al. for the assignments. Ethoxy and adsorbed ethanol are both on the surface at this temperature."
+        },
+        {
+          "id": 766,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2968,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_ch2_asym",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "asymmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 2920,
+      "wn_end": 2940,
+      "short": "νₐₛ(CH₂) C₂H₅O*",
+      "description": "Antisymmetric stretch of the ethoxy CH₂ group, between the methyl antisymmetric and symmetric stretches. Close to methoxy's antisymmetric C-H stretch, so on a surface carrying both it is not a clean marker for either.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 738,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 2931,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: νₐₛ(CH₂) of C₂H₅O*."
+        },
+        {
+          "id": 767,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2925,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_ch3_sym",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "symmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 2860,
+      "wn_end": 2880,
+      "short": "νₛ(CH₃) C₂H₅O*",
+      "description": "Symmetric stretch of the ethoxy methyl group. It lands among the formate C-H band and methoxy's symmetric stretch, which is why ethoxy is assigned from the full set of its bands rather than from this one.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 739,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 2870,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: νₛ(CH₃) of C₂H₅O*."
+        },
+        {
+          "id": 768,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2880,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_ch2_scissor",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "bend",
+        "subtype": "scissoring",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 1465,
+      "wn_end": 1480,
+      "short": "δ(CH₂) scissor C₂H₅O*",
+      "description": "Scissoring of the ethoxy CH₂ group, just above the methyl deformations. Methoxy has no CH₂ and no band of this kind.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 740,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1473,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: CH₂ scissoring of C₂H₅O*."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_ch3_bend_asym",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "bend",
+        "subtype": "asymmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 1440,
+      "wn_end": 1455,
+      "short": "δₐₛ(CH₃) C₂H₅O*",
+      "description": "Antisymmetric deformation of the ethoxy methyl group. In the window methoxy's methyl deformation also occupies, so a band here is not by itself evidence of a C₂ species.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 741,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1447,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: CH₃ antisymmetric bending of C₂H₅O*."
+        },
+        {
+          "id": 769,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1448,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide (and adsorbed ethanol). The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_ch3_bend_sym",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "bend",
+        "subtype": "symmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 1370,
+      "wn_end": 1390,
+      "short": "δₛ(CH₃) umbrella C₂H₅O*",
+      "description": "Symmetric (umbrella) deformation of the ethoxy methyl group. It overlaps the formate C-H bend and symmetric OCO stretch near 1370 to 1390 cm⁻¹, a common source of misreading on surfaces that also carry formate.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 742,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1379,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: CH₃ symmetric bending of C₂H₅O*."
+        },
+        {
+          "id": 770,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1388,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_ch2_wag",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "bend",
+        "subtype": "wagging",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 1345,
+      "wn_end": 1365,
+      "short": "ω(CH₂) C₂H₅O*",
+      "description": "Wagging of the ethoxy CH₂ group, a weak band just below the methyl umbrella and in the region of formate's symmetric OCO stretch.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 743,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1356,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: CH₂ wagging of C₂H₅O*."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_co_stretch_mono",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-O",
+      "wn_start": 1110,
+      "wn_end": 1150,
+      "short": "ν(CO) m-C₂H₅O*",
+      "description": "C-O stretch of ethoxy bound to one surface cation (monodentate), the same family of position as monodentate methoxy. Often resolved into several components, from a spread of sites rather than several species.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 744,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": [
+            1118,
+            1144
+          ],
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 3b, curve fit of the spectrum after evacuation at 200 °C, where the surface is essentially covered with ethoxy (TiO₂ dosed with 2 Torr ethanol, spectra recorded at 35 °C): two fitted components (widths 29 and 30 cm⁻¹) given to the C-O stretch of monodentate ethoxy, about three times the area of the bidentate band, a ratio that holds up to 300 °C. Under UV with O₂ the ethoxy goes to acetate and formate."
+        },
+        {
+          "id": 771,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1137,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide, hardly above the noise in the frequency-domain magnitude plot (Fig. S5). The mode is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_co_stretch_bi",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-O",
+      "wn_start": 1030,
+      "wn_end": 1050,
+      "short": "ν(CO) b-C₂H₅O*",
+      "description": "C-O stretch of ethoxy bridging two surface cations (bidentate), below the monodentate band in the same way as for methoxy. It sits next to the C-C stretches of ethoxy, so a curve fit is usually needed to separate them.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 745,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1042,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 3b, curve fit of the spectrum after evacuation at 200 °C, where the surface is essentially covered with ethoxy (TiO₂ dosed with 2 Torr ethanol, spectra recorded at 35 °C): C-O stretch of bidentate ethoxy (width 27 cm⁻¹), assigned by analogy with bidentate methoxy at 1045 cm⁻¹ on the same TiO₂."
+        },
+        {
+          "id": 773,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1033,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide, very weak. The mode is this collection's reading of the position; the window was widened to 1030 cm⁻¹ for this row."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "ethoxy_cc_stretch",
+      "species": "ethoxy",
+      "phase": "adsorbed",
+      "group": "ethoxy",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-C",
+      "wn_start": 1060,
+      "wn_end": 1100,
+      "short": "ν(CC) C₂H₅O*",
+      "description": "C-C stretch of ethoxy, interleaved with its C-O stretches between 1040 and 1150 cm⁻¹. Narrower than the C-O bands, which is one way to tell them apart in a fit; methoxy has nothing here.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 746,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": [
+            1064,
+            1074,
+            1093
+          ],
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 3b, curve fit of the spectrum after evacuation at 200 °C, where the surface is essentially covered with ethoxy (TiO₂ dosed with 2 Torr ethanol, spectra recorded at 35 °C): three fitted components given to the C-C stretch. 1093 cm⁻¹ was placed here rather than with the C-O stretches on its width, 17 cm⁻¹, close to the 11 and 13 cm⁻¹ of the other two and well below the roughly 28 cm⁻¹ of the C-O bands."
+        },
+        {
+          "id": 772,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1063,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: incipient ethoxide, very weak and shared with adsorbed ethanol. The mode is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
 
     // ---------------------------------------------------------------------------
     // METHANOL (product / adsorbed reactant)
@@ -11936,6 +12460,447 @@
       "confidence": "confirmed",
       "tags": []
     },
+    {
+      "id": "etoh_oh_stretch",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "O-H",
+      "wn_start": 3240,
+      "wn_end": 3290,
+      "short": "ν(OH) EtOH",
+      "description": "O-H stretch of molecular ethanol, hydrogen-bonded in a condensed layer or to surface oxygen, far below the free O-H near 3680 cm⁻¹. Its disappearance is what shows the multilayer has gone or the hydroxyl proton has been lost.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 758,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 3265,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): ν(OH) of the ethanol multilayers; absent after heating to 175 K, when no multilayer or cluster is left. The paper notes that its absence alone does not prove the hydroxyl proton has been abstracted."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_ch3_asym",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "asymmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 2960,
+      "wn_end": 2980,
+      "short": "νₐₛ(CH₃) EtOH",
+      "description": "Antisymmetric stretch of the ethanol methyl group. Barely moves when ethanol turns into ethoxy, so it cannot follow that step.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 757,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 2972,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): νₐₛ(CH₃)."
+        },
+        {
+          "id": 761,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2968,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: adsorbed ethanol, the C-H band followed through the modulation. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_ch2_asym",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "asymmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 2915,
+      "wn_end": 2935,
+      "short": "νₐₛ(CH₂) EtOH",
+      "description": "Antisymmetric stretch of the ethanol CH₂ group.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 756,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 2924,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): νₐₛ(CH₂)."
+        },
+        {
+          "id": 762,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2925,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: adsorbed ethanol. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_ch3_sym",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "symmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 2870,
+      "wn_end": 2890,
+      "short": "νₛ(CH₃) EtOH",
+      "description": "Symmetric stretch of the ethanol methyl group, a few cm⁻¹ above the CH₂ symmetric stretch it overlaps.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 755,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 2879,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): νₛ(CH₃)."
+        },
+        {
+          "id": 763,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 2880,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: adsorbed ethanol. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_ch2_sym",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": "symmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 2858,
+      "wn_end": 2875,
+      "short": "νₛ(CH₂) EtOH",
+      "description": "Symmetric stretch of the ethanol CH₂ group, just below the methyl symmetric stretch.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 754,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 2868,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): νₛ(CH₂), one of four C-H peaks near 2900 cm⁻¹ that hardly shift on annealing."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_ch3_bend_sym",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "bend",
+        "subtype": "symmetric",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 1375,
+      "wn_end": 1405,
+      "short": "δₛ(CH₃) umbrella EtOH",
+      "description": "Symmetric (umbrella) deformation of the ethanol methyl group. Shares the 1370 to 1400 cm⁻¹ region with ethoxy's umbrella and with formate, so its loss on heating is read together with the O-H bend.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 749,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1398,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: CH₃ symmetric deformation of adsorbed C₂H₅OH. Gone after evacuation at 200 °C, which the paper takes as the ethanol having left, leaving ethoxy."
+        },
+        {
+          "id": 753,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1381,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): δₛ(CH₃), decreasing to zero between 210 and 250 K."
+        },
+        {
+          "id": 764,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1388,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: adsorbed ethanol. The paper lists 2968, 2925, 2880, 1448 and 1388 cm⁻¹ for both adsorbed ethanol and the incipient ethoxide without naming modes; the mode here is this collection's reading of the position. The 1448 cm⁻¹ band has no ethanol band here and is recorded on ethoxy only."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_ch2_wag",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "bend",
+        "subtype": "wagging",
+        "branch": null
+      },
+      "atoms": "H-C-H",
+      "wn_start": 1300,
+      "wn_end": 1315,
+      "short": "ω(CH₂) EtOH",
+      "description": "Wagging of the ethanol CH₂ group.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 748,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1307,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: CH₂ wagging of adsorbed C₂H₅OH; weakens with the 1264 cm⁻¹ band on heating to 150 °C."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_coh_bend",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "bend",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-O-H",
+      "wn_start": 1255,
+      "wn_end": 1275,
+      "short": "δ(COH) EtOH",
+      "description": "C-O-H bend of molecular ethanol, the band ethoxy does not have. Its disappearance on heating is the clearest sign that adsorbed ethanol has lost its hydroxyl proton or desorbed.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 747,
+          "key": "Wu.BondingGeometryReactivity.2000",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1264,
+          "measured_on": "tio2",
+          "technique": "transmission",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 2, transmission IR of TiO₂ (about 104 mg powder) after dosing 2 Torr of ethanol and evacuating for 40 min at 35 °C, spectrum recorded at 35 °C: O-H bending of molecularly adsorbed C₂H₅OH, coadsorbed with ethoxy. Drops sharply after evacuation at 150 °C as the ethanol desorbs or dissociates."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_co_rock",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-O",
+      "wn_start": 1085,
+      "wn_end": 1100,
+      "short": "ν(CO) EtOH",
+      "description": "C-O stretch mixed with the methyl rock. In ethanol the C-O and C-C stretches and the methyl rock are coupled, so the bands between 880 and 1100 cm⁻¹ are mixtures rather than pure bond stretches.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 752,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1095,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): ν(CO) + ρ(CH₃), which drops to below 0.05 % peak height once ethoxy forms."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_cc_stretch",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-C",
+      "wn_start": 1050,
+      "wn_end": 1065,
+      "short": "ν(CC) EtOH",
+      "description": "C-C stretch mixed with the C-O-H bend, the strongest of the coupled skeletal bands of molecular ethanol. It red-shifts by a few tens of cm⁻¹ when ethanol becomes ethoxy, which is how the conversion is followed on metals.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 751,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 1059,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): ν(CC) + δ(COH), the main C-O-region band. From 175 to 210 K it loses intensity while a band 14 to 20 cm⁻¹ lower appears, read as ethoxy formed by loss of the hydroxyl proton; no single position is given for that ethoxy band."
+        },
+        {
+          "id": 765,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "adsorbed",
+          "wn": 1063,
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: very weak, assigned to adsorbed ethanol and also listed for the ethoxide. The mode is this collection's reading of the position."
+        }
+      ],
+      "confidence": "likely"
+    },
+    {
+      "id": "etoh_skeletal",
+      "species": "ethanol",
+      "phase": "adsorbed",
+      "group": "ethanol",
+      "vibration": {
+        "category": "stretch",
+        "subtype": null,
+        "branch": null
+      },
+      "atoms": "C-C",
+      "wn_start": 875,
+      "wn_end": 890,
+      "short": "ν(CCO) skeletal EtOH",
+      "description": "Skeletal mode of ethanol in which the C-O and C-C stretches and the methyl rock move together, the lowest of the C-O region bands.",
+      "based_on": [],
+      "references": [
+        {
+          "id": 750,
+          "key": "Sturm.ReactionsEthanolRu0001.2013",
+          "medium": "vacuum",
+          "form": "adsorbed",
+          "wn": 881,
+          "measured_on": "ru_0001",
+          "technique": "irras",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Table 1, RAIRS of about 2 ML ethanol on Ru(0001) adsorbed at 85 K in ultra-high vacuum (base pressure 5 × 10⁻¹⁰ mbar); the paper takes the assignments from Kratochwil et al. on Ni(100): ν(CO) + ν(CC) + ρ(CH₃). Between 210 and 250 K its region grows again as oxametallacycles form."
+        }
+      ],
+      "confidence": "likely"
+    },
 
     // ---------------------------------------------------------------------------
     // SURFACE HYDROXYLS
@@ -11953,7 +12918,7 @@
       },
       "atoms": "O-H",
       "wn_start": 3400,
-      "wn_end": 3750,
+      "wn_end": 3760,
       "short": "ν(OH) surface",
       "description": "Surface hydroxyl stretch on an oxide: the O-H left behind wherever water or H₂ dissociates on it. The window is wide because the position tracks the coordination of the cation carrying the group and how strongly it is hydrogen-bonded. Discrete sharp components above roughly 3600 cm⁻¹ come from terminal hydroxyls on distinct cation environments, and hydrogen bonding drags them down and merges them into a broad envelope. Counting the sharp components is how the kinds of cation site a surface exposes get counted. The region is normally read as a difference spectrum, since adsorbates consume hydroxyls and push the band negative.",
       "based_on": [],
@@ -12073,6 +13038,24 @@
           "technique": "transmission",
           "tags": [],
           "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: two hydroxyl types consumed as methoxy forms (negative bands); 3725 cm⁻¹ grows back as methoxy desorbs."
+        },
+        {
+          "id": 774,
+          "key": "Srinivasan.ApplicationModulationExcitationphase.2019",
+          "medium": "gas",
+          "form": "surface",
+          "wn": [
+            3754,
+            3741,
+            3720,
+            3680
+          ],
+          "measured_on": "al2o3_gamma",
+          "technique": "drifts",
+          "tags": [
+            "direct-dosing"
+          ],
+          "note": "Fig. 10B, ME-PSD-DRIFTS phase-domain spectrum at the fundamental frequency (0.011 Hz) during ethanol dehydration on 45 mg calcined γ-Al₂O₃ (Sasol SBa-200, 189 m² g⁻¹) at 473 K, feed switched every 45 s between about 1 kPa ethanol in He and Ar/He: terminal and bridging hydroxyls on tetrahedral and pentacoordinate Al (Al(IV), Al(V)), responding to the modulation, read by the paper as several kinds of Al-OH taking part in the dehydration. The window was widened to 3760 cm⁻¹ for this row."
         }
       ],
       "tags": []

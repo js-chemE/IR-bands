@@ -219,6 +219,8 @@ const ATOMS_ORDER: Record<string, number> = {
   'C-H': 9, 'C-D': 10, 'H-C-H': 11, 'D-C-D': 12, 'O-C-H': 13,
   // Metal (greys/golds)
   'M-H': 14, 'M-O': 15,
+  // Carbon skeleton (brown)
+  'C-C': 16,
   // Diverse always last
   'diverse': 99,
 };

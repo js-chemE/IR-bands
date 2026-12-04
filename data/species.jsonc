@@ -49,12 +49,19 @@
     "ch4":      { "label": "CH₄",      "formula": "CH₄",   "molecule": "ch4" },
     "water":    { "label": "H₂O",      "formula": "H₂O",   "molecule": "water" },
     "methanol": { "label": "Methanol", "formula": "CH₃OH", "molecule": "methanol" },
+    "ethanol":  { "label": "Ethanol",  "formula": "C₂H₅OH", "molecule": null },
 
     // ── Surface intermediates ──
     "methoxy": {
       "label": "Methoxy",
       "formula": "CH₃O*",
       "molecule": "methoxy"
+    },
+    "ethoxy": {
+      "label": "Ethoxy",
+      "formula": "C₂H₅O*",
+      "molecule": null,
+      "note": "Ethanol that has lost its hydroxyl proton to the surface, bound through O like methoxy; the C-C bond is what gives it bands methoxy does not have."
     },
     "formate": {
       "label": "Formate",
@@ -92,6 +99,12 @@
       "label": "Formyl",
       "formula": "HCO*",
       "molecule": null
+    },
+    "carboxyl": {
+      "label": "Carboxyl",
+      "formula": "COOH*",
+      "molecule": null,
+      "note": "Hydroxycarbonyl, CO₂ hydrogenated on the oxygen instead of the carbon, bound to the surface through C. Not formate (HCOO*, H on C, bound through O) and not a carboxylate."
     },
     "hydroxymethyl": {
       "label": "Hydroxymethyl",

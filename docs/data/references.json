@@ -1489,5 +1489,39 @@
     "date": "2006-03-01",
     "langid": "english",
     "file": "Collins et al._2006_Infrared Spectroscopic Study of the Carbon Dioxide Adsorption on the Surface of Ga2 Osub.pdf:C\\:\\\\Users\\\\jsommer1\\\\OneDrive\\\\[Literature]\\\\Collins et al._2006_Infrared Spectroscopic Study of the Carbon Dioxide Adsorption on the Surface of Ga2 Osub.pdf:application/pdf"
+  },
+  "Sturm.ReactionsEthanolRu0001.2013": {
+    "_type": "article",
+    "title": "Reactions of ethanol on Ru(0001)",
+    "volume": "612",
+    "doi": "10.1016/j.susc.2013.02.009",
+    "pages": "42–47",
+    "journaltitle": "Surface Science",
+    "shortjournal": "Surf. Sci.",
+    "author": "Sturm, J. M. and Lee, C. J. and Bijkerk, F.",
+    "date": "2013"
+  },
+  "Ma.DirectElectroreductionCarbonate.2023": {
+    "_type": "article",
+    "title": "Direct Electroreduction of Carbonate to Formate",
+    "volume": "145",
+    "doi": "10.1021/jacs.3c08079",
+    "pages": "24707–24716",
+    "journaltitle": "Journal of the American Chemical Society",
+    "shortjournal": "J. Am. Chem. Soc.",
+    "author": "Ma, Haibin and Ibáñez-Alé, Enric and Ganganahalli, Ramesha and Pérez-Ramírez, Javier and López, Núria and Yeo, Boon Siang",
+    "date": "2023"
+  },
+  "Srinivasan.ApplicationModulationExcitationphase.2019": {
+    "_type": "article",
+    "title": "Application of modulation excitation-phase sensitive detection-DRIFTS for in situ/operando characterization of heterogeneous catalysts",
+    "volume": "4",
+    "number": "5",
+    "doi": "10.1039/c9re00011a",
+    "pages": "862–883",
+    "journaltitle": "Reaction Chemistry & Engineering",
+    "shortjournal": "React. Chem. Eng.",
+    "author": "Srinivasan, Priya D. and Patil, Bhagyesha S. and Zhu, Hongda and Bravo-Suárez, Juan J.",
+    "date": "2019"
   }
 }
