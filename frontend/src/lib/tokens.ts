@@ -277,6 +277,7 @@ export const ATOMS_PALETTE: Record<string, string> = {
   'O-C-H':   '#9CCB91',
   'C-O':     '#E07856',
   'C=O':     '#E2624A',
+  'C-C':     '#8C6D46',
   'O-C-O':   '#C03B36',
   'O=C=O':   '#E84940',
   'M-H':     '#D9A036',

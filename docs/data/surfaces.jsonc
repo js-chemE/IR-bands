@@ -161,6 +161,13 @@
       "element": "Pd",
       "oxidation_state": 0
     },
+    "ru_0001": {
+      "label": "Ru⁰(0001)",
+      "level": "site",
+      "refines": "ru_0",
+      "facet": "(0001)",
+      "note": "Metallic ruthenium exposing its (0001) basal plane, the close-packed face of an hcp metal, as a single crystal in ultra-high vacuum. A refinement of Ru⁰ by its facet, so a search for Ru⁰ finds it."
+    },
     "pd_100": {
       "label": "Pd⁰(100)",
       "level": "site",
