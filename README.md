@@ -137,7 +137,10 @@ build.py                 ← validate, assign lanes, emit docs/data/*.json
 src/ir_bands/
   schema.py              ← dataclasses: Band, Vibration, Region, Group, Dataset,
                             Species, Surface, Molecule, VibrationMode
-  loader.py              ← JSONC parsing, validation, BibTeX parsing
+  loader.py              ← JSONC parsing into schema objects
+  validate.py            ← every check the build fails or warns on
+  derive.py              ← derived tags and fields, written back onto the data
+  references.py          ← cleans references.bib, parses it
   layout.py              ← lane assignment (a lookup into the authored lane
                             table) and sub-lane staggering across five slots
 

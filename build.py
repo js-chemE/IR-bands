@@ -20,20 +20,23 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from ir_bands.layout import assign_lanes, assign_sub_lanes
 from ir_bands.loader import (
-    assign_reference_uids,
     load_dataset,
-    clean_bib_file,
-    load_references,
     load_surfaces,
     load_elements,
     load_techniques,
     install_techniques,
-    surface_warnings,
-    derive_claim_elements,
-    derive_band_symmetry,
     load_species,
     load_tags,
     load_vibrations,
+)
+from ir_bands.references import (
+    clean_bib_file,
+    load_references,
+)
+from ir_bands.derive import (
+    assign_reference_uids,
+    derive_claim_elements,
+    derive_band_symmetry,
     share_branch_modes,
     spread_degeneracy,
     tag_branch_groups,
@@ -44,9 +47,12 @@ from ir_bands.loader import (
     tag_lasers,
     tag_phases,
     tag_scattering,
+    tag_techniques,
+)
+from ir_bands.validate import (
+    surface_warnings,
     check_branches,
     check_phase,
-    tag_techniques,
     validate_dataset,
     validate_vibrations,
 )
@@ -122,7 +128,7 @@ def main() -> int:
     print(f"→ Loading bands from {BANDS_SRC.relative_to(ROOT)}")
     # Validation is deferred until the species and surfaces tables are
     # attached below, so every cross-file key is checked in one pass.
-    dataset = load_dataset(BANDS_SRC, validate=False)
+    dataset = load_dataset(BANDS_SRC)
     print(f"  {len(dataset.bands)} bands, {len(dataset.groups)} groups, "
           f"{len(dataset.regions)} regions")
 

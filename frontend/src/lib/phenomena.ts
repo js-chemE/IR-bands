@@ -161,7 +161,7 @@ function bandsByGroup(bands: Band[]): Map<string, Band[]> {
  * A `based_on` entry as bands plus a readable name.
  *
  * A parent named by `branch_group` used to be dropped here and its raw group
- * key printed to the reader: `loader.py` and `chart.ts` both expand a group
+ * key printed to the reader: `validate.py` and `chart.ts` both expand a group
  * to its members, and this did not, which is why a CO₂ overtone listed no
  * parent at all. A parent named only by `label` is outside the dataset on
  * purpose, so it has a name but no bands.
@@ -687,7 +687,7 @@ export const PHENOMENA: Phenomenon[] = [
      * One entry per degenerate MODE, not per band that carries the tag.
      *
      * The tag is authored on the mode and inherited by everything built on it
-     * (`spread_degeneracy` in loader.py), so listing every tagged band put
+     * (`spread_degeneracy` in derive.py), so listing every tagged band put
      * thirty-four rows on the card for eight facts: each branch of a family
      * separately, then every overtone and combination built on it, then each
      * of THEIR branches. What the card is about is the coincidence itself,

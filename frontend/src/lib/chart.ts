@@ -428,7 +428,7 @@ export function getBandTags(b: Band, spectroscopy: Spectroscopy | null = null): 
       if (!auto.includes(t)) auto.push(t);
     }
   }
-  // Mirrors loader.py's tag_isotopologues() — the child of an
+  // Mirrors derive.py's tag_isotopologues() — the child of an
   // isotopologue_of link, never its natural-abundance parent.
   if (b.isotopologue_of) auto.push('isotope');
   // auto-tags first, then explicit tags (deduped)

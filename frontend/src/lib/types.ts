@@ -267,7 +267,7 @@ export interface VibrationMode {
   // below, can legitimately differ from any one linked band's position.
   wn_start: number | null;
   wn_end: number | null;
-  // Computed by loader.py from Band.vibration_modes (+ a based_on chase for
+  // Computed by derive.py from Band.vibration_modes (+ a based_on chase for
   // combinations/overtones) — see vibrations.jsonc's own preamble.
   bands: string[];
 }

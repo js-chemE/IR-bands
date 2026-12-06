@@ -71,7 +71,7 @@
   $: activeVectors = (geometry && activeMode) ? geometry.modes[activeMode.id] ?? null : null;
 
   // mode.bands is a flat, fully-resolved list of band ids — already computed
-  // by loader.py from each band's own vibration_modes link (plus a based_on
+  // by derive.py from each band's own vibration_modes link (plus a based_on
   // chase for combinations/overtones), so no branch_group indirection is
   // needed here at all.
   function bandsForMode(mode: VibrationMode): Band[] {

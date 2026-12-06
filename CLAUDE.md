@@ -50,8 +50,13 @@ build.py                  ← data build: validates, assigns lanes, emits JSON
 src/ir_bands/
   schema.py               ← dataclasses: Band, Vibration, BasedOn, Region, Group, Dataset,
                               Species, Surface, Molecule, VibrationMode, Vibrations
-  loader.py               ← JSONC comment stripping, dataset/vibrations loading + validation,
-                              BibTeX parsing
+  loader.py               ← JSONC comment stripping, loading the data files into schema objects
+  validate.py             ← the checks: validate_dataset, validate_vibrations, check_phase,
+                              check_branches, surface_warnings
+  derive.py               ← what the build works out and writes back: the tag_* passes,
+                              share_branch_modes, spread_degeneracy, derive_claim_elements,
+                              derive_band_symmetry, assign_reference_uids
+  references.py           ← clean_bib_file (strips private Zotero fields), load_references
   layout.py               ← lane assignment (assign_lanes) and sub-lane staggering (assign_sub_lanes)
 frontend/src/
   App.svelte              ← root component; owns color/axis/group state and page routing
@@ -370,7 +375,7 @@ fields. Never author a derived tag by hand; the list is in `DERIVED_TAGS` in
 `frontend/src/lib/dataModel.ts`.
 
 **Degeneracy is authored once and inherited.** `degenerated` goes on the mode
-itself, and `spread_degeneracy` in `loader.py` carries it down every `based_on`
+itself, and `spread_degeneracy` in `derive.py` carries it down every `based_on`
 link, transitively: an overtone or a combination of a degenerate mode reaches a
 set of levels too, which is exactly why CO₂'s 2ν₂ can resonate with ν₁. Eight
 modes are authored; thirty-four bands end up carrying the tag. The Degeneracy
@@ -383,7 +388,7 @@ so it belongs inside that entry rather than beside it as a second discovery.
 **One vibration, several branches.** O, P, Q, R and S of a `branch_group` are
 the same transition seen from different rotational levels, so they document the
 same normal mode. `vibration_modes` is therefore written on one of them and
-shared out by `share_branch_modes` in `loader.py`; authoring it five times is
+shared out by `share_branch_modes` in `derive.py`; authoring it five times is
 how methane's Raman O and S branches ended up with no mode and no diagram while
 its P, Q and R had one. Two siblings naming *different* modes is an error and
 is reported: it means one is in the wrong `branch_group`.
@@ -483,7 +488,7 @@ legend counts and what hiding a chip filters against, and `getBandChipTags`
 in `chart.ts` drops it from what is drawn. The one exception is a technique
 umbrella a paper actually named: a claim that says nothing finer than "Raman"
 has named its technique, and that chip is a label like any other. Claims never
-carry the family at all (`tag_techniques` in `loader.py` writes the value
+carry the family at all (`tag_techniques` in `derive.py` writes the value
 only).
 
 **Anything that MATCHES a tag must use the full list, not the chips.** The
@@ -737,7 +742,7 @@ in `schema.py`; the band field is simply not among the fields the markup
 check reads.
 
 **Symmetry is a band property, derived where it can be.** `derive_band_symmetry`
-in `loader.py` fills `band.symmetry` from the band's own `vibration_modes`
+in `derive.py` fills `band.symmetry` from the band's own `vibration_modes`
 (only those valid for its topology) where they agree on one label, and runs
 before the modes are back-filled onto overtones, combinations and
 isotopologues, none of which inherits it: an overtone transforms as a product,
@@ -1269,7 +1274,7 @@ band hidden by a disabled group must not keep holding a slot. The chart renders
 from the TypeScript one, so **a change to `layout.py` alone has no visible
 effect** and the two must be edited together.
 
-**JSONC (`loader.py`):** Comments are stripped with a hand-rolled regex that correctly skips string literals (so URLs inside strings survive). BibTeX is read by a minimal hand-rolled parser (`_parse_bibtex_minimal`), and only the fields in `BIB_FIELDS` are kept; `build.py` first cleans `data/references.bib` in place (`clean_bib_file`), so a raw Zotero paste never reaches `docs/`.
+**JSONC (`loader.py`):** Comments are stripped with a hand-rolled regex that correctly skips string literals (so URLs inside strings survive). **BibTeX (`references.py`):** it is read by a minimal hand-rolled parser (`_parse_bibtex_minimal`), and only the fields in `BIB_FIELDS` are kept; `build.py` first cleans `data/references.bib` in place (`clean_bib_file`), so a raw Zotero paste never reaches `docs/`.
 
 ## Reading a paper into the atlas
 
@@ -1307,12 +1312,12 @@ Valid enum values:
   absorbs across the infrared (the Vo+ photoionization band of reduced ZnO). It takes
   `atoms: "diverse"`, since nothing moves
 - `vibration.subtype`: `symmetric | asymmetric | scissoring | rocking | wagging | twisting`
-- `vibration.branch`: `O | P | Q | R | S`, the rotational branch as ΔJ counted from the band centre: O = −2, P = −1, Q = 0, R = +1, S = +2. Q is the centre in both, where symmetry allows it. The rule is **one-directional**. The infrared absorbs through the dipole, a rank-one operator, so it reaches ΔJ = 0, ±1 and no further: an O or S band resting only on infrared claims is a contradiction, and `check_branches` in `loader.py` warns about it. Raman scatters through the polarizability, a rank-two tensor, so it reaches ΔJ up to ±2, but **which** of the five it shows depends on the rotor: O, Q, S only for a linear molecule in a non-degenerate vibration (N₂, H₂), and all five for a symmetric top, a spherical top, or a linear molecule in a degenerate vibration. So P and R on a Raman-only band are **not** an error in general, which is why nothing checks them: methane's triply degenerate F₂ band genuinely carries them
+- `vibration.branch`: `O | P | Q | R | S`, the rotational branch as ΔJ counted from the band centre: O = −2, P = −1, Q = 0, R = +1, S = +2. Q is the centre in both, where symmetry allows it. The rule is **one-directional**. The infrared absorbs through the dipole, a rank-one operator, so it reaches ΔJ = 0, ±1 and no further: an O or S band resting only on infrared claims is a contradiction, and `check_branches` in `validate.py` warns about it. Raman scatters through the polarizability, a rank-two tensor, so it reaches ΔJ up to ±2, but **which** of the five it shows depends on the rotor: O, Q, S only for a linear molecule in a non-degenerate vibration (N₂, H₂), and all five for a symmetric top, a spherical top, or a linear molecule in a degenerate vibration. So P and R on a Raman-only band are **not** an error in general, which is why nothing checks them: methane's triply degenerate F₂ band genuinely carries them
 - `vibration.j`: optional non-negative integer, the rotational level the transition starts from. Set it only where a source resolves one line instead of a branch envelope; the band is then labelled `S(3)` rather than `(S)`. Worth doing where the lines are genuinely apart, as for H₂ whose rotational constant is about 59 cm⁻¹, and not where they blur into a tail, as for N₂ at about 2 cm⁻¹. Requires `branch`
 - `intensity`: `vs | s | m | w | vw` (very strong → very weak; omit if unknown)
 - `width`: `sharp | medium | broad | very_broad` (omit if unknown)
 - `confidence`: `confirmed | likely | tentative | speculative` (omit if unknown)
-- `phase`: `gas | adsorbed | surface | solution | solid` (omit when the band covers both the free molecule and its adsorbed form). `solution` is a species in a liquid, dissolved in it or the liquid itself: CO₂(aq) consumed at an electrode, the interfacial water an electrochemical measurement sees. `check_phase` in `loader.py` compares each band phase with its claims' form and medium (`PHASE_FORMS`): gas wants free in a gas, vacuum or matrix; solution free or dissolved in a liquid; adsorbed wants adsorbed; surface wants surface; solid wants lattice. `solid` is the solid itself rather than anything on it: a lattice phonon, a framework overtone, a bulk defect's electronic transition. Matrix isolation counts as `gas`: a molecule in solid neon is the free molecule with its rotation quenched, not an adsorbed one
+- `phase`: `gas | adsorbed | surface | solution | solid` (omit when the band covers both the free molecule and its adsorbed form). `solution` is a species in a liquid, dissolved in it or the liquid itself: CO₂(aq) consumed at an electrode, the interfacial water an electrochemical measurement sees. `check_phase` in `validate.py` compares each band phase with its claims' form and medium (`PHASE_FORMS`): gas wants free in a gas, vacuum or matrix; solution free or dissolved in a liquid; adsorbed wants adsorbed; surface wants surface; solid wants lattice. `solid` is the solid itself rather than anything on it: a lattice phonon, a framework overtone, a bulk defect's electronic transition. Matrix isolation counts as `gas`: a molecule in solid neon is the free molecule with its rotation quenched, not an adsorbed one
 - `topology`: a Topology id from the species' molecule in `vibrations.jsonc` (`monodentate | bidentate`, or CO's `linear | bridged | hollow | geminal | isocarbonyl`)
 - `technique` in a reference object: `drifts | transmission | atr | irras | pm_irras | seiras | emission | mioirs | infrared | raman | srs | computational`. `seiras` is surface-enhanced IR on a metal-film electrode, nearly always through an ATR prism (Kretschmann geometry). It is not plain `atr`: as for IRRAS the surface selection rule applies, and the spectra are differences against a reference potential, so a band pointing down is a species consumed (interfacial CO₂). The film is the electrode, so it is recorded as a specimen: the layers as the specimen (`ag_au`, "Ag/Au on Si": Ag⁰, Au⁰ and Si⁰) and the film electrode as its refinement by form (`ag_au_film`), which is the key the claims name. `mioirs` is Mixed Isotope Operando Infrared Spectroscopy, the odd value of the infrared family: it names what was fed to the cell rather than how the beam reached the sample. A deliberately mixed isotopic stream (a little ¹³CO in ¹²CO) stops neighbouring adsorbates sharing a frequency and detunes the dipole coupling between them, so the spectrum is of a decoupled adlayer whichever geometry recorded it, which is why it is a value and not a tag. Monai proposed it in 2024 and nothing in the atlas carries it yet. `srs` is spontaneous Raman scattering named as such by the source, the specific value under `raman` the way the geometries sit under the infrared: one laser in, scattering out by itself, as against the coherent techniques (CARS, stimulated Raman) where a second beam drives it. Use it only where the paper says spontaneous; `raman` stays the value for one that does not. The build derives **two** tags from this one field, the way the isotope role works: the value itself, and its family (`infrared` for any of the sampling geometries, `raman` for the scattering ones, `computational` for a calculation); for the placeholders the two are the same tag. The family is what lets the legend ask "seen in the infrared at all" without ticking seven chips, and the legend puts a gap at each change of family. Never author either tag by hand. `raman` is a Raman shift whatever the geometry. Which claims count is the chart's Techniques filter, not the IR | Raman switch: a claim is greyed out and folded in the tooltip when its technique is switched off there, and a claim with no technique always is. A band none of whose claims stands (`isReferenced` in `chart.ts`) is unreferenced, and Band States decides whether it is drawn faded, plain or taken out. An isotopologue that is hollow or faded gets its hatch in the band's own colour, since the usual white lines vanish there. `infrared` is the placeholder for a source that says IR or FTIR but names no sampling geometry (FTIR names the interferometer, which nearly every one of these uses), the way `raman` is for one that says only Raman; the value and the family umbrella are then one chip. Leave the field out only when the paper says nothing at all. The reflection geometries are separate values because on a flat conducting sample the surface selection rule makes IRRAS a different experiment: only dipole components along the surface normal absorb, so a missing band can mean a mode lying flat rather than an absent species. **Techniques are records** in `data/techniques.jsonc`, not an enum: each carries a label, a family, a spectroscopy, an optional `parent` (ATR-SEIRAS under ATR), a one-sentence `tip` and a `note`. They used to live in four places (`schema.py`, `loader.py`, `claimFilter.ts`, `dataModel.ts`), which drifted: `mioirs` was valid in the build and missing from the chart's filter. Now `install_techniques` in `loader.py` fills the build's sets from the file before any claim is read, the table ships in `bands.json`, and `installTechniques` / `installTechniqueSpecs` fill the frontend's lists in place when it loads. A new technique is one record in that file and nothing else. build.py derives a tag of the same name, so never write one by hand
 - `medium` and `form` in a reference object: how the sample was held for that one claim, on two axes, because one word cannot say both. `medium` is what surrounded it: `vacuum` (evacuated or UHV, no gas let in) | `gas` (any gas atmosphere, a fraction of a mbar of dosed CO included) | `liquid` (a liquid or an electrolyte) | `supercritical` (a dense fluid above its critical point, as a CO₂/H₂ feed at hundreds of bar and 230 °C is) | `matrix` (a frozen noble gas). A calculation records what its model contains: a slab or cluster in vacuum, unless the model adds a solvent, and a free molecule as free. `form` is where the species was: `free` (on its own: a gas, the liquid itself, matrix-isolated) | `dissolved` (a solute) | `adsorbed` | `surface` (a group of the solid: a hydroxyl, a hydride) | `lattice` (a mode or a defect of the solid itself). CO adsorbed in UHV, under a gas and at an electrode are then three different rows, as they are three different numbers, and methanol's O-H stretch at 3687 (vapour), ~3300 (liquid) and 3690 cm⁻¹ (neon) reads as three experiments rather than a disagreement. Not the band's own `phase`, which says what the band *is* wherever it appears. Leave `medium` out where the paper does not say; `build.py` prints a count of the claims missing either field. A `lattice` claim is not counted as missing a medium: the band belongs to the solid itself, what surrounded it rarely moves it, and an ex-situ spectrum of a bare oxide seldom says; it still records one wherever the paper states it. Each derives a tag, the medium as "in gas" / "in liquid" / … (spelled so an adsorbed band measured under a gas does not wear a chip reading "gas") and the form under its own name, so never write one by hand

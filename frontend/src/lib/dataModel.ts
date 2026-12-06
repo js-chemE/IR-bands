@@ -147,7 +147,7 @@ export const ENTITIES: EntitySpec[] = [
     status: 'record',
     source: 'data/references.bib',
     id: 'citekey',
-    blurb: 'One bibliographic entry. Parsed by loader.py into references.json and rendered IEEE-style by citations.ts.',
+    blurb: 'One bibliographic entry. Parsed by references.py into references.json and rendered IEEE-style by citations.ts.',
     fields: [
       { name: 'citekey', type: 'string', req: 'req', note: 'Every claim.key must resolve to one of these.' },
       { name: 'author', type: 'string', req: 'req', note: 'BibTeX "A and B and C". Unparsed. See the Author entity.' },
