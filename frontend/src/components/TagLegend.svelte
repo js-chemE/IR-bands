@@ -77,7 +77,7 @@
         style={visible
           ? `background:${t.background}; border-color:${t.border}; color:${t.color}`
           : ''}
-        title="{t.roleLabel} · {counted}{tip ? ' — ' + tip : ''}"
+        title="{t.roleLabel} · {counted}{tip ? ': ' + tip : ''}"
         on:click={() => onClick(t.key, visible)}
         on:dblclick={() => onDblClick(t.key)}
         on:mouseenter={() => dispatch('tagHover', { tag: t.key })}

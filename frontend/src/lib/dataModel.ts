@@ -1322,7 +1322,7 @@ export function analyse(
     {
       label: 'Caveat tags authored on a claim',
       detail:
-        'A caveat belongs on the band. It describes where the band sits — a position that is a known trap, or one that moves with the surface — which is true whoever measured it, so on a single claim it warns only the readers of that one paper and is invisible to everyone else.',
+        'A caveat belongs on the band. It describes where the band sits (a position that is a known trap, or one that moves with the surface), which is true whoever measured it, so on a single claim it warns only the readers of that one paper and is invisible to everyone else.',
       hits: caveatOnClaim,
     },
     {

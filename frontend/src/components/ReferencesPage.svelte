@@ -316,7 +316,7 @@
 
           {#each bucket.moleculeModes as mm (mm.molecule.id)}
           <div class="group-section">
-            <div class="group-label mode-group-label">{mm.molecule.label} — vibration modes</div>
+            <div class="group-label mode-group-label">{mm.molecule.label}: vibration modes</div>
             {#each mm.modes as mode (mode.id)}
               {@const id = `${section.key}-${bucket.key}-${mode.id}`}
               <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
@@ -364,7 +364,7 @@
 
       {#each section.moleculeModes as mm (mm.molecule.id)}
           <div class="group-section">
-            <div class="group-label mode-group-label">{mm.molecule.label} — vibration modes</div>
+            <div class="group-label mode-group-label">{mm.molecule.label}: vibration modes</div>
             {#each mm.modes as mode (mode.id)}
               {@const id = `${section.key}-${mode.id}`}
               <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->

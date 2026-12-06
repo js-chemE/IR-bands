@@ -166,7 +166,7 @@
       </div>
     {/each}
     {#if bands.length === 0}
-      <p class="no-bands">No separately observed band — see the note above.</p>
+      <p class="no-bands">No separately observed band, see the note above.</p>
     {/if}
   </div>
 

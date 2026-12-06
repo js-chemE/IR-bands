@@ -172,7 +172,7 @@
       <div class="notation-list">
         <div class="notation-header">The localized notation</div>
 
-        <div class="notation-subheader">ν — stretch — bond length changes</div>
+        <div class="notation-subheader">ν, stretch: bond length changes</div>
         <hr class="notation-thin-divider" />
         <div class="notation-table stretch-table">
           <div class="t-row"><span class="t-col1">ν</span><span class="t-col2">two atoms, no symmetry to distinguish</span></div>
@@ -182,7 +182,7 @@
 
         <hr class="notation-main-divider" />
 
-        <div class="notation-subheader">δ — bend / deformation — bond angle changes (also used generically for any of the below)</div>
+        <div class="notation-subheader">δ, bend / deformation: bond angle changes (also used generically for any of the below)</div>
         <hr class="notation-thin-divider" />
         <div class="notation-table bend-table">
           <div class="t-row"><span class="t-col1">δ scissoring</span><span class="t-col2">in-plane</span><span class="t-col3">both atoms swing toward/apart</span></div>
@@ -206,7 +206,7 @@
         Two notation families coexist in the literature: this localized,
         group-frequency form above, and normal-mode numbering (ν₁, ν₂, ν₃…)
         more common for small, highly symmetric gas molecules. This page
-        always uses the localized form — even for gas-phase CO₂ — for
+        always uses the localized form, even for gas-phase CO₂, for
         consistency with the rest of the dataset. Many papers also just call
         every non-stretching mode δ without distinguishing ρ/ω/τ/γ; we try
         to keep them separate where the data supports it.
@@ -218,10 +218,10 @@
         consecutively, by <em>decreasing</em> frequency within each symmetry
         species, starting from the totally symmetric species and moving to
         the non-totally-symmetric ones last. Real papers don't always follow
-        this strictly — Solis et al.'s own published figure for monodentate
+        this strictly. Solis et al.'s own published figure for monodentate
         carbonate, the physical source for that topology's modes below,
         numbers them in a different order (their own ν₁ is actually its
-        lowest-frequency mode, not its highest) — but this page re-assigns
+        lowest-frequency mode, not its highest). This page re-assigns
         the index to the standard convention rather than reproducing a
         source's own non-standard numbering, so the index here can differ
         from what a cited figure itself prints.
@@ -267,9 +267,9 @@
                     {@html c.symbol} {c.ok ? '✓' : '✗'} ({c.actual}/{c.expected} listed){i < symmetryCoverage.length - 1 ? ', ' : ''}
                   {/each}
                   {#if symmetryCoverage.every(c => c.ok)}
-                    — every Mulliken species accounted for.
+                    (every Mulliken species accounted for)
                   {:else}
-                    — not yet fully accounted for.
+                    (not yet fully accounted for)
                   {/if}
                 </p>
               </div>

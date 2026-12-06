@@ -20,7 +20,7 @@
     <p>
       The atlas is a <strong>work in progress</strong>. Band claims and wavenumber
       ranges are taken from the cited references; the claims on each band are in
-      particular incomplete. Errors and omissions are possible — please verify
+      particular incomplete. Errors and omissions are possible, so please verify
       against the original literature before use.
     </p>
   </section>

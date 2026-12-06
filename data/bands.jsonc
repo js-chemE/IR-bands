@@ -763,7 +763,7 @@
       "wn_start": 2355,
       "wn_end": 2390,
       "short": "νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ asymmetric stretch (νₐₛ) — R-branch envelope maximum at ~2360 cm⁻¹, paired with the P-branch at ~2335. The Q-branch between them is symmetry-forbidden — see co2_asym_q. Saturates at high pCO₂.",
+      "description": "Gas CO₂ asymmetric stretch (νₐₛ), R-branch envelope maximum at ~2360 cm⁻¹, paired with the P-branch at ~2335. The Q-branch between them is symmetry-forbidden, see co2_asym_q. Saturates at high pCO₂.",
       "based_on": [],
       "references": [
         {
@@ -812,7 +812,7 @@
       "wn_start": 2345,
       "wn_end": 2353,
       "short": "νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ asymmetric stretch (νₐₛ) — Q-branch at the 2349 cm⁻¹ band origin. Forbidden by symmetry for this Σᵤ⁺←Σg⁺ parallel transition, so no rotational line actually appears here; marks the gap between the R- and P-branch envelopes.",
+      "description": "Gas CO₂ asymmetric stretch (νₐₛ): Q-branch at the 2349 cm⁻¹ band origin. Forbidden by symmetry for this Σᵤ⁺←Σg⁺ parallel transition, so no rotational line actually appears here; marks the gap between the R- and P-branch envelopes.",
       "based_on": [],
       "references": [],
       "confidence": "confirmed",
@@ -834,7 +834,7 @@
       "wn_start": 2310,
       "wn_end": 2342,
       "short": "νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ asymmetric stretch (νₐₛ) — P-branch envelope maximum at ~2335 cm⁻¹, paired with the R-branch at ~2360. Same forbidden-Q gap as the R-branch entry — see co2_asym_q. Saturates at high pCO₂.",
+      "description": "Gas CO₂ asymmetric stretch (νₐₛ), P-branch envelope maximum at ~2335 cm⁻¹, paired with the R-branch at ~2360. Same forbidden-Q gap as the R-branch entry, see co2_asym_q. Saturates at high pCO₂.",
       "based_on": [],
       "references": [
         {
@@ -869,7 +869,7 @@
       "wn_start": 690,
       "wn_end": 720,
       "short": "δ(OCO) CO₂",
-      "description": "Gas CO₂ bending fundamental (δ) — R-branch (ΔJ = +1) at ~700 cm⁻¹. Higher-frequency rotational envelope; pair-mate of the P-branch at ~660. Q-branch is allowed (Σ→Π transition) and appears as a sharp spike at ~667 between P and R envelopes.",
+      "description": "Gas CO₂ bending fundamental (δ): R-branch (ΔJ = +1) at ~700 cm⁻¹. Higher-frequency rotational envelope; pair-mate of the P-branch at ~660. Q-branch is allowed (Σ→Π transition) and appears as a sharp spike at ~667 between P and R envelopes.",
       "based_on": [],
       "references": [
         {
@@ -904,7 +904,7 @@
       "wn_start": 666,
       "wn_end": 685,
       "short": "δ(OCO) CO₂",
-      "description": "Gas CO₂ bending fundamental (δ) — Q-branch (ΔJ = 0) at ~667 cm⁻¹. Sharp, intense spike between P and R envelopes; allowed because this mode is a Σ→Π (perpendicular) transition. Saturates very quickly at modest pCO₂.",
+      "description": "Gas CO₂ bending fundamental (δ): Q-branch (ΔJ = 0) at ~667 cm⁻¹. Sharp, intense spike between P and R envelopes; allowed because this mode is a Σ→Π (perpendicular) transition. Saturates very quickly at modest pCO₂.",
       "based_on": [],
       "references": [
         {
@@ -914,7 +914,7 @@
           "key": "Fehr.SpectroscopicSignaturesPressurized.2020",
           "technique": "drifts",
           "wn": 667,
-          "note": "Q-branch coincides with the reported δ band origin (01101←00001) at 667 cm⁻¹ (Table 2) — the fundamental bending mode.",
+          "note": "Q-branch coincides with the reported δ band origin (01101←00001) at 667 cm⁻¹ (Table 2): the fundamental bending mode.",
           "tags": ["direct-dosing"]
         }
       ],
@@ -939,7 +939,7 @@
       "wn_start": 640,
       "wn_end": 663,
       "short": "δ(OCO) CO₂",
-      "description": "Gas CO₂ bending fundamental (δ) — P-branch (ΔJ = −1) at ~660 cm⁻¹. Lower-frequency rotational envelope; pair-mate of the R-branch at ~700. Atmospheric CO₂ in the beam path contributes to this region; routinely seen even with good purging.",
+      "description": "Gas CO₂ bending fundamental (δ): P-branch (ΔJ = −1) at ~660 cm⁻¹. Lower-frequency rotational envelope; pair-mate of the R-branch at ~700. Atmospheric CO₂ in the beam path contributes to this region; routinely seen even with good purging.",
       "based_on": [],
       "references": [
         {
@@ -975,7 +975,7 @@
       "wn_start": 3711,
       "wn_end": 3719,
       "short": "νₛ+νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ combination (νₛ + νₐₛ) — Q-branch at the ~3715 cm⁻¹ band origin. Forbidden by symmetry for this Σᵤ⁺←Σg⁺ parallel transition, so no rotational line appears here; it marks the gap between the P- and R-branch envelopes rather than a feature to look for. Carried so the upper Fermi component has the same three branches as the νₐₛ fundamental it is built on, and so the gap is drawn where the origin is. Deliberately unreferenced: a paper quoting 3715 is quoting the origin, and that number belongs to the band, not to a line in it.",
+      "description": "Gas CO₂ combination (νₛ + νₐₛ): Q-branch at the ~3715 cm⁻¹ band origin. Forbidden by symmetry for this Σᵤ⁺←Σg⁺ parallel transition, so no rotational line appears here; it marks the gap between the P- and R-branch envelopes rather than a feature to look for. Carried so the upper Fermi component has the same three branches as the νₐₛ fundamental it is built on, and so the gap is drawn where the origin is. Deliberately unreferenced: a paper quoting 3715 is quoting the origin, and that number belongs to the band, not to a line in it.",
       "based_on": [
         {
           "band_id": "co2_sym",
@@ -1006,7 +1006,7 @@
       "wn_start": 3725,
       "wn_end": 3735,
       "short": "νₛ+νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ combination band at ~3730 cm⁻¹; (νₛ + νₐₛ) R-branch — upper Fermi-resonance component, R-side. Useful for high-pressure quantification when the νₐₛ fundamental saturates. Genuinely Fermi-coupled to the 2δ+νₐₛ doublet below (~3600 cm⁻¹), not just two coincidentally nearby combination bands — see co2_sym for why the resonance between νₛ and 2δ carries through into both bands' own +νₐₛ combination levels.",
+      "description": "Gas CO₂ combination band at ~3730 cm⁻¹; (νₛ + νₐₛ) R-branch, upper Fermi-resonance component, R-side. Useful for high-pressure quantification when the νₐₛ fundamental saturates. Genuinely Fermi-coupled to the 2δ+νₐₛ doublet below (~3600 cm⁻¹), not just two coincidentally nearby combination bands, see co2_sym for why the resonance between νₛ and 2δ carries through into both bands' own +νₐₛ combination levels.",
       "based_on": [
         {
           "band_id": "co2_sym",
@@ -1049,7 +1049,7 @@
       "wn_start": 3695,
       "wn_end": 3705,
       "short": "νₛ+νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ combination band at ~3699 cm⁻¹; (νₛ + νₐₛ) P-branch — upper Fermi-resonance component, P-side. P/R-branch separation ~30 cm⁻¹; pair-mate of the R-branch at ~3730. See co2_sym for why this combination doublet is genuinely Fermi-coupled to the 2δ+νₐₛ one below, not just nearby.",
+      "description": "Gas CO₂ combination band at ~3699 cm⁻¹; (νₛ + νₐₛ) P-branch: upper Fermi-resonance component, P-side. P/R-branch separation ~30 cm⁻¹; pair-mate of the R-branch at ~3730. See co2_sym for why this combination doublet is genuinely Fermi-coupled to the 2δ+νₐₛ one below, not just nearby.",
       "based_on": [
         {
           "band_id": "co2_sym",
@@ -1092,7 +1092,7 @@
       "wn_start": 3609,
       "wn_end": 3617,
       "short": "2δ+νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ combination (2δ + νₐₛ) — Q-branch at the ~3613 cm⁻¹ band origin. Forbidden by symmetry for this Σᵤ⁺←Σg⁺ parallel transition, so no rotational line appears here; it marks the gap between the P- and R-branch envelopes. The lower half of the Fermi pair above 3500 cm⁻¹, and carried for the same reason as its partner's Q: the origin is where the branches are counted from. Deliberately unreferenced, the origin being a property of the band rather than an observed line.",
+      "description": "Gas CO₂ combination (2δ + νₐₛ): Q-branch at the ~3613 cm⁻¹ band origin. Forbidden by symmetry for this Σᵤ⁺←Σg⁺ parallel transition, so no rotational line appears here; it marks the gap between the P- and R-branch envelopes. The lower half of the Fermi pair above 3500 cm⁻¹, and carried for the same reason as its partner's Q: the origin is where the branches are counted from. Deliberately unreferenced, the origin being a property of the band rather than an observed line.",
       "based_on": [
         {
           "branch_group": "co2_nu2_branches",
@@ -1123,7 +1123,7 @@
       "wn_start": 3622,
       "wn_end": 3632,
       "short": "2δ+νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ combination band at ~3627 cm⁻¹; (2δ + νₐₛ) R-branch — lower Fermi-resonance component, R-side. Separation between Fermi pair (3730 vs 3627) ~107 cm⁻¹ is fixed. See co2_bend_overtone for why this combination doublet is genuinely Fermi-coupled to the νₛ+νₐₛ one above, not just nearby.",
+      "description": "Gas CO₂ combination band at ~3627 cm⁻¹; (2δ + νₐₛ) R-branch: lower Fermi-resonance component, R-side. Separation between Fermi pair (3730 vs 3627) ~107 cm⁻¹ is fixed. See co2_bend_overtone for why this combination doublet is genuinely Fermi-coupled to the νₛ+νₐₛ one above, not just nearby.",
       "based_on": [
         {
           "branch_group": "co2_nu2_branches",
@@ -1166,7 +1166,7 @@
       "wn_start": 3592,
       "wn_end": 3602,
       "short": "2δ+νₐₛ(OCO) CO₂",
-      "description": "Gas CO₂ combination band at ~3597 cm⁻¹; (2δ + νₐₛ) P-branch — lower Fermi-resonance component, P-side. P/R-branch separation ~30 cm⁻¹; pair-mate of the R-branch at ~3627. See co2_bend_overtone for why this combination doublet is genuinely Fermi-coupled to the νₛ+νₐₛ one above, not just nearby.",
+      "description": "Gas CO₂ combination band at ~3597 cm⁻¹; (2δ + νₐₛ) P-branch: lower Fermi-resonance component, P-side. P/R-branch separation ~30 cm⁻¹; pair-mate of the R-branch at ~3627. See co2_bend_overtone for why this combination doublet is genuinely Fermi-coupled to the νₛ+νₐₛ one above, not just nearby.",
       "based_on": [
         {
           "branch_group": "co2_nu2_branches",
@@ -1976,7 +1976,7 @@
       "wn_start": 2165,
       "wn_end": 2185,
       "short": "ν(CO) CO",
-      "description": "Gas-phase CO stretch (ν) — R-branch (ΔJ = +1) at ~2170 cm⁻¹. Higher-frequency rotational envelope; pair-mate of the P-branch at ~2115. Q-branch forbidden for diatomic CO (Σ→Σ transition), leaving a characteristic gap at ~2143 cm⁻¹ between R and P branches — see co_stretch_q.",
+      "description": "Gas-phase CO stretch (ν), R-branch (ΔJ = +1) at ~2170 cm⁻¹. Higher-frequency rotational envelope; pair-mate of the P-branch at ~2115. Q-branch forbidden for diatomic CO (Σ→Σ transition), leaving a characteristic gap at ~2143 cm⁻¹ between R and P branches, see co_stretch_q.",
       "based_on": [],
       "references": [
         {
@@ -2034,7 +2034,7 @@
       "wn_start": 2139,
       "wn_end": 2147,
       "short": "ν(CO) CO",
-      "description": "Gas-phase CO stretch (ν) — Q-branch at the ~2143 cm⁻¹ band origin. Forbidden by symmetry for this Σ→Σ transition, so no rotational line actually appears here; marks the gap between the R- and P-branch envelopes.",
+      "description": "Gas-phase CO stretch (ν): Q-branch at the ~2143 cm⁻¹ band origin. Forbidden by symmetry for this Σ→Σ transition, so no rotational line actually appears here; marks the gap between the R- and P-branch envelopes.",
       "based_on": [],
       "references": [
         {
@@ -2075,7 +2075,7 @@
       "wn_start": 2105,
       "wn_end": 2125,
       "short": "ν(CO) CO",
-      "description": "Gas-phase CO stretch (ν) — P-branch (ΔJ = −1) at ~2115 cm⁻¹. Lower-frequency rotational envelope; pair-mate of the R-branch at ~2170. P/R splitting ~55 cm⁻¹ at room temperature; envelope broadens and shifts intensity to higher-J lines as temperature increases (Maxwell–Boltzmann redistribution). Same forbidden-Q gap as the R-branch entry — see co_stretch_q.",
+      "description": "Gas-phase CO stretch (ν), P-branch (ΔJ = −1) at ~2115 cm⁻¹. Lower-frequency rotational envelope; pair-mate of the R-branch at ~2170. P/R splitting ~55 cm⁻¹ at room temperature; envelope broadens and shifts intensity to higher-J lines as temperature increases (Maxwell–Boltzmann redistribution). Same forbidden-Q gap as the R-branch entry, see co_stretch_q.",
       "based_on": [],
       "references": [
         {
@@ -2354,7 +2354,7 @@
           "wn": 1306,
           "technique": "transmission",
           "tags": [],
-          "note": "Table No. 71, methane, Td: selected value 1306 cm⁻¹ for the f₂ deformation, infrared 1306.2 cm⁻¹ and no Raman entry. Its uncertainty code is C, 3 to 6 cm⁻¹, against A for the other three fundamentals — the least precisely fixed of methane’s four, which is worth knowing before reading a few wavenumbers of shift as chemistry."
+          "note": "Table No. 71, methane, Td: selected value 1306 cm⁻¹ for the f₂ deformation, infrared 1306.2 cm⁻¹ and no Raman entry. Its uncertainty code is C, 3 to 6 cm⁻¹, against A for the other three fundamentals: the least precisely fixed of methane’s four, which is worth knowing before reading a few wavenumbers of shift as chemistry."
         }
       ],
       "intensity": "s",
@@ -2379,7 +2379,7 @@
       "wn_start": 1528,
       "wn_end": 1540,
       "short": "δₛ(HCH) CH₄",
-      "description": "Gas methane symmetric bending (δₛ, E mode) at ~1534 cm⁻¹. IR-forbidden by symmetry: E in Td has no T₂ component, so the mode carries no dipole derivative of its own. It is still seen in the infrared, near 1533 cm⁻¹, by borrowing intensity through Coriolis coupling to the δₐₛ bend below it — a reminder that a forbidden mode is one with no dipole derivative, not one that is never observed. In Raman it is the band that dominates the dyad. This entry is the Q branch; in Raman its P and R wings (ch4g_bend_sym_p, ch4g_bend_sym_r) spread either side.",
+      "description": "Gas methane symmetric bending (δₛ, E mode) at ~1534 cm⁻¹. IR-forbidden by symmetry: E in Td has no T₂ component, so the mode carries no dipole derivative of its own. It is still seen in the infrared, near 1533 cm⁻¹, by borrowing intensity through Coriolis coupling to the δₐₛ bend below it: a reminder that a forbidden mode is one with no dipole derivative, not one that is never observed. In Raman it is the band that dominates the dyad. This entry is the Q branch; in Raman its P and R wings (ch4g_bend_sym_p, ch4g_bend_sym_r) spread either side.",
       "based_on": [],
       "references": [
         {
@@ -3342,7 +3342,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "DFT-calculated (scaled) frequency of bridge-bound CO at the edges of Pd nanoparticles, growing from ~1886 cm⁻¹ for an isolated bridge CO up to ~1989 cm⁻¹ once the edge bridge sites are fully occupied by coadsorbed CO (Table 1) — matching the experimentally observed 1980–1990 cm⁻¹ band and implying particles ≥3 nm to host the necessary 10–12-CO edge ensemble. Calculated on Pd nanoparticle models in vacuum."
+          "note": "DFT-calculated (scaled) frequency of bridge-bound CO at the edges of Pd nanoparticles, growing from ~1886 cm⁻¹ for an isolated bridge CO up to ~1989 cm⁻¹ once the edge bridge sites are fully occupied by coadsorbed CO (Table 1): matching the experimentally observed 1980–1990 cm⁻¹ band and implying particles ≥3 nm to host the necessary 10–12-CO edge ensemble. Calculated on Pd nanoparticle models in vacuum."
         },
         {
           "id": 67,
@@ -3640,7 +3640,7 @@
       "wn_start": 1600,
       "wn_end": 1700,
       "short": "ν(CO) 4-fold (μ₄)",
-      "description": "Four-fold hollow CO coordinated to four metal atoms at once — a comparatively rare coordination geometry, since it needs a specific square arrangement of surface atoms to form. Exhibits the lowest ν(CO) frequencies among metal-CO adsorption modes, since backdonation from four neighbors at once weakens the C-O bond more than any other coordination geometry.",
+      "description": "Four-fold hollow CO coordinated to four metal atoms at once: a comparatively rare coordination geometry, since it needs a specific square arrangement of surface atoms to form. Exhibits the lowest ν(CO) frequencies among metal-CO adsorption modes, since backdonation from four neighbors at once weakens the C-O bond more than any other coordination geometry.",
       "based_on": [],
       "references": [],
       "tags": ["site-sensitive"],
@@ -3668,7 +3668,7 @@
       "wn_start": 2110,
       "wn_end": 2230,
       "short": "ν(CO)/Mⁿ⁺",
-      "description": "Linear CO adsorbed on a Lewis-acidic cation site rather than a reduced metal atom. Markedly less metal→CO π-backdonation than on a metallic surface, blue-shifting ν(CO) above the free-gas value (2143 cm⁻¹) rather than below it — the opposite direction from every metallic-surface CO band in this dataset. Position correlates with the cation's formal charge and Lewis acidity, making this band a widely used spectroscopic probe of acid-site strength and oxidation state; the same ¹³CO isotope-shift check used for metallic sites applies here too.",
+      "description": "Linear CO adsorbed on a Lewis-acidic cation site rather than a reduced metal atom. Markedly less metal→CO π-backdonation than on a metallic surface, blue-shifting ν(CO) above the free-gas value (2143 cm⁻¹) rather than below it: the opposite direction from every metallic-surface CO band in this dataset. Position correlates with the cation's formal charge and Lewis acidity, making this band a widely used spectroscopic probe of acid-site strength and oxidation state; the same ¹³CO isotope-shift check used for metallic sites applies here too.",
       "based_on": [],
       "references": [
         {
@@ -4218,7 +4218,7 @@
       "wn_start": 2020,
       "wn_end": 2160,
       "short": "νₐₛ(CO) gem-M⁺(CO)₂",
-      "description": "Asymmetric ν(CO) component of a geminal dicarbonyl species: two linear CO ligands bound to a single isolated cationic metal center, stretching out of phase (one lengthens as the other shortens). The symmetric/asymmetric pair appearing together, rather than a single linear-CO band, is itself diagnostic of an atomically dispersed cationic site — a single metal atom isolated enough to bind two CO molecules at once. The symmetric component lies above the antisymmetric one, and the splitting depends on the cation: 29 cm⁻¹ for Cu⁺(CO)₂ in ZSM-5, about 70 for Rh⁺(CO)₂. The firm test of a geminal pair is a ¹²CO/¹³CO mixture: two ligands coupled on one cation give mixed-isotope bands that two neighbouring monocarbonyls cannot.",
+      "description": "Asymmetric ν(CO) component of a geminal dicarbonyl species: two linear CO ligands bound to a single isolated cationic metal center, stretching out of phase (one lengthens as the other shortens). The symmetric/asymmetric pair appearing together, rather than a single linear-CO band, is itself diagnostic of an atomically dispersed cationic site: a single metal atom isolated enough to bind two CO molecules at once. The symmetric component lies above the antisymmetric one, and the splitting depends on the cation: 29 cm⁻¹ for Cu⁺(CO)₂ in ZSM-5, about 70 for Rh⁺(CO)₂. The firm test of a geminal pair is a ¹²CO/¹³CO mixture: two ligands coupled on one cation give mixed-isotope bands that two neighbouring monocarbonyls cannot.",
       "based_on": [],
       "references": [
         {
@@ -5886,7 +5886,7 @@
       "wn_start": 650,
       "wn_end": 715,
       "short": "δ(OCO) CO₃²⁻",
-      "description": "Carbonate in-plane OCO bend / scissoring (CO₃²⁻*); O-C-O angle deformation within the molecular plane. Position is general/approximate — not yet tied to a specific reference.",
+      "description": "Carbonate in-plane OCO bend / scissoring (CO₃²⁻*); O-C-O angle deformation within the molecular plane. Position is general/approximate: not yet tied to a specific reference.",
       "based_on": [],
       "references": [],
       "tags": []
@@ -8019,7 +8019,7 @@
       "wn_start": 1295,
       "wn_end": 1390,
       "short": "νₛ(OCO) HCOO*",
-      "description": "Formate symmetric OCO stretch (HCOO*), paired with νₐₛ(OCO) above. The splitting Δν = νₐₛ − νₛ between the two paired bands is a standard diagnostic for adsorption geometry — how it compares between a more bridging-like and a more chelating-like coordination is a recurring theme in formate vibrational attributions. Where multiple coordination geometries coexist and overlap, polarization-dependent IRRAS/DRIFTS can resolve components that look like a single broad feature in an unpolarized spectrum.",
+      "description": "Formate symmetric OCO stretch (HCOO*), paired with νₐₛ(OCO) above. The splitting Δν = νₐₛ − νₛ between the two paired bands is a standard diagnostic for adsorption geometry: how it compares between a more bridging-like and a more chelating-like coordination is a recurring theme in formate vibrational attributions. Where multiple coordination geometries coexist and overlap, polarization-dependent IRRAS/DRIFTS can resolve components that look like a single broad feature in an unpolarized spectrum.",
       "based_on": [],
       "references": [
         {
@@ -8590,7 +8590,7 @@
       "wn_start": 2920,
       "wn_end": 2995,
       "short": "δ(OCH)+νₐₛ(OCO) HCOO*",
-      "description": "Formate combination band (HCOO*): bending + asymmetric stretch; diagnostic for HCOO*. Runs low enough on cationic-promoted Cu (~2923 cm⁻¹) to sit right on top of methoxy νₐₛ(CH₃) — the two are told apart by deuteration, which moves this combination out of the C-H region altogether while methoxy's own fundamental simply shifts down to its C-D position.",
+      "description": "Formate combination band (HCOO*): bending + asymmetric stretch; diagnostic for HCOO*. Runs low enough on cationic-promoted Cu (~2923 cm⁻¹) to sit right on top of methoxy νₐₛ(CH₃): the two are told apart by deuteration, which moves this combination out of the C-H region altogether while methoxy's own fundamental simply shifts down to its C-D position.",
       "based_on": [
         {
           "band_id": "formate_och_bend",
@@ -8942,7 +8942,7 @@
             "zn_2p",
             "cuzn_sio2"
           ],
-          "note": "Fig. 5b (same MCR-resolved Cu–Zn/SiO₂ SSITKA experiment, 230 °C, 10 bar): κ²-DCOO*(Zn²⁺) at 2184 cm⁻¹, kinetically indistinguishable from κ²-DCOO*(Cu) at 2167 cm⁻¹ but spectrally separate — direct evidence that Zn²⁺ supplies a second, distinct Lewis-acid site for formate and simultaneously perturbs the formate on the adjacent Cu. Not resolved for Ga³⁺ or In³⁺ in this region (Figs. S16/S17), where the promoter-bound component overlaps κ²-DCOO*(Cu) or is too dilute at steady state.",
+          "note": "Fig. 5b (same MCR-resolved Cu–Zn/SiO₂ SSITKA experiment, 230 °C, 10 bar): κ²-DCOO*(Zn²⁺) at 2184 cm⁻¹, kinetically indistinguishable from κ²-DCOO*(Cu) at 2167 cm⁻¹ but spectrally separate, direct evidence that Zn²⁺ supplies a second, distinct Lewis-acid site for formate and simultaneously perturbs the formate on the adjacent Cu. Not resolved for Ga³⁺ or In³⁺ in this region (Figs. S16/S17), where the promoter-bound component overlaps κ²-DCOO*(Cu) or is too dilute at steady state.",
           "technique": "drifts",
           "tags": []
         },
@@ -9404,7 +9404,7 @@
           "measured_on": ["cu_1p", "cuga_sio2"],
           "technique": "drifts",
           "tags": [],
-          "note": "Figs. 5a, 5c, S17b and Table S5 (operando DRIFTS, CuGa(0.20), 220 °C, H₂/CO₂ = 3, 6 bar, 25 mL min⁻¹): νₐₛ(CH₃) of CH₃O* at steady state, 7 cm⁻¹ below the same mode on the unpromoted Cu/SiO₂. Methoxy is the most abundant surface intermediate here, and that shift is the paper's evidence that on the promoted catalyst it sits on the Cu⁺ site at the Cu-Ga₂O₃ interface rather than on Cu⁰ — an inference from the frequency, since the two catalysts are otherwise alike. Formate is not detected under these conditions."
+          "note": "Figs. 5a, 5c, S17b and Table S5 (operando DRIFTS, CuGa(0.20), 220 °C, H₂/CO₂ = 3, 6 bar, 25 mL min⁻¹): νₐₛ(CH₃) of CH₃O* at steady state, 7 cm⁻¹ below the same mode on the unpromoted Cu/SiO₂. Methoxy is the most abundant surface intermediate here, and that shift is the paper's evidence that on the promoted catalyst it sits on the Cu⁺ site at the Cu-Ga₂O₃ interface rather than on Cu⁰: an inference from the frequency, since the two catalysts are otherwise alike. Formate is not detected under these conditions."
         },
         {
           "id": 235,
@@ -9752,7 +9752,7 @@
       "wn_start": 2815,
       "wn_end": 2862,
       "short": "νₛ(CH₃) CH₃O*",
-      "description": "Methoxy CH₃ symmetric stretch (CH₃O*), shifting in tandem with νₐₛ(CH₃) above. Often appears as a close shoulder pair with a coadsorbed methanol band sitting a little higher in frequency. Silica-grafted methoxy is the extreme case, ~2856–2859 cm⁻¹, some 40 cm⁻¹ above the same mode on Cu — high enough that it lands directly on formate's own ν(CH) on metallic Cu (the low end of ν(CH) HCOO*). On a silica-supported Cu catalyst the two are effectively coincident and cannot be separated by position alone.",
+      "description": "Methoxy CH₃ symmetric stretch (CH₃O*), shifting in tandem with νₐₛ(CH₃) above. Often appears as a close shoulder pair with a coadsorbed methanol band sitting a little higher in frequency. Silica-grafted methoxy is the extreme case, ~2856–2859 cm⁻¹, some 40 cm⁻¹ above the same mode on Cu: high enough that it lands directly on formate's own ν(CH) on metallic Cu (the low end of ν(CH) HCOO*). On a silica-supported Cu catalyst the two are effectively coincident and cannot be separated by position alone.",
       "based_on": [],
       "references": [
         {
@@ -10135,7 +10135,7 @@
       "wn_start": 1430,
       "wn_end": 1482,
       "short": "δₛ(CH₃) CH₃O*",
-      "description": "Methoxy CH₃ symmetric deformation (CH₃O*) — the methyl \"umbrella\" mode. Usually the only CH₃-deformation-region band resolved at all, since it's the sole totally-symmetric (A₁) one and therefore the only one with a surface-normal dipole derivative on an ideally perpendicular adsorbate; on real, less rigidly-oriented oxide-supported catalysts it can be unusually weak. Position is comparatively insensitive to binding geometry, unlike the stretches above.",
+      "description": "Methoxy CH₃ symmetric deformation (CH₃O*): the methyl \"umbrella\" mode. Usually the only CH₃-deformation-region band resolved at all, since it's the sole totally-symmetric (A₁) one and therefore the only one with a surface-normal dipole derivative on an ideally perpendicular adsorbate; on real, less rigidly-oriented oxide-supported catalysts it can be unusually weak. Position is comparatively insensitive to binding geometry, unlike the stretches above.",
       "based_on": [],
       "references": [
         {
@@ -10201,7 +10201,7 @@
       "wn_start": 1360,
       "wn_end": 1390,
       "short": "δₐₛ(CH₃) CH₃O*",
-      "description": "Tentatively assigned methoxy CH₃ asymmetric deformation (CH₃O*). Not always separately resolved from δₛ(CH₃) above — some spectra show only the symmetric component. May overlap with formate νₛ(OCO) at ~1365 cm⁻¹, so a band here doesn't necessarily rule out formate also being present.",
+      "description": "Tentatively assigned methoxy CH₃ asymmetric deformation (CH₃O*). Not always separately resolved from δₛ(CH₃) above: some spectra show only the symmetric component. May overlap with formate νₛ(OCO) at ~1365 cm⁻¹, so a band here doesn't necessarily rule out formate also being present.",
       "based_on": [],
       "references": [],
       "intensity": "w",
@@ -10225,7 +10225,7 @@
       "wn_start": 1100,
       "wn_end": 1170,
       "short": "ν(CO) m-CH₃O*",
-      "description": "Monodentate methoxy C-O stretch (CH₃O* bonded via O to a single metal cation). Often resolves into several closely-spaced sub-components rather than one clean peak, reflecting a distribution of slightly different monodentate sites rather than a single uniform one. Diagnostic threshold: ν(C-O) above roughly 1100 cm⁻¹ indicates monodentate geometry, below it bidentate (see methoxy_co_stretch_bi) — the two share the same underlying vibration and just trade off in relative position with coordination number.",
+      "description": "Monodentate methoxy C-O stretch (CH₃O* bonded via O to a single metal cation). Often resolves into several closely-spaced sub-components rather than one clean peak, reflecting a distribution of slightly different monodentate sites rather than a single uniform one. Diagnostic threshold: ν(C-O) above roughly 1100 cm⁻¹ indicates monodentate geometry, below it bidentate (see methoxy_co_stretch_bi): the two share the same underlying vibration and just trade off in relative position with coordination number.",
       "based_on": [],
       "references": [
         {
@@ -10327,7 +10327,7 @@
       "wn_start": 1030,
       "wn_end": 1090,
       "short": "ν(CO) b-CH₃O*",
-      "description": "Bidentate methoxy C-O stretch (CH₃O* bridging two metal centers, or bonded at a bridging-O vacancy). Diagnostic threshold: ν(C-O) below roughly 1100 cm⁻¹ indicates bidentate geometry (see methoxy_co_stretch_mono for the monodentate counterpart). Overlaps closely with molecular methanol's own ν(C-O) — distinguish via the absence of methanol's own νₛ(CH₃) marker band at higher frequency.",
+      "description": "Bidentate methoxy C-O stretch (CH₃O* bridging two metal centers, or bonded at a bridging-O vacancy). Diagnostic threshold: ν(C-O) below roughly 1100 cm⁻¹ indicates bidentate geometry (see methoxy_co_stretch_mono for the monodentate counterpart). Overlaps closely with molecular methanol's own ν(C-O): distinguish via the absence of methanol's own νₛ(CH₃) marker band at higher frequency.",
       "based_on": [],
       "references": [
         {
@@ -11036,7 +11036,7 @@
       "wn_start": 3681,
       "wn_end": 3700,
       "short": "ν(OH) MeOH",
-      "description": "Methanol O-H stretch (MeOH*/MeOH(g)) — broad and hydrogen-bonding-sensitive like most O-H stretches, so its exact shape depends heavily on the local hydrogen-bonding environment. Often obscured by adsorbed water and surface hydroxyl groups absorbing in the same broad region.",
+      "description": "Methanol O-H stretch (MeOH*/MeOH(g)): broad and hydrogen-bonding-sensitive like most O-H stretches, so its exact shape depends heavily on the local hydrogen-bonding environment. Often obscured by adsorbed water and surface hydroxyl groups absorbing in the same broad region.",
       "based_on": [],
       "references": [
         {
@@ -11056,7 +11056,7 @@
           "medium": "gas",
           "form": "free",
           "wn": 3687,
-          "note": "Table I, CH₃OH vapour in a 10-cm cell at 80 mmHg and room temperature: ν(OH) Q 3687 cm⁻¹ (vs); R 3713, P 3673; collapses to ~3337 cm⁻¹, very strong and broad, in the liquid due to H-bonding. The CH₃OD counterpart from the same paper's Table II is filed separately — see ν(OD) CH₃OD.",
+          "note": "Table I, CH₃OH vapour in a 10-cm cell at 80 mmHg and room temperature: ν(OH) Q 3687 cm⁻¹ (vs); R 3713, P 3673; collapses to ~3337 cm⁻¹, very strong and broad, in the liquid due to H-bonding. The CH₃OD counterpart from the same paper's Table II is filed separately: see ν(OD) CH₃OD.",
           "technique": "transmission",
           "tags": []
         },
@@ -11926,7 +11926,7 @@
       "wn_start": 1473,
       "wn_end": 1480,
       "short": "δ(CH₃) scissor MeOH",
-      "description": "Methanol CH₃ scissor deformation (MeOH*/MeOH(g)) — frequency-coincident with the rocking mode just below it; the two are rarely resolved separately in catalytic DRIFTS.",
+      "description": "Methanol CH₃ scissor deformation (MeOH*/MeOH(g)): frequency-coincident with the rocking mode just below it; the two are rarely resolved separately in catalytic DRIFTS.",
       "based_on": [],
       "references": [
         {
@@ -11980,7 +11980,7 @@
       "wn_start": 2950,
       "wn_end": 2962,
       "short": "2δ(CH₃) scissor MeOH",
-      "description": "First overtone of the methanol CH₃ scissor deformation — weak, and falls right in the middle of the C-H stretching region, where it resonance-mixes with the genuine stretch fundamentals (see νₐₛ(CH₂) above).",
+      "description": "First overtone of the methanol CH₃ scissor deformation: weak, and falls right in the middle of the C-H stretching region, where it resonance-mixes with the genuine stretch fundamentals (see νₐₛ(CH₂) above).",
       "based_on": [
         {
           "band_id": "meoh_ch_scissor",
@@ -12030,7 +12030,7 @@
       "wn_start": 1462,
       "wn_end": 1469,
       "short": "ρ(CH₂) MeOH",
-      "description": "Methanol CH₂ rocking deformation (MeOH*/MeOH(g)) — only the two out-of-plane H's participate (see the vibration-modes page); sits just below the scissor mode above, close enough that the two rarely resolve separately in catalytic DRIFTS.",
+      "description": "Methanol CH₂ rocking deformation (MeOH*/MeOH(g)): only the two out-of-plane H's participate (see the vibration-modes page); sits just below the scissor mode above, close enough that the two rarely resolve separately in catalytic DRIFTS.",
       "based_on": [],
       "references": [
         {
@@ -12085,7 +12085,7 @@
       "wn_start": 1450,
       "wn_end": 1458,
       "short": "δₛ(CH₃) umbrella MeOH",
-      "description": "Methanol CH₃ umbrella deformation (MeOH*/MeOH(g)) — sits just below the scissor/rock pair above; all three of these δCH₃-region fundamentals cluster within ~25 cm⁻¹ of each other.",
+      "description": "Methanol CH₃ umbrella deformation (MeOH*/MeOH(g)): sits just below the scissor/rock pair above; all three of these δCH₃-region fundamentals cluster within ~25 cm⁻¹ of each other.",
       "based_on": [],
       "references": [
         {
@@ -12140,7 +12140,7 @@
       "wn_start": 1310,
       "wn_end": 1350,
       "short": "δ(COH) MeOH",
-      "description": "Methanol C-O-H in-plane bend (MeOH*/MeOH(g)) — weak, and sits at the low-wavenumber edge of the formate νₛ(OCO) region, so it's easy to miss against a stronger neighboring band.",
+      "description": "Methanol C-O-H in-plane bend (MeOH*/MeOH(g)): weak, and sits at the low-wavenumber edge of the formate νₛ(OCO) region, so it's easy to miss against a stronger neighboring band.",
       "based_on": [],
       "references": [
         {
@@ -12240,7 +12240,7 @@
       "wn_start": 1060,
       "wn_end": 1080,
       "short": "ν(CO) MeOH (scaffold)",
-      "description": "Methanol's second, more delocalized C-O-region fundamental (MeOH*/MeOH(g)) — mixes C-O stretching with C-O-H/O-C-H angle bending rather than being a clean bond stretch like the band below; distinguishing the two in practice relies on the C-H stretching region markers, not position alone.",
+      "description": "Methanol's second, more delocalized C-O-region fundamental (MeOH*/MeOH(g)): mixes C-O stretching with C-O-H/O-C-H angle bending rather than being a clean bond stretch like the band below; distinguishing the two in practice relies on the C-H stretching region markers, not position alone.",
       "based_on": [],
       "references": [
         {
@@ -12406,7 +12406,7 @@
       "wn_start": 1054,
       "wn_end": 1068,
       "short": "ν(CO) MeOH",
-      "description": "R-branch rotational satellite of gas-phase methanol ν(CO); ~26 cm⁻¹ above the Q branch at 1034 cm⁻¹. Overlaps with the CO scaffold mode (νCO* fundamental at 1074 cm⁻¹) — the two cannot be distinguished by position alone in DRIFTS.",
+      "description": "R-branch rotational satellite of gas-phase methanol ν(CO); ~26 cm⁻¹ above the Q branch at 1034 cm⁻¹. Overlaps with the CO scaffold mode (νCO* fundamental at 1074 cm⁻¹): the two cannot be distinguished by position alone in DRIFTS.",
       "based_on": [],
       "references": [
         {
