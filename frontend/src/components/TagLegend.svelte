@@ -6,7 +6,7 @@
   export let hiddenTags: ReadonlySet<string>;
   // Double-click "isolate": which one tag (if any) is the sole active
   // filter right now. Drives visibility on its own, independent of
-  // hiddenTags — see App.svelte's handleTagDblClick for why isolating a
+  // hiddenTags — see isolateTag in lib/state/chart.ts for why isolating a
   // multi-valued tag can't just be "hide every other tag".
   export let tagIsolate: string | null = null;
   // Tag -> short tooltip text, loaded from data/tags.jsonc. Optional: tags

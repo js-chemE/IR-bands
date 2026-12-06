@@ -520,7 +520,7 @@
       const x = (found.hit.px1 + found.hit.px2) / 2;
       const y = (found.hit.py1 + found.hit.py2) / 2;
       // Vertical scroll now happens inside .chart-scroll (so the sticky
-      // axis-strip/legend stay put — see App.svelte), while horizontal
+      // axis-strip/legend stay put — see ChartView.svelte), while horizontal
       // scroll still happens on .main-area — two different ancestors now,
       // scrolled independently.
       const vScrollParent = container.closest('.chart-scroll') as HTMLElement | null;
@@ -1304,7 +1304,7 @@
   .wrap { position: relative; width: 100%; }
 
   /* Pinned x-axis — sticks to the bottom of the chart's scroll container
-     (App.svelte's .chart-scroll) so it stays readable regardless of how
+     (ChartView.svelte's .chart-scroll) so it stays readable regardless of how
      far down the lane stack the user has scrolled; the lane stack scrolls
      underneath it. The main chart's own axis is disabled (see buildChart's
      x.axis: null) so this is the only one ever drawn. */

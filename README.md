@@ -145,7 +145,8 @@ src/ir_bands/
                             table) and sub-lane staggering across five slots
 
 frontend/src/
-  App.svelte             ← root component; owns colour/axis/group state and routing
+  App.svelte             ← the shell: header, sidebar frame, routing, presentation mode
+  lib/state/             ← page state as Svelte stores (data, chart, references)
   lib/
     tokens.ts            ← design tokens
     dataModel.ts         ← data model specification + analyse()
@@ -162,6 +163,8 @@ frontend/src/
     elementColors.ts     ← per-element colour/radius for the molecule diagrams
     moleculeGeometry.ts  ← atom geometry and displacement vectors
   components/
+    ChartView.svelte     ← the chart page: chart, legend, selected band
+    sidebar/             ← each page's sidebar controls
     BandChart.svelte     ← the Observable Plot chart, with zoom and pan
     Sidebar.svelte       ← the set and group filter
     AxisSelect.svelte    ← axis property, unit, reverse and shift

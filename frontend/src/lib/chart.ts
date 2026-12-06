@@ -40,7 +40,7 @@ export const WN_LO = 150;
 export const WN_HI = 4050;
 
 // ---------------------------------------------------------------------------
-// Lane metrics (used by App.svelte via getLegendCategories and by buildChart)
+// Lane metrics (used by lib/state/chart.ts via getLegendCategories and by buildChart)
 // ---------------------------------------------------------------------------
 
 export interface LaneMetrics {
@@ -204,7 +204,7 @@ function computeSubLanes(bands: Band[], enabledGroups: ReadonlySet<string>): Map
 }
 
 // ---------------------------------------------------------------------------
-// Legend category list (consumed by ColorLegend via App.svelte)
+// Legend category list (consumed by ColorLegend via lib/state/chart.ts)
 // ---------------------------------------------------------------------------
 
 const ATOMS_ORDER: Record<string, number> = {

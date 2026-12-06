@@ -8,7 +8,7 @@
   }
 
   /**
-   * Table of contents, consumed by the sidebar in App.svelte. Derived from the
+   * Table of contents, shown by the sidebar's TocNav. Derived from the
    * guide itself, so a new section appears here the moment it is written.
    */
   export const SECTIONS: SgSection[] = GUIDE_SECTIONS;

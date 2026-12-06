@@ -59,7 +59,19 @@ src/ir_bands/
   references.py           ← clean_bib_file (strips private Zotero fields), load_references
   layout.py               ← lane assignment (assign_lanes) and sub-lane staggering (assign_sub_lanes)
 frontend/src/
-  App.svelte              ← root component; owns color/axis/group state and page routing
+  App.svelte              ← the shell: header, sidebar frame, page routing, width class,
+                            presentation mode, and the jumps between pages
+  lib/state/              ← state that outlives a page, as Svelte stores:
+    data.ts                  the loaded data and the lookups every page reads
+    chart.ts                 the band chart: what is drawn, how, which claims count,
+                             the open sections, the selected band; its actions
+    references.ts            the References page: grouping, includes, its own filter
+    transfer.ts              the two transfer buttons (chart ↔ References)
+    rail.ts                  which flyout is open on the collapsed rail
+  components/ChartView.svelte ← the chart page's content: chart, legend, band column
+  components/sidebar/      ← each page's sidebar controls: ChartSidebar (open),
+                             ChartRail (collapsed), ReferencesSidebar, TocNav (the
+                             long pages' contents), Divider
                             Four destinations: Knowledge, Band chart, References, Dataset
   components/
     BandChart.svelte         ← Observable Plot chart with zoom/pan; floats a quiet
@@ -594,7 +606,7 @@ Rules when touching the frontend:
   it has no permanent sidebar entry. While it is open, the sidebar shows its
   table of contents, built from the `SECTIONS` array the page exports from its
   `<script context="module">` block; the page's own scroll spy reports the
-  active section back to `App.svelte`. Adding a section means adding an entry
+  active section back to `App.svelte`, which hands it to `TocNav`. Adding a section means adding an entry
   there plus a matching `data-sg-section` anchor.
 - The guide is laid out in three parts (general, band chart, content rules),
   each a stack of "spreads": explanation left, the artefact being explained
@@ -670,7 +682,7 @@ so both draw `Icon.svelte` and neither keeps a copy of the paths.
   and Group Filter. Open, the heading is in full ink; closed, it steps back to
   a lighter one, and a short summary of the setting sits at its right ("group",
   "cm⁻¹", "11 / 11"), so a closed section still says what it is set to. The
-  open states live in `App.svelte`, so a section stays as it was left across
+  open states live in `lib/state/chart.ts`, so a section stays as it was left across
   pages. Inside a section, a group (IR, Raman, Form, Medium) opens with its own
   small caret.
 - **The boundary rule is grey (`--line-boundary`), never blue.** Blue in the
@@ -1004,7 +1016,7 @@ about the dataset, the same kind of statement as a group's colour, so it lives
 in the data. Nothing points at a set: it is a view over the groups that drives
 the chart's filter. "All groups" is built into the filter rather than authored,
 and a hand-picked selection that matches no set shows as "Custom". The chart
-opens on `DEFAULT_SET` in `App.svelte`. A set may also carry `phases`: while it
+opens on `DEFAULT_SET` in `lib/state/chart.ts`. A set may also carry `phases`: while it
 is the active selection, only bands of those phases show (a band with no phase
 applies to both forms and stays). `fluids` (Gases + Fluids) uses it to
 drop the adsorbed bands that share a group with the free molecule, and
@@ -1027,7 +1039,7 @@ only in how much is drawn, so two implementations would drift within a month.
 What differs is the box around it, which is the host's business.
 
 **The sidebar is a sibling of the plot *and* the legend** (`.chart-row` in
-`App.svelte`), not a child of the chart's scroller. That is what keeps the
+`ChartView.svelte`), not a child of the chart's scroller. That is what keeps the
 plot's vertical scrollbar on the plot, to the sidebar's left, and lets the
 column run the full height of the page rather than scrolling away with the
 lanes. `fill` on the card then gives the leftover height to the reference

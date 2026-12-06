@@ -7,7 +7,7 @@
   }
 
   /**
-   * Table of contents, consumed by the sidebar in App.svelte. Every entry's id
+   * Table of contents, shown by the sidebar's TocNav. Every entry's id
    * exists as a `data-sg-section` anchor below; the scroll spy keys off the
    * same list, so adding a section here and marking the anchor is all it takes.
    */

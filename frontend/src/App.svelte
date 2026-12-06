@@ -1,49 +1,40 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import type { Dataset, ColorDim, AxisProperty, RefMap, Vibrations, Spectroscopy } from './lib/types';
-  import { AXES, DEFAULT_LASER_WN } from './lib/units';
-  import { getLegendCategories, getLegendTags, isReferenced, type BandStateMode } from './lib/chart';
-  import {
-    emptyFilter, countClaims, installTechniques, cloneFilter, toggleClaim, toggleClaims, claimExcluded, techniqueWithRefinements, countOn,
-    toggleTechniques, setTechniques, onlyTechniques, togglePhase, setPhase, onlyPhase, phaseExcluded,
-    toggleElements, onlyElements, elementOn,
-    TECHNIQUE_FAMILIES, PHASE_PARTS,
-    type ClaimFilter, type PhasePart,
-  } from './lib/claimFilter';
-  import ClaimFilterPanel from './components/ClaimFilterPanel.svelte';
-  import PeriodicPicker from './components/PeriodicPicker.svelte';
-  import SelectionPanel from './components/SelectionPanel.svelte';
-  import ModeSwitch from './components/ModeSwitch.svelte';
-  import { shortCite } from './lib/citations';
-  import { installLookups, allElements } from './lib/labels';
-  import { tagRole, installTechniqueSpecs } from './lib/dataModel';
+  /* The shell: header, sidebar frame, page routing, the width class,
+     presentation mode, and the jumps from one page to another. Each page's
+     own state lives in lib/state/ (chart.ts, references.ts), its sidebar
+     controls in components/sidebar/. */
+  import { onMount, type ComponentProps } from 'svelte';
+  import type { Dataset, RefMap, Vibrations } from './lib/types';
+  import { installTechniques } from './lib/claimFilter';
+  import { installLookups } from './lib/labels';
+  import { installTechniqueSpecs } from './lib/dataModel';
   import { widthClass, PRESENTATION, type WidthClass } from './lib/tokens';
-  import { GROUP_DIMS, IR_TECHNIQUES, RAMAN_TECHNIQUES, type GroupDim } from './lib/refGrouping';
-  import BandChart from './components/BandChart.svelte';
-  import Sidebar from './components/Sidebar.svelte';
-  import ColorLegend from './components/ColorLegend.svelte';
-  import TagLegend from './components/TagLegend.svelte';
-  import AxisSelect from './components/AxisSelect.svelte';
-  import SpectroscopySwitch from './components/SpectroscopySwitch.svelte';
-  import LookPill from './components/LookPill.svelte';
-  import Dropdown from './components/Dropdown.svelte';
-  import ReferencesPage, { type RefCounts } from './components/ReferencesPage.svelte';
+  import { dataset, refs, vibrations, tagTips, sortedGroupKeys, toggled } from './lib/state/data';
+  import { openDefaultSet, setColorDim, enabledGroups, focusBand } from './lib/state/chart';
+  import {
+    refGroupBy, refThenBy, refIncludeBands, refIncludeModes, refIncludeKnowledge,
+    refFilter, refCounts, refHiddenBands, refRange, refScope, refOffMode,
+  } from './lib/state/references';
+  import { collectReferences, showBands } from './lib/state/transfer';
+  import { flyOpen, openFly, closeFly } from './lib/state/rail';
+  import { toggleClaim, toggleClaims } from './lib/claimFilter';
+  import ReferencesPage from './components/ReferencesPage.svelte';
   import HomePage from './components/HomePage.svelte';
   import ImpressumPage from './components/ImpressumPage.svelte';
   import StyleGuidePage, { SECTIONS as SG_SECTIONS } from './components/StyleGuidePage.svelte';
   import SourceGuidePage, { SECTIONS as SRC_SECTIONS } from './components/SourceGuidePage.svelte';
   import DataModelPage, { sectionsFor, type DmView } from './components/DataModelPage.svelte';
   import KnowledgePage, { SECTIONS as KN_SECTIONS } from './components/KnowledgePage.svelte';
+  import ChartView from './components/ChartView.svelte';
   import ChartTooNarrow from './components/ChartTooNarrow.svelte';
+  import Dropdown from './components/Dropdown.svelte';
   import Icon from './components/Icon.svelte';
-  import SectionHead from './components/SectionHead.svelte';
-  import BandCard from './components/BandCard.svelte';
-  import { linkedModesFor } from './lib/vibrationLinks';
+  import ChartSidebar from './components/sidebar/ChartSidebar.svelte';
+  import ChartRail from './components/sidebar/ChartRail.svelte';
+  import ReferencesSidebar from './components/sidebar/ReferencesSidebar.svelte';
+  import TocNav from './components/sidebar/TocNav.svelte';
+  import Divider from './components/sidebar/Divider.svelte';
 
-  let dataset: Dataset | null = null;
-  let refs: RefMap = null;
-  let vibrations: Vibrations = { molecules: [] };
-  let tagTips: Record<string, { tip: string }> = {};
   let loading = true;
   let error: string | null = null;
   // Four destinations plus the meta pages. There is no 'vibration' page any
@@ -55,43 +46,10 @@
   type Page = 'home' | 'knowledge' | 'chart' | 'references' | 'datamodel'
             | 'impressum' | 'styleguide' | 'sourceguide';
   let page: Page = 'home';
-  // References page: the two grouping dimensions, outer then inner. Every
-  // pair is legal except the same dimension twice, which the guard below
-  // resolves by moving the inner one along.
-  let refGroupBy: GroupDim = 'reference';
-  // What lists its citations on the References page: bands, modes, Knowledge.
-  let refIncludeBands = true;
-  let refIncludeModes = false;
-  let refIncludeKnowledge = false;
-  // Whether the Include section is open; kept here so it survives a page change.
-  let refIncludeOpen = false;
-  // Which claims the References page lists: the same Techniques, Phases and
-  // Elements sections as the band chart, with a filter of its own so
-  // narrowing one page never quietly narrows the other.
-  let refFilter: ClaimFilter = emptyFilter();
-  let refShowTechniques = false;
-  let refShowPhases = false;
-  let refShowElements = false;
-  let refOpenGroups: ReadonlySet<string> = new Set();
-  // Reported by the References page whenever it rebuilds, so the sidebar can
-  // say how much of each kind the current filters actually leave on screen.
-  let refCounts: RefCounts | null = null;
-  /** Every element any claim names: the Elements section's rows. */
-  $: claimElementList = dataset
-    ? [...new Set(dataset.bands.flatMap(b => b.references.flatMap(r => r.specimen_elements ?? [])))]
-    : [];
-  /** Claims per value, over every claim: each claim is its own unit here. */
-  $: refFilterCounts = countClaims(
-    (dataset?.bands ?? []).flatMap(b => b.references.map(r => [r])),
-    refFilter.elementScope,
-  );
+
   // A Knowledge card to open when arriving from a References-page link.
   let knOpen: string | null = null;
   $: if (page !== 'knowledge') knOpen = null;
-  let refThenBy: GroupDim = 'group';
-  $: if (refThenBy === refGroupBy) {
-    refThenBy = GROUP_DIMS.find(d => d.key !== refGroupBy)!.key;
-  }
   // Style guide table of contents: which section the reader is currently in,
   // reported by the page's own scroll spy.
   let sgActive = SG_SECTIONS[0].id;
@@ -118,12 +76,14 @@
     else sgActive = id;
   }
 
-
   function setDmView(next: DmView) {
     dmView = next;
     dmActive = sectionsFor(next)[0].id;
     mainArea?.scrollTo({ top: 0 });
   }
+  // The dropdown hands back a plain string; this narrows it.
+  const pickDmView = (v: string) => setDmView(v as DmView);
+
   // Every page shares one scroll container, so opening a long page from
   // halfway down another one would start halfway down it. Reset on switch.
   let mainArea: HTMLElement | null = null;
@@ -258,31 +218,6 @@
      `sidebarOpen` below stays the wide layout's collapse and the two never
      interact: leaving a narrow window does not collapse the desktop rail. */
   let drawerOpen = false;
-  /* The selected band, reported by the chart, drawn by the sidebar. The chart
-     keeps owning the selection, because the highlight and the arcs to the
-     band's partners belong to it; this is the copy the sidebar reads. */
-  let selectedHit: { tipData: import('./lib/chart').TipData; color: string } | null = null;
-  /* Opened by the first band clicked, and closed only on purpose. Dismissing
-     a band leaves the column standing and empty rather than shutting it: the
-     chart would otherwise jump a third of its width wider every time somebody
-     clicked past a band, which is worse than an empty column. */
-  let sideOpen = false;
-  let bandClearNonce = 0;
-  let bandPlayNonce = 0;
-  function handleBandSelect(e: CustomEvent<{ hit: { tipData: import('./lib/chart').TipData; color: string } | null }>) {
-    selectedHit = e.detail.hit;
-    if (selectedHit) sideOpen = true;
-    bandPlayNonce++;
-  }
-  $: sideModes = selectedHit
-    ? linkedModesFor(vibrations, selectedHit.tipData.vibrationModeIds)
-    : [];
-  function closeBandSide() {
-    sideOpen = false;
-    // Let the chart go of the band too, or clicking it again would not reopen
-    // the column: the same band selected twice is not a change.
-    bandClearNonce++;
-  }
   /* The band chart is withheld on a narrow shell (see ChartTooNarrow). A
      reader who asks for it anyway keeps it for the session.
 
@@ -326,7 +261,8 @@
      sidebar is open, as the home page's own symbols while it is collapsed.
      The rail is only readable because the reader has already met those
      symbols on the cards, which is why both draw the same component. */
-  const NAV: { page: Page; label: string; icon: string; accent?: string }[] = [
+  type NavItem = { page: Page; label: string; icon: ComponentProps<Icon>['name']; accent?: string };
+  const NAV: NavItem[] = [
     { page: 'home',       label: 'Home',       icon: 'home' },
     { page: 'knowledge',  label: 'Knowledge',  icon: 'knowledge',  accent: 'green' },
     { page: 'chart',      label: 'Band chart', icon: 'chart',      accent: 'blue' },
@@ -335,56 +271,10 @@
     { page: 'impressum',  label: 'Impressum',  icon: 'impressum' },
   ];
   /* The two guides have no permanent entry; they appear while open. */
-  const EXTRA_NAV: { page: Page; label: string; icon: string }[] = [
+  const EXTRA_NAV: NavItem[] = [
     { page: 'styleguide',  label: 'Style guide',  icon: 'styleguide' },
     { page: 'sourceguide', label: 'Source guide', icon: 'sourceguide' },
   ];
-
-  /* One flyout at a time on the collapsed rail, keyed by whatever opened it.
-     A rail button says what it is on hover (the title), and a control says
-     what it is and then offers its options underneath. The small delay on
-     closing is what lets the pointer travel from the button into the panel. */
-  let flyOpen: string | null = null;
-  let flyTimer: ReturnType<typeof setTimeout> | null = null;
-  function openFly(id: string) {
-    if (flyTimer) { clearTimeout(flyTimer); flyTimer = null; }
-    flyOpen = id;
-  }
-  function closeFly() {
-    flyTimer = setTimeout(() => { flyOpen = null; }, 180);
-  }
-
-  /** Which set the current selection is, or null when it matches none. */
-  $: activeSetKey = (() => {
-    if (!dataset) return null;
-    if (enabledGroups.size === Object.keys(dataset.groups).length) return 'all';
-    for (const st of Object.values(dataset.sets ?? {})) {
-      if (st.groups.length === enabledGroups.size && st.groups.every(g => enabledGroups.has(g))) {
-        return st.key;
-      }
-    }
-    return null;
-  })();
-
-  function chooseSet(key: string) {
-    if (!dataset) return;
-    const chosen = dataset.sets?.[key];
-    enabledGroups = new Set(chosen ? chosen.groups : Object.keys(dataset.groups));
-  }
-
-  // Which set the chart opens on. A set is authored in bands.jsonc; this
-  // names the one that answers the question the atlas is about.
-  const DEFAULT_SET = 'co2_hydrogenation';
-
-  let enabledGroups: ReadonlySet<string> = new Set();
-  let colorDim: ColorDim = 'group';
-  let hiddenCats: ReadonlySet<string> = new Set();
-  let hiddenTags: ReadonlySet<string> = new Set();
-  let tagIsolate: string | null = null;
-  let legendHoveredCat: string | null = null;
-  let legendHoveredTag: string | null = null;
-  let axisProperty: AxisProperty = 'wavenumber';
-  let axisUnit = AXES.wavenumber.defaultUnit;
 
   onMount(async () => {
     try {
@@ -396,207 +286,26 @@
       ]);
       if (!bRes.ok) throw new Error(`bands.json: ${bRes.status}`);
       if (!rRes.ok) throw new Error(`references.json: ${rRes.status}`);
-      dataset = (await bRes.json()) as Dataset;
+      const d = (await bRes.json()) as Dataset;
       // Species and surface keys resolve to labels through this; install it
       // before any component renders one.
-      installLookups(dataset);
+      installLookups(d);
       // The technique lists the filter, legend and Dataset page read.
-      installTechniques(dataset.techniques);
-      installTechniqueSpecs(dataset.techniques);
-      refs = (await rRes.json()) as RefMap;
+      installTechniques(d.techniques);
+      installTechniqueSpecs(d.techniques);
+      $refs = (await rRes.json()) as RefMap;
       // Vibrations/tag-tooltip content is supplementary — don't fail the
       // whole app if either is missing (e.g. build.py predates the feature).
-      vibrations = vRes.ok ? ((await vRes.json()) as Vibrations) : { molecules: [] };
-      tagTips = tRes.ok ? ((await tRes.json()) as Record<string, { tip: string }>) : {};
-      const startSet = dataset.sets?.[DEFAULT_SET];
-      enabledGroups = new Set(startSet ? startSet.groups : Object.keys(dataset.groups));
+      $vibrations = vRes.ok ? ((await vRes.json()) as Vibrations) : { molecules: [] };
+      $tagTips = tRes.ok ? ((await tRes.json()) as Record<string, { tip: string }>) : {};
+      $dataset = d;
+      openDefaultSet();
     } catch (e) {
       error = String(e);
     } finally {
       loading = false;
     }
   });
-
-  function handleGroupToggle(e: CustomEvent<{ key: string; enabled: boolean }>) {
-    const next = new Set(enabledGroups);
-    if (e.detail.enabled) next.add(e.detail.key); else next.delete(e.detail.key);
-    enabledGroups = next;
-  }
-
-  /** Double-click a family: only that one; asked again, every family. */
-  function handleGroupOnly(e: CustomEvent<{ key: string }>) {
-    if (!dataset) return;
-    const k = e.detail.key;
-    enabledGroups = enabledGroups.size === 1 && enabledGroups.has(k)
-      ? new Set(Object.keys(dataset.groups))
-      : new Set([k]);
-  }
-
-  function handleSetSelect(e: CustomEvent<{ key: string }>) {
-    if (!dataset) return;
-    // "custom" is only ever shown, never chosen: it means the selection
-    // matches no set, so picking it should leave things alone.
-    if (e.detail.key === 'custom') return;
-    const chosen = dataset.sets?.[e.detail.key];
-    enabledGroups = new Set(chosen ? chosen.groups : Object.keys(dataset.groups));
-  }
-
-  /* The quantity the x axis carries, for the collapsed rail. The unit is not
-     offered there: a new quantity opens in the unit it is usually drawn in,
-     which is the only one most readers ever want. */
-  const AXIS_OPTIONS: { property: AxisProperty; label: string }[] = [
-    { property: 'wavenumber', label: 'Wavenumber' },
-    { property: 'wavelength', label: 'Wavelength' },
-    { property: 'energy',     label: 'Energy' },
-  ];
-
-  function pickAxisProperty(property: AxisProperty) {
-    if (property !== axisProperty) axisReversed = AXES[property].reversed;
-    axisProperty = property;
-    axisUnit = AXES[property].defaultUnit;
-  }
-
-  function setColorDim(dim: ColorDim) {
-    colorDim = dim;
-    hiddenCats = new Set();
-  }
-
-  // The sidebar's dropdowns hand back plain strings; these narrow them.
-  const pickColorDim = (v: string) => setColorDim(v as ColorDim);
-  const pickDmView = (v: string) => setDmView(v as DmView);
-  const asGroupDim = (v: string) => v as GroupDim;
-
-
-  function handleCatToggle(e: CustomEvent<{ cat: string; visible: boolean }>) {
-    const next = new Set(hiddenCats);
-    if (!e.detail.visible) next.add(e.detail.cat); else next.delete(e.detail.cat);
-    hiddenCats = next;
-  }
-
-  function handleCatDblClick(e: CustomEvent<{ cat: string }>) {
-    // Checked directly against current hiddenCats rather than trusting a
-    // "was it visible" flag carried on the event — same fix as the tag
-    // legend's debounce, just inspecting live state instead since
-    // categories are single-valued and don't need a separate isolate var.
-    const allKeys = legendCats.map(c => c.key);
-    const isolatedToThis = hiddenCats.size === allKeys.length - 1 && !hiddenCats.has(e.detail.cat);
-    hiddenCats = isolatedToThis ? new Set() : new Set(allKeys.filter(k => k !== e.detail.cat));
-  }
-
-  function handleCatHover(e: CustomEvent<{ cat: string | null }>) {
-    legendHoveredCat = e.detail.cat;
-  }
-
-  /* The legend's technique chips are the Techniques section by another way
-     in, not a band filter. Hiding "transmission" used to take out every band
-     with any transmission claim, which answered a different question from
-     the sidebar's and contradicted it; now a click stops those claims
-     counting, exactly as the sidebar row does. An umbrella chip switches its
-     family. The one exception to "matching uses the full tag list": a hover
-     still asks whether the band carries the tag, which is still true. */
-  function techniqueMembers(tag: string): string[] | null {
-    if (tagRole(tag) !== 'technique') return null;
-    if (tag === 'infrared') return [...IR_TECHNIQUES];
-    if (tag === 'raman') return [...RAMAN_TECHNIQUES];
-    // A technique takes its refinements along: the ATR chip is ATR-SEIRAS too.
-    return techniqueWithRefinements(tag);
-  }
-  /* The phase chips the same way: a form chip (free, dissolved, adsorbed,
-     surface, lattice) or a medium chip (in vacuum, in gas, in liquid, in
-     matrix) is the Phases section by another way in, so a click stops those
-     claims counting rather than hiding every band that has one. The other
-     phase-role tags (undissociated, frustrated-mode) describe the band, not
-     a claim, and stay ordinary band filters. */
-  function phaseOfTag(tag: string): { part: PhasePart; key: string } | null {
-    for (const part of PHASE_PARTS) {
-      const row = part.rows.find(r => r.tag === tag);
-      if (row) return { part: part.key, key: row.key };
-    }
-    return null;
-  }
-
-  function handleTagToggle(e: CustomEvent<{ tag: string; visible: boolean }>) {
-    const members = techniqueMembers(e.detail.tag);
-    if (members) {
-      chartFilter = setTechniques(chartFilter, members, e.detail.visible);
-      return;
-    }
-    const ph = phaseOfTag(e.detail.tag);
-    if (ph) {
-      chartFilter = setPhase(chartFilter, ph.part, ph.key, e.detail.visible);
-      return;
-    }
-    // A single click always exits isolate mode first and applies the
-    // toggle from a clean (all-visible) slate, rather than against
-    // whatever hiddenTags isolate left behind — guarantees the individual
-    // toggle is never left stuck in an inconsistent state.
-    if (tagIsolate) {
-      tagIsolate = null;
-      hiddenTags = new Set([e.detail.tag]);
-      return;
-    }
-    const next = new Set(hiddenTags);
-    if (!e.detail.visible) next.add(e.detail.tag); else next.delete(e.detail.tag);
-    hiddenTags = next;
-  }
-
-  // Isolate: show ONLY bands carrying this one tag. Unlike the category
-  // legend (handleCatDblClick), a band can carry several tags at once, so
-  // "hide every tag except this one" doesn't work here — combined with the
-  // hide-if-ANY-hidden-tag rule the chart otherwise uses, that would also
-  // hide this tag's own bands whenever they carry a second tag too (often
-  // all of them). tagIsolate is a separate filter the chart applies
-  // instead of hiddenTags entirely while it's set — see chart.ts.
-  function handleTagDblClick(e: CustomEvent<{ tag: string }>) {
-    const members = techniqueMembers(e.detail.tag);
-    if (members) {
-      chartFilter = onlyTechniques(chartFilter, members);
-      return;
-    }
-    const ph = phaseOfTag(e.detail.tag);
-    if (ph) {
-      chartFilter = onlyPhase(chartFilter, ph.part, [ph.key]);
-      return;
-    }
-    tagIsolate = tagIsolate === e.detail.tag ? null : e.detail.tag;
-    hiddenTags = new Set();
-  }
-
-  /* What the legend draws as off: the band filter's own hidden tags, plus
-     every technique chip whose techniques are all switched off and every
-     form or medium chip that is. */
-  $: legendHiddenTags = (() => {
-    const off = new Set(hiddenTags);
-    for (const t of legendTags) {
-      const members = techniqueMembers(t.key);
-      if (members?.every(m => chartFilter.techniques.has(m))) off.add(t.key);
-      const ph = phaseOfTag(t.key);
-      if (ph && phaseExcluded(chartFilter, ph.part).has(ph.key)) off.add(t.key);
-    }
-    return off;
-  })();
-
-  function handleTagHover(e: CustomEvent<{ tag: string | null }>) {
-    legendHoveredTag = e.detail.tag;
-  }
-
-  function handleAxisChange(e: CustomEvent<{ property: AxisProperty; unit: string }>) {
-    // A new quantity opens the way it is usually drawn: wavenumber reversed.
-    if (e.detail.property !== axisProperty) axisReversed = AXES[e.detail.property].reversed;
-    axisProperty = e.detail.property;
-    axisUnit = e.detail.unit;
-  }
-  let axisReversed = AXES.wavenumber.reversed;
-
-  // IR or Raman: which technique's silent bands the chart fades.
-  let spectroscopy: Spectroscopy = 'ir';
-
-  // The shift: any x axis read from a zero (a laser, say) instead of from
-  // nothing. The zero is an absolute wavenumber in cm⁻¹, or null while none
-  // is entered (then 532 nm is assumed).
-  let shiftOn = false;
-  let laserWn: number | null = null;
-  $: shiftZero = shiftOn ? (laserWn ?? DEFAULT_LASER_WN) : null;
 
   function handleHomeNavigate(e: CustomEvent<{ page: string }>) {
     page = e.detail.page as Page;
@@ -611,9 +320,9 @@
     const key = e.detail.key;
     // A paper no band cites (a textbook the Knowledge page draws on) only has
     // a card of its own while Knowledge citations are shown.
-    if (!dataset?.bands.some(b => b.references.some(r => r.key === key))) refIncludeKnowledge = true;
+    if (!$dataset?.bands.some(b => b.references.some(r => r.key === key))) $refIncludeKnowledge = true;
     // The jump target only exists while a reference is one of the dimensions.
-    if (refGroupBy !== 'reference' && refThenBy !== 'reference') refGroupBy = 'reference';
+    if ($refGroupBy !== 'reference' && $refThenBy !== 'reference') $refGroupBy = 'reference';
     page = 'references';
     // Wait for the page to mount before scrolling
     setTimeout(() => {
@@ -631,21 +340,19 @@
     }, 80);
   }
 
-  let focusBand: { id: string; nonce: number } | null = null;
   let focusNonce = 0;
 
   function handleNavigateBand(e: CustomEvent<{ id: string }>) {
-    if (!dataset) return;
-    const band = dataset.bands.find(b => b.id === e.detail.id);
+    const band = $dataset?.bands.find(b => b.id === e.detail.id);
     if (!band) return;
     setColorDim('vibration');
     // Make sure the band's own group is actually enabled — otherwise it
     // would be selected but invisible if the user had toggled that group
     // off via the sidebar at some point.
-    enabledGroups = new Set(enabledGroups).add(band.group);
+    $enabledGroups = new Set($enabledGroups).add(band.group);
     page = 'chart';
     focusNonce += 1;
-    focusBand = { id: band.id, nonce: focusNonce };
+    $focusBand = { id: band.id, nonce: focusNonce };
   }
 
   // Reverse direction: clicking a linked vibration's atoms tag in the band
@@ -662,224 +369,6 @@
     focusModeNonce += 1;
     focusMode = { ...e.detail, nonce: focusModeNonce };
   }
-
-  const COLOR_DIM_OPTIONS: { dim: ColorDim; label: string }[] = [
-    { dim: 'group',      label: 'Group' },
-    // "Mode", not "Vibration": the category now includes `rotational` and
-    // `electronic`, neither of which is a vibration.
-    { dim: 'vibration',  label: 'Mode' },
-    { dim: 'atoms',      label: 'Atoms' },
-    { dim: 'technique',  label: 'Evidence' },
-  ];
-
-  $: legendCats = dataset
-    ? getLegendCategories(chartBands, dataset.groups, enabledGroups, colorDim)
-    : [];
-
-  // Isotopologue bands are in or out of the chart entirely, rather than
-  // hidden where they stand: with them out, the lanes and the sub-lane
-  // stagger are recomputed without them. That is the difference from the
-  // legend's own isotope chip, which only hides the bars.
-  //
-  // Off by default. A labelled twin is a control experiment rather than a
-  // band anyone is trying to identify, and switching them all on doubles the
-  // crowding in whichever region a deuteration study covered.
-  let showIsotopes = false;
-
-  // Which claims count, and what happens to a band once none of its own do.
-  //
-  // The first is a set of techniques switched off (the sidebar's
-  // Techniques): a claim made with one greys and folds in the card, and stops
-  // counting as a reference. A set of the excluded rather than of the
-  // accepted, so a technique the filter does not list (mioirs) is never
-  // silently dropped. Empty by default, in either view: the IR | Raman switch
-  // picks the selection rule, not the evidence, so a Raman claim counts for a
-  // band in the infrared view until the Raman family is switched off here.
-  //
-  // Computational is one of them, and counted by default too. A calculation is
-  // evidence, and a band whose only evidence is one is a band the atlas is
-  // reporting, not a band it doubts; greying it before anybody asked reads as
-  // a caveat about the chemistry rather than an answer to a question about
-  // method.
-  let chartFilter: ClaimFilter = emptyFilter();
-  /* The rest of each page's selection, beyond its filter: bands switched off
-     by hand, the chart's wavenumber range, and a band scope carried over from
-     the other page. Each page has its own; the transfer buttons copy one
-     page's selection onto the other. Single claims switched off by hand live
-     in the filter itself (filter.claims), since they decide whether a claim
-     counts exactly as a technique does. */
-  let chartHiddenBands: ReadonlySet<string> = new Set();
-  let chartRange: [number, number] | null = null;
-  let chartScope: ReadonlySet<string> | null = null;
-  let refHiddenBands: ReadonlySet<string> = new Set();
-  let refRange: [number, number] | null = null;
-  let refScope: ReadonlySet<string> | null = null;
-  let chartSelOpen = true;
-  let refSelOpen = true;
-  /* How the References page lists a claim that does not count (filtered out,
-     or switched off by hand): faint, plain, or not at all. The page's own
-     Band States: it never changes what counts, only how it is shown. */
-  type ClaimOffMode = 'faint' | 'plain' | 'hidden';
-  let refOffMode: ClaimOffMode = 'faint';
-  let refOffOpen = true;
-  const OFF_MODES = [
-    { value: 'faint', label: 'faint', look: 'faded' as const, title: 'Listed, faint, with the switch that brings it back' },
-    { value: 'plain', label: 'plain', title: 'Listed like any other claim; it still does not count' },
-    { value: 'hidden', label: 'hidden', title: 'Not listed at all; restore it under Selection' },
-  ];
-  const setOffMode = (v: string) => { refOffMode = v as ClaimOffMode; };
-
-  const toggled = <T,>(set: ReadonlySet<T>, key: T): ReadonlySet<T> => {
-    const next = new Set(set);
-    if (next.has(key)) next.delete(key); else next.add(key);
-    return next;
-  };
-  const overlaps = (b: { wn_min: number; wn_max: number }, r: [number, number] | null) =>
-    !r || (b.wn_max >= r[0] && b.wn_min <= r[1]);
-
-  /** Band chart → References: the claims of the bands the chart is drawing now. */
-  function collectReferences() {
-    refFilter = cloneFilter(chartFilter);
-    refHiddenBands = new Set(chartHiddenBands);
-    refRange = chartRange;
-    refScope = new Set(chartBands.filter(b => enabledGroups.has(b.group) && overlaps(b, chartRange)).map(b => b.id));
-    refSelOpen = true;
-    page = 'references';
-  }
-  /** References → band chart: the bands that still have a counted claim in the list. */
-  function showBands() {
-    if (!dataset) return;
-    chartFilter = cloneFilter(refFilter);
-    chartHiddenBands = new Set(refHiddenBands);
-    chartRange = refRange;
-    chartScope = new Set(dataset.bands
-      .filter(b => (!refScope || refScope.has(b.id)) && !refHiddenBands.has(b.id) && overlaps(b, refRange))
-      .filter(b => b.references.some(r => !claimExcluded(r, refFilter)))
-      .map(b => b.id));
-    chartSelOpen = true;
-    page = 'chart';
-  }
-  $: bandById = new Map((dataset?.bands ?? []).map(b => [b.id, b]));
-  $: claimById = new Map((dataset?.bands ?? []).flatMap(b => b.references.filter(r => r.id != null).map(r => [r.id as number, { band: b, ref: r }])));
-  /* What each page shows right now, for the Selection header: the chart's
-     drawn bands and the claims that count on them, the References page's
-     claims and sources as it reports them. */
-  $: chartShown = chartBands.filter(b => enabledGroups.has(b.group) && overlaps(b, chartRange));
-  /* The first number of every filter row: the same count, over what is shown
-     now and only the claims that count. */
-  $: chartShownCounts = countClaims(chartShown.map(b => b.references.filter(r => !claimExcluded(r, chartFilter))), chartFilter.elementScope);
-  $: refListed = (dataset?.bands ?? []).filter(b => (!refScope || refScope.has(b.id)) && !refHiddenBands.has(b.id) && overlaps(b, refRange));
-  $: refShownCounts = countClaims(refListed.flatMap(b => b.references.filter(r => !claimExcluded(r, refFilter)).map(r => [r])), refFilter.elementScope);
-  $: chartLive = `${chartShown.length} bands · ${chartShown.reduce((n, b) => n + b.references.filter(r => !claimExcluded(r, chartFilter)).length, 0)} claims`;
-  $: refLive = refCounts ? `${refCounts.claimsShown} claims · ${refCounts.papersShown} sources` : '';
-  const bandLabelOf = (id: string) => bandById.get(id)?.short ?? id;
-  const claimLabelOf = (id: number) => {
-    const c = claimById.get(id);
-    return c ? `#${id} ${c.band.short} · ${shortCite(refs?.[c.ref.key] ?? {}, c.ref.key)}` : `#${id}`;
-  };
-  // The second is one three-way choice per condition (the sidebar's Band
-  // States): the band's own look (hollow, faded), drawn plain, or out of the
-  // chart with the lanes re-laid without it.
-  let inactiveMode: BandStateMode = 'look';
-  let unreferencedMode: BandStateMode = 'look';
-  /* The three answers, for the rail; the open sidebar names the look itself. */
-  const BAND_STATE_OPTIONS: { mode: BandStateMode; label: string }[] = [
-    { mode: 'look', label: 'own look' },
-    { mode: 'plain', label: 'plain' },
-    { mode: 'hidden', label: 'hidden' },
-  ];
-  let showTechniques = false;
-  let showPhases = false;
-  let showElements = false;
-  /* Which chart sections are open. Kept here rather than in each component
-     so a section stays as it was left when the reader goes to another page
-     and comes back. */
-  let spectroscopyOpen = true;
-  let appearanceOpen = true;
-  let axisOpen = false;
-  let bandStatesOpen = true;
-  let groupFilterOpen = true;
-  /* Which families (IR, Raman) and phase parts (Form, Medium) are open.
-     Closed to begin with: opening a section shows its groups, and a group
-     shows its rows only when asked. */
-  let openGroups: ReadonlySet<string> = new Set();
-  function toggleOpenGroup(key: string) {
-    const next = new Set(openGroups);
-    if (next.has(key)) next.delete(key); else next.add(key);
-    openGroups = next;
-  }
-
-  /* A native button fires click, click, then dblclick for one double-click,
-     so the single click is held back long enough to be cancelled, as the tag
-     legend does (TagLegend.svelte). */
-  let pendingRowClick: ReturnType<typeof setTimeout> | null = null;
-  function rowClick(fn: () => void) {
-    if (pendingRowClick) clearTimeout(pendingRowClick);
-    pendingRowClick = setTimeout(() => { pendingRowClick = null; fn(); }, 280);
-  }
-  function rowDblClick(fn: () => void) {
-    if (pendingRowClick) { clearTimeout(pendingRowClick); pendingRowClick = null; }
-    fn();
-  }
-  $: claimFilter = chartFilter;
-  // The electromagnetic regions marked on the chart: the strip of names above
-  // the plot, the dashed borders and the tint fading from them. One switch for
-  // all three, since a border with no name says nothing.
-  let showRegions = true;
-  $: techniqueLabel = spectroscopy === 'raman' ? 'Raman' : 'IR';
-  $: inactiveTag = spectroscopy === 'raman' ? 'raman-inactive' : 'ir-inactive';
-  // The other technique's tag is not shown, so an isolate on it would leave
-  // an empty chart with no chip to undo it from.
-  $: if (tagIsolate === (spectroscopy === 'raman' ? 'ir-inactive' : 'raman-inactive')) tagIsolate = null;
-
-  // A set can also restrict phases (the gas-only one drops the adsorbed
-  // bands of CO₂ and methanol). It applies while the selection is exactly
-  // that set, the same match the filter uses to show the set as chosen.
-  $: activePhases = (() => {
-    if (!dataset?.sets) return null;
-    for (const s of Object.values(dataset.sets)) {
-      if (!s.phases?.length) continue;
-      if (s.groups.length === enabledGroups.size && s.groups.every(g => enabledGroups.has(g))) return s.phases;
-    }
-    return null;
-  })();
-  $: baseBands = dataset
-    ? (showIsotopes ? dataset.bands : dataset.bands.filter(b => !b.isotopologue_of))
-        .filter(b => !activePhases || !b.phase || activePhases.includes(b.phase))
-    : [];
-  // The bands the chart is handed: the two Band States that say "hidden" take
-  // theirs out here. Unreferenced is read against the same excluded
-  // techniques the card greys its claims with, so switching off the only
-  // technique a band was measured with moves it into this state like any
-  // band without a claim in the chosen spectroscopy.
-  $: chartBands = baseBands
-    .filter(b => !chartHiddenBands.has(b.id) && (!chartScope || chartScope.has(b.id)))
-    .filter(b => inactiveMode !== 'hidden' || !b.tags.includes(inactiveTag))
-    .filter(b => unreferencedMode !== 'hidden' || isReferenced(b, claimFilter));
-  /** How many bands in the enabled groups carry each technique, form, medium
-   *  and element in at least one claim: the chart sections' row counts. */
-  $: chartFilterCounts = countClaims(
-    baseBands.filter(b => enabledGroups.has(b.group)).map(b => b.references),
-    chartFilter.elementScope,
-  );
-
-  // Passed the live filters so a tag whose bands are all hidden by another
-  // filter greys out too, rather than looking available when it is not.
-  $: legendTags = dataset
-    ? getLegendTags(chartBands, enabledGroups, { hiddenCats, colorDim, hiddenTags, tagIsolate, spectroscopy })
-    : [];
-
-  $: sortedGroupKeys = (() => {
-    if (!dataset) return [];
-    const minLane = new Map<string, number>();
-    for (const b of dataset.bands) {
-      const cur = minLane.get(b.group) ?? Infinity;
-      if (b.lane < cur) minLane.set(b.group, b.lane);
-    }
-    return Object.keys(dataset.groups).sort(
-      (a, b) => (minLane.get(a) ?? Infinity) - (minLane.get(b) ?? Infinity),
-    );
-  })();
 </script>
 
 <svelte:window on:keydown={onShellKeydown} />
@@ -929,7 +418,7 @@
   <div class="state-msg">Loading band data…</div>
 {:else if error}
   <div class="state-msg error">Failed to load data: {error}</div>
-{:else if dataset}
+{:else if $dataset}
     <!-- ── Sidebar (collapsible) ── -->
     {#if narrow && drawerOpen}
       <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
@@ -964,7 +453,7 @@
                 on:click={() => (page = n.page)}
                 aria-label={n.label}
               ><Icon name={n.icon} size={16} width={1.9} /></button>
-              {#if flyOpen === 'nav:' + n.page}
+              {#if $flyOpen === 'nav:' + n.page}
                 <div class="fly"><div class="fly-title">{n.label}</div></div>
               {/if}
             </div>
@@ -975,194 +464,7 @@
                read the same way. -->
           <hr class="rail-rule" />
 
-          {#if page === 'chart' && dataset}
-            <!-- The chart's controls, at their smallest. Which selection rule
-                 is drawn, what the colour means, which groups are on, and
-                 which kinds of band are in at all. The axis and its unit are
-                 not here: they are a reading of the same chart rather than a
-                 change to what is on it, and the shift needs a number typed. -->
-            <button
-              class="page-mini-btn ctl-btn is-text"
-              class:active={spectroscopy === 'raman'}
-              on:click={() => (spectroscopy = spectroscopy === 'raman' ? 'ir' : 'raman')}
-              title={spectroscopy === 'raman'
-                ? 'Raman selection rules. Click for infrared'
-                : 'Infrared selection rules. Click for Raman'}
-            >{spectroscopy === 'raman' ? 'R' : 'IR'}</button>
-
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="mini-btn-wrap"
-              on:mouseenter={() => openFly('colour')} on:mouseleave={closeFly}>
-              <button class="page-mini-btn ctl-btn" aria-label="Appearance"
-              ><Icon name="color" size={15} width={1.8} /></button>
-              {#if flyOpen === 'colour'}
-                <div class="fly">
-                  <div class="fly-title">Appearance</div>
-                  {#each COLOR_DIM_OPTIONS as o}
-                    <button class="fly-item" class:fly-on={colorDim === o.dim}
-                      on:click={() => { setColorDim(o.dim); flyOpen = null; }}
-                    >Color by {o.label.toLowerCase()}</button>
-                  {/each}
-                  <div class="fly-rule"></div>
-                  <button class="fly-item" class:fly-on={showRegions}
-                    on:click={() => (showRegions = !showRegions)}
-                  ><span class="fly-box" class:on={showRegions}></span>spectral regions</button>
-                </div>
-              {/if}
-            </div>
-
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="mini-btn-wrap"
-              on:mouseenter={() => openFly('axis')} on:mouseleave={closeFly}>
-              <button class="page-mini-btn ctl-btn is-text" aria-label="X axis"
-              >x</button>
-              {#if flyOpen === 'axis'}
-                <div class="fly">
-                  <div class="fly-title">X axis</div>
-                  {#each AXIS_OPTIONS as a}
-                    <button class="fly-item" class:fly-on={axisProperty === a.property}
-                      on:click={() => pickAxisProperty(a.property)}
-                    >{a.label}</button>
-                  {/each}
-                  <!-- The two switches, kept as switches: which way the axis
-                       runs, and whether it is read from a zero. The unit and
-                       the zero itself stay in the open sidebar, one because
-                       every quantity opens in the unit it is usually drawn
-                       in, the other because it is a number to type. -->
-                  <div class="fly-rule"></div>
-                  <button class="fly-item" class:fly-on={axisReversed}
-                    on:click={() => (axisReversed = !axisReversed)}
-                  ><span class="fly-box" class:on={axisReversed}></span>inverted</button>
-                  <button class="fly-item" class:fly-on={shiftOn}
-                    on:click={() => (shiftOn = !shiftOn)}
-                  ><span class="fly-box" class:on={shiftOn}></span>shift from a zero</button>
-                </div>
-              {/if}
-            </div>
-
-            <!-- Techniques, Phases, Elements and Band States, each a button of
-                 its own in the open sidebar's order: which claims count, then
-                 what a band with none left does. Each flyout is its section at
-                 its smallest: the technique families and the calculations, the
-                 phase rows, the element symbols. -->
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="mini-btn-wrap"
-              on:mouseenter={() => openFly('techniques')} on:mouseleave={closeFly}>
-              <button class="page-mini-btn ctl-btn" aria-label="Techniques"
-              ><Icon name="technique" size={15} width={1.8} /></button>
-              {#if flyOpen === 'techniques'}
-                <div class="fly">
-                  <div class="fly-title">Techniques</div>
-                  {#each TECHNIQUE_FAMILIES as fam (fam.key)}
-                    {@const on = countOn(fam.members, chartFilter.techniques)}
-                    <button class="fly-item" class:fly-on={on > 0}
-                      on:click={() => rowClick(() => (chartFilter = toggleTechniques(chartFilter, fam.members)))}
-                      on:dblclick={() => rowDblClick(() => (chartFilter = onlyTechniques(chartFilter, fam.members)))}
-                    ><span class="fly-box" class:on={on > 0}></span>{fam.label} ({on} / {fam.members.length})</button>
-                  {/each}
-                  <button class="fly-item" class:fly-on={!chartFilter.techniques.has('computational')}
-                    on:click={() => rowClick(() => (chartFilter = toggleTechniques(chartFilter, ['computational'])))}
-                    on:dblclick={() => rowDblClick(() => (chartFilter = onlyTechniques(chartFilter, ['computational'])))}
-                  ><span class="fly-box" class:on={!chartFilter.techniques.has('computational')}></span>computational</button>
-                </div>
-              {/if}
-            </div>
-
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="mini-btn-wrap"
-              on:mouseenter={() => openFly('phases')} on:mouseleave={closeFly}>
-              <button class="page-mini-btn ctl-btn" aria-label="Species state"
-              ><Icon name="phase" size={15} width={1.8} /></button>
-              {#if flyOpen === 'phases'}
-                <div class="fly">
-                  <div class="fly-title">Species State</div>
-                  {#each PHASE_PARTS as part (part.key)}
-                    <div class="fly-note">{part.label.toLowerCase()}</div>
-                    {#each part.rows as ph (ph.key)}
-                      <button class="fly-item" class:fly-on={!phaseExcluded(chartFilter, part.key).has(ph.key)}
-                        title={ph.title}
-                        on:click={() => rowClick(() => (chartFilter = togglePhase(chartFilter, part.key, ph.key)))}
-                        on:dblclick={() => rowDblClick(() => (chartFilter = onlyPhase(chartFilter, part.key, [ph.key])))}
-                      ><span class="fly-box" class:on={!phaseExcluded(chartFilter, part.key).has(ph.key)}></span>{ph.label.toLowerCase()}</button>
-                    {/each}
-                  {/each}
-                </div>
-              {/if}
-            </div>
-
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="mini-btn-wrap"
-              on:mouseenter={() => openFly('elements')} on:mouseleave={closeFly}>
-              <button class="page-mini-btn ctl-btn" aria-label="Specimen elements"
-              ><Icon name="element" size={15} width={1.8} /></button>
-              {#if flyOpen === 'elements'}
-                <!-- The symbols alone, read in whichever scope the open sidebar last chose. -->
-                <div class="fly">
-                  <div class="fly-title">Specimen Elements</div>
-                  <div class="fly-pse">
-                    <PeriodicPicker compact
-                      elements={allElements()}
-                      present={new Set(claimElementList)}
-                      isOn={el => elementOn(chartFilter, el)}
-                      isPinned={el => chartFilter.onlyElements.has(el)}
-                      on:toggle={e => (chartFilter = toggleElements(chartFilter, e.detail.els))}
-                      on:only={e => (chartFilter = onlyElements(chartFilter, e.detail.els))}
-                    />
-                  </div>
-                </div>
-              {/if}
-            </div>
-
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="mini-btn-wrap"
-              on:mouseenter={() => openFly('endis')} on:mouseleave={closeFly}>
-              <button class="page-mini-btn ctl-btn" aria-label="Band states"
-              ><Icon name="toggles" size={15} width={1.8} /></button>
-              {#if flyOpen === 'endis'}
-                <div class="fly">
-                  <div class="fly-title">Band States</div>
-                  <button class="fly-item" class:fly-on={showIsotopes}
-                    on:click={() => (showIsotopes = !showIsotopes)}
-                  ><span class="fly-box" class:on={showIsotopes}></span>isotope</button>
-                  <div class="fly-note">{techniqueLabel}-inactive</div>
-                  {#each BAND_STATE_OPTIONS as o (o.mode)}
-                    <button class="fly-item" class:fly-on={inactiveMode === o.mode}
-                      on:click={() => (inactiveMode = o.mode)}
-                    >{o.mode === 'look' ? 'hollow' : o.label}</button>
-                  {/each}
-                  <div class="fly-note">unreferenced</div>
-                  {#each BAND_STATE_OPTIONS as o (o.mode)}
-                    <button class="fly-item" class:fly-on={unreferencedMode === o.mode}
-                      on:click={() => (unreferencedMode = o.mode)}
-                    >{o.mode === 'look' ? 'faded' : o.label}</button>
-                  {/each}
-                </div>
-              {/if}
-            </div>
-
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
-            <div class="mini-btn-wrap"
-              on:mouseenter={() => openFly('groups')} on:mouseleave={closeFly}>
-              <button class="page-mini-btn ctl-btn" aria-label="Species families"
-              ><Icon name="filter" size={15} width={1.8} /></button>
-              {#if flyOpen === 'groups'}
-                <div class="fly">
-                  <div class="fly-title">Species Families</div>
-                  <button class="fly-item" class:fly-on={activeSetKey === 'all'}
-                    on:click={() => { chooseSet('all'); flyOpen = null; }}
-                  >All groups</button>
-                  {#each Object.values(dataset.sets ?? {}) as st (st.key)}
-                    <button class="fly-item" class:fly-on={activeSetKey === st.key}
-                      on:click={() => { chooseSet(st.key); flyOpen = null; }}
-                    >{st.label}</button>
-                  {/each}
-                  {#if activeSetKey === null}
-                    <div class="fly-note">Custom selection</div>
-                  {/if}
-                </div>
-              {/if}
-            </div>
-          {/if}
+          {#if page === 'chart'}<ChartRail />{/if}
         </div>
       {/if}
 
@@ -1178,145 +480,19 @@
         <!-- Where the atlas stops and this page starts. Heavier than the
              dividers inside a page's own controls, because it is a different
              kind of boundary: everything above it is the same on every page. -->
-        <hr class="divider strong" />
+        <Divider strong />
 
         <!-- Page-specific sidebar controls -->
         {#if page === 'chart'}
-          <SelectionPanel
-            action="Collect references"
-            to="references"
-            actionTitle="Open the References page with the claims of the bands this chart draws now, under the same filters"
-            hiddenBands={chartHiddenBands}
-            hiddenClaims={chartFilter.claims}
-            range={chartRange}
-            scope={chartScope}
-            scopeFrom="References"
-            bandLabel={bandLabelOf}
-            claimLabel={claimLabelOf}
-            bind:open={chartSelOpen}
-            live={chartLive}
-            on:transfer={collectReferences}
-            on:restoreBand={e => (chartHiddenBands = toggled(chartHiddenBands, e.detail.id))}
-            on:restoreClaim={e => (chartFilter = toggleClaim(chartFilter, e.detail.id))}
-            on:restoreAll={() => { chartHiddenBands = new Set(); chartFilter = { ...chartFilter, claims: new Set() }; }}
-            on:clearRange={() => (chartRange = null)}
-            on:clearScope={() => (chartScope = null)}
-          />
-
-          <hr class="divider strong" />
-
-          <SpectroscopySwitch value={spectroscopy} bind:open={spectroscopyOpen} on:change={e => (spectroscopy = e.detail.value)} />
-
-          <hr class="divider" />
-
-
-          <section>
-            <!-- Appearance, not Color by: the section holds the colour
-                 dimension, the looks a band takes and the marking of the
-                 spectral regions, and only the first of those is a colour.
-                 The dropdown says "Color by" itself now that the heading
-                 no longer does. -->
-            <SectionHead title="Appearance" bind:open={appearanceOpen}
-              summary={COLOR_DIM_OPTIONS.find(o => o.dim === colorDim)?.label.toLowerCase() ?? colorDim} />
-            {#if appearanceOpen}
-            <Dropdown
-              value={colorDim}
-              options={COLOR_DIM_OPTIONS.map(o => ({ value: o.dim, label: `Color by ${o.label.toLowerCase()}` }))}
-              label="Color by"
-              on:change={e => pickColorDim(e.detail.value)}
-            />
-            <!-- The one look left here is the regions'. The looks of the
-                 inactive and unreferenced bands moved to Band States, where
-                 each is one three-way choice with its filter rather than a
-                 pill here and a second pill there. -->
-            <div class="look-pills">
-              <LookPill
-                look="region"
-                on={showRegions}
-                title={showRegions
-                  ? 'The electromagnetic regions are marked: named above the plot, with a dashed line at each border. Click to take them off'
-                  : 'Mark the electromagnetic regions: name them above the plot and draw a dashed line at each border'}
-                on:toggle={e => (showRegions = e.detail.on)}
-              >spectral regions</LookPill>
-            </div>
-            {/if}
-          </section>
-
-          <hr class="divider" />
-
-          <AxisSelect
-            {axisProperty}
-            {axisUnit}
-            {shiftOn}
-            {laserWn}
-            reversed={axisReversed}
-            bind:open={axisOpen}
-            on:axisChange={handleAxisChange}
-            on:reverseToggle={e => (axisReversed = e.detail.on)}
-            on:shiftToggle={e => (shiftOn = e.detail.on)}
-            on:laserChange={e => (laserWn = e.detail.wn)}
-          />
-
-          <hr class="divider strong" />
-
-          <ClaimFilterPanel
-            bind:filter={chartFilter}
-            counts={chartFilterCounts}
-            shown={chartShownCounts}
-            elements={claimElementList}
-            unit="bands"
-            bind:showTechniques
-            bind:showPhases
-            bind:showElements
-            bind:openGroups
-          />
-
-          <hr class="divider strong" />
-
-                    <Sidebar
-            groups={dataset.groups}
-            sets={dataset.sets}
-            sortedKeys={sortedGroupKeys}
-            {enabledGroups}
-            {showIsotopes}
-            bind:bandStatesOpen
-            bind:groupFilterOpen
-            {inactiveMode}
-            {unreferencedMode}
-            {spectroscopy}
-            on:groupToggle={handleGroupToggle}
-            on:groupOnly={handleGroupOnly}
-            on:setSelect={handleSetSelect}
-            on:isotopeToggle={e => showIsotopes = e.detail.enabled}
-            on:inactiveMode={e => (inactiveMode = e.detail.mode)}
-            on:unreferencedMode={e => (unreferencedMode = e.detail.mode)}
-          />
+          <ChartSidebar on:transfer={() => { collectReferences(); page = 'references'; }} />
 
         {:else if page === 'styleguide'}
           <h3>Contents</h3>
-          <nav class="sg-toc">
-            {#each SG_SECTIONS as s}
-              <button
-                class="sg-toc-item"
-                class:sg-part={s.part}
-                class:active={sgActive === s.id}
-                on:click={() => scrollToSection(s.id)}
-              >{s.label}</button>
-            {/each}
-          </nav>
+          <TocNav sections={SG_SECTIONS} active={sgActive} on:pick={e => scrollToSection(e.detail.id)} />
 
         {:else if page === 'sourceguide'}
           <h3>Contents</h3>
-          <nav class="sg-toc">
-            {#each SRC_SECTIONS as s}
-              <button
-                class="sg-toc-item"
-                class:sg-part={s.part}
-                class:active={srcActive === s.id}
-                on:click={() => scrollToSection(s.id, 'src')}
-              >{s.label}</button>
-            {/each}
-          </nav>
+          <TocNav sections={SRC_SECTIONS} active={srcActive} on:pick={e => scrollToSection(e.detail.id, 'src')} />
 
         {:else if page === 'datamodel'}
           <section>
@@ -1330,151 +506,14 @@
           </section>
 
           <h3 class="toc-head">Contents</h3>
-          <nav class="sg-toc">
-            {#each dmSections as s}
-              <button
-                class="sg-toc-item"
-                class:sg-part={s.part}
-                class:active={dmActive === s.id}
-                on:click={() => scrollToSection(s.id, 'dm')}
-              >{s.label}</button>
-            {/each}
-          </nav>
+          <TocNav sections={dmSections} active={dmActive} on:pick={e => scrollToSection(e.detail.id, 'dm')} />
 
         {:else if page === 'knowledge'}
           <h3>Contents</h3>
-          <nav class="sg-toc">
-            {#each KN_SECTIONS as s}
-              <button
-                class="sg-toc-item"
-                class:sg-part={s.part}
-                class:active={knActive === s.id}
-                class:opened={knOpenKey === s.id}
-                on:click={() => scrollToSection(s.id, 'kn')}
-              >{s.label}</button>
-            {/each}
-          </nav>
+          <TocNav sections={KN_SECTIONS} active={knActive} opened={knOpenKey} on:pick={e => scrollToSection(e.detail.id, 'kn')} />
 
         {:else if page === 'references'}
-          <SelectionPanel
-            action="Show bands"
-            to="chart"
-            actionTitle="Open the band chart with the bands that still have a counted claim here, under the same filters"
-            hiddenBands={refHiddenBands}
-            hiddenClaims={refFilter.claims}
-            range={refRange}
-            scope={refScope}
-            scopeFrom="the band chart"
-            bandLabel={bandLabelOf}
-            claimLabel={claimLabelOf}
-            bind:open={refSelOpen}
-            live={refLive}
-            on:transfer={showBands}
-            on:restoreBand={e => (refHiddenBands = toggled(refHiddenBands, e.detail.id))}
-            on:restoreClaim={e => (refFilter = toggleClaim(refFilter, e.detail.id))}
-            on:restoreAll={() => { refHiddenBands = new Set(); refFilter = { ...refFilter, claims: new Set() }; }}
-            on:clearRange={() => (refRange = null)}
-            on:clearScope={() => (refScope = null)}
-          />
-
-          <hr class="divider strong" />
-
-          <section>
-            <h3>Group by</h3>
-            <Dropdown
-              value={refGroupBy}
-              options={GROUP_DIMS.map(d => ({ value: d.key, label: d.label, title: d.hint }))}
-              label="Group by"
-              on:change={e => (refGroupBy = asGroupDim(e.detail.value))}
-            />
-          </section>
-
-          <section>
-            <h3>Then by</h3>
-            <Dropdown
-              value={refThenBy}
-              options={GROUP_DIMS.filter(d => d.key !== refGroupBy).map(d => ({ value: d.key, label: d.label, title: d.hint }))}
-              label="Then by"
-              on:change={e => (refThenBy = asGroupDim(e.detail.value))}
-            />
-          </section>
-
-          <hr class="divider" />
-
-          <!-- What lists its papers here: the bands, the modes, the Knowledge cards. -->
-          <section>
-            <!-- A disclosure like Techniques and Phases, with how many of the
-                 three are on beside it, so a closed section still says it. -->
-            <SectionHead title="Include" bind:open={refIncludeOpen}
-              summary={`${[refIncludeBands, refIncludeModes, refIncludeKnowledge].filter(Boolean).length} / 3`} />
-            {#if refIncludeOpen}
-            <button
-              class="include-row"
-              class:off={!refIncludeBands}
-              aria-pressed={refIncludeBands}
-              title="Every band that cites the paper, with its wavenumber and surface"
-              on:click={() => (refIncludeBands = !refIncludeBands)}
-            >
-              <span class="inc-label">Claims</span>
-              {#if refCounts}
-                <span class="count" title="{refCounts.claimsShown} claims listed and counted now, of {refCounts.claimsTotal} in the atlas">{refCounts.claimsShown} / {refCounts.claimsTotal}</span>
-              {/if}
-            </button>
-            <button
-              class="include-row"
-              class:off={!refIncludeModes}
-              aria-pressed={refIncludeModes}
-              title="Normal modes that cite a paper without a band attached"
-              on:click={() => (refIncludeModes = !refIncludeModes)}
-            >
-              <span class="inc-label">Normal modes</span>
-              {#if refCounts}
-                <span class="count" title="{refCounts.modesShown} cited normal modes listed now, of {refCounts.modesTotal} that cite a paper">{refCounts.modesShown} / {refCounts.modesTotal}</span>
-              {/if}
-            </button>
-            <button
-              class="include-row"
-              class:off={!refIncludeKnowledge}
-              aria-pressed={refIncludeKnowledge}
-              title="Knowledge cards that cite a paper, with the chapter and page"
-              on:click={() => (refIncludeKnowledge = !refIncludeKnowledge)}
-            >
-              <span class="inc-label">Knowledge</span>
-              {#if refCounts}
-                <span class="count" title="{refCounts.knowledgeShown} Knowledge-card citations listed now, of {refCounts.knowledgeTotal}">{refCounts.knowledgeShown} / {refCounts.knowledgeTotal}</span>
-              {/if}
-            </button>
-            <p class="include-hint">Modes and Knowledge show under each reference when grouping by reference first.</p>
-            {/if}
-          </section>
-
-          <!-- Which claims are listed: the band chart's three sections,
-               behaving the same way, with a filter of the page's own. -->
-          {#if refIncludeBands}
-            <hr class="divider strong" />
-            <ClaimFilterPanel
-              bind:filter={refFilter}
-              counts={refFilterCounts}
-              shown={refShownCounts}
-              elements={claimElementList}
-              unit="claims"
-              bind:showTechniques={refShowTechniques}
-              bind:showPhases={refShowPhases}
-              bind:showElements={refShowElements}
-              bind:openGroups={refOpenGroups}
-            />
-
-            <hr class="divider strong" />
-
-            <section>
-              <SectionHead title="Switched-off Claims" bind:open={refOffOpen} summary={refOffMode}
-                hint="How this list shows a claim that does not count, because a filter above excludes it or you switched it off by hand: faint, plain, or not at all. It changes only the look; such a claim never counts." />
-              {#if refOffOpen}
-                <ModeSwitch value={refOffMode} options={OFF_MODES} label="Switched-off claims"
-                  on:change={e => setOffMode(e.detail.value)} />
-              {/if}
-            </section>
-          {/if}
+          <ReferencesSidebar on:transfer={() => { showBands(); page = 'chart'; }} />
         {/if}
 
       </div>
@@ -1485,129 +524,44 @@
     <div class="main-area" class:plot-area={page === 'chart' && !chartWithheld} bind:this={mainArea}>
       {#if page === 'home'}
         <HomePage
-          bandCount={dataset.bands.length}
-          claimCount={dataset.bands.reduce((n, b) => n + b.references.length, 0)}
-          referenceCount={refs ? Object.keys(refs).length : 0}
+          bandCount={$dataset.bands.length}
+          claimCount={$dataset.bands.reduce((n, b) => n + b.references.length, 0)}
+          referenceCount={$refs ? Object.keys($refs).length : 0}
           on:navigate={handleHomeNavigate}
         />
       {:else if page === 'chart' && chartWithheld}
         <ChartTooNarrow {wClass} on:show={() => (chartAnyway = true)} />
       {:else if page === 'chart'}
-        <!-- A row, so the sidebar is a sibling of the plot AND the legend and
-             the vertical scrollbar stays on the plot, to the sidebar's left.
-             Inside the scroller it would have scrolled away with the lanes and
-             pushed the scrollbar out to the window's edge. -->
-        <div class="chart-row">
-        <div class="chart-main">
-        <div class="chart-scroll">
-          <BandChart
-            range={chartRange}
-            on:range={e => (chartRange = e.detail.range)}
-            on:select={handleBandSelect}
-            clearNonce={bandClearNonce}
-            {presenting}
-            bands={chartBands}
-            groups={dataset.groups}
-            {refs}
-            {vibrations}
-            {enabledGroups}
-            {colorDim}
-            {hiddenCats}
-            {hiddenTags}
-            {tagIsolate}
-            {axisProperty}
-            {axisUnit}
-            {shiftZero}
-            reversed={axisReversed}
-            {spectroscopy}
-            looks={{ inactive: inactiveMode === 'look', unreferenced: unreferencedMode === 'look' }}
-            {claimFilter}
-            {showRegions}
-            hoveredCat={legendHoveredCat}
-            hoveredTag={legendHoveredTag}
-            {focusBand}
-            on:navigateRef={handleNavigateRef}
-            on:navigateMode={handleNavigateMode}
-          />
-        </div>
-        <div class="legend-box">
-          <ColorLegend
-            categories={legendCats}
-            {hiddenCats}
-            on:catToggle={handleCatToggle}
-            on:catDblClick={handleCatDblClick}
-            on:catHover={handleCatHover}
-          />
-          {#if legendTags.length > 0}
-            <hr class="legend-divider" />
-            <TagLegend
-              tags={legendTags}
-              hiddenTags={legendHiddenTags}
-              {tagIsolate}
-              {tagTips}
-              on:tagToggle={handleTagToggle}
-              on:tagDblClick={handleTagDblClick}
-              on:tagHover={handleTagHover}
-            />
-          {/if}
-        </div>
-        </div><!-- chart-main -->
-
-        {#if sideOpen}
-          <aside class="band-side">
-            {#if selectedHit}
-              <BandCard
-                td={selectedHit.tipData}
-                color={selectedHit.color}
-                full
-                fill
-                linkedModes={sideModes}
-                playNonce={bandPlayNonce}
-                hideable
-                on:hideBand={e => (chartHiddenBands = toggled(chartHiddenBands, e.detail.id))}
-                on:toggleClaim={e => (chartFilter = toggleClaim(chartFilter, e.detail.id))}
-                on:toggleClaims={e => (chartFilter = toggleClaims(chartFilter, e.detail.ids))}
-                on:navigateRef={handleNavigateRef}
-                on:navigateMode={handleNavigateMode}
-              />
-            {:else}
-              <p class="side-empty">
-                No band selected. Click one in the chart to read it here, or
-                <button class="side-empty-link" on:click={closeBandSide}>close the panel</button>.
-              </p>
-            {/if}
-          </aside>
-        {/if}
-        </div><!-- chart-row -->
+        <ChartView {presenting} on:navigateRef={handleNavigateRef} on:navigateMode={handleNavigateMode} />
       {:else if page === 'references'}
         <ReferencesPage
-          bands={refScope ? dataset.bands.filter(b => refScope?.has(b.id)) : dataset.bands}
-          hiddenBands={refHiddenBands}
-          range={refRange}
-          offMode={refOffMode}
-          on:toggleClaims={e => (refFilter = toggleClaims(refFilter, e.detail.ids))}
-          on:toggleClaim={e => (refFilter = toggleClaim(refFilter, e.detail.id))}
-          on:toggleBand={e => (refHiddenBands = toggled(refHiddenBands, e.detail.id))}
-          groups={dataset.groups}
-          {refs}
-          {vibrations}
-          {sortedGroupKeys}
-          groupBy={refGroupBy}
-          thenBy={refThenBy}
-          includeBands={refIncludeBands}
-          includeModes={refIncludeModes}
-          includeKnowledge={refIncludeKnowledge}
-          filter={refFilter}
-          on:counts={e => (refCounts = e.detail)}
+          bands={$refScope ? $dataset.bands.filter(b => $refScope?.has(b.id)) : $dataset.bands}
+          hiddenBands={$refHiddenBands}
+          range={$refRange}
+          offMode={$refOffMode}
+          on:toggleClaims={e => ($refFilter = toggleClaims($refFilter, e.detail.ids))}
+          on:toggleClaim={e => ($refFilter = toggleClaim($refFilter, e.detail.id))}
+          on:toggleBand={e => ($refHiddenBands = toggled($refHiddenBands, e.detail.id))}
+          groups={$dataset.groups}
+          refs={$refs}
+          vibrations={$vibrations}
+          sortedGroupKeys={$sortedGroupKeys}
+          groupBy={$refGroupBy}
+          thenBy={$refThenBy}
+          includeBands={$refIncludeBands}
+          includeModes={$refIncludeModes}
+          includeKnowledge={$refIncludeKnowledge}
+          filter={$refFilter}
+          on:counts={e => ($refCounts = e.detail)}
           on:navigateKnowledge={handleNavigateKnowledge}
         />
       {:else if page === 'knowledge'}
         <KnowledgePage
           bind:this={knPage}
           openOnMount={knOpen}
-          bands={dataset.bands}
-          {refs}
-          {vibrations}
+          bands={$dataset.bands}
+          refs={$refs}
+          vibrations={$vibrations}
           on:active={e => knActive = e.detail.id}
           on:opened={e => (knOpenKey = e.detail.key)}
           on:navigateBand={handleNavigateBand}
@@ -1622,11 +576,11 @@
         <SourceGuidePage on:active={e => srcActive = e.detail.id} />
       {:else if page === 'datamodel'}
         <DataModelPage
-          {dataset}
-          {refs}
-          {vibrations}
-          {tagTips}
-          {sortedGroupKeys}
+          dataset={$dataset}
+          refs={$refs}
+          vibrations={$vibrations}
+          tagTips={$tagTips}
+          sortedGroupKeys={$sortedGroupKeys}
           {focusMode}
           view={dmView}
           on:active={e => dmActive = e.detail.id}
@@ -1811,7 +765,7 @@
     align-items: center;
   }
 
-  .page-mini-btn {
+  .collapsed-page-nav :global(.page-mini-btn) {
     width: 26px;
     height: 26px;
     padding: 0;
@@ -1828,8 +782,8 @@
     text-align: center;
     line-height: 1;
   }
-  .page-mini-btn:hover { background: var(--surface-hover); color: var(--ink-700); }
-  .page-mini-btn.active {
+  .collapsed-page-nav :global(.page-mini-btn:hover) { background: var(--surface-hover); color: var(--ink-700); }
+  .collapsed-page-nav :global(.page-mini-btn.active) {
     background: var(--brand-tint);
     border-color: var(--brand-tint-line);
     color: var(--brand-accent);
@@ -1838,20 +792,20 @@
      have it on the home page and in the sidebar's headings. An inactive one
      is drawn in the page's ink at rest and fills in once it is the page you
      are on, so the rail says where you are without needing a label. */
-  .acc-green.active  { background: var(--accent-green-bg);  border-color: var(--accent-green-fg);  color: var(--accent-green-fg); }
-  .acc-blue.active   { background: var(--accent-blue-bg);   border-color: var(--accent-blue-fg);   color: var(--accent-blue-fg); }
-  .acc-amber.active  { background: var(--accent-amber-bg);  border-color: var(--accent-amber-fg);  color: var(--accent-amber-fg); }
-  .acc-red.active    { background: var(--accent-red-bg);    border-color: var(--accent-red-fg);    color: var(--accent-red-fg); }
-  .acc-green:hover  { color: var(--accent-green-fg); }
-  .acc-blue:hover   { color: var(--accent-blue-fg); }
-  .acc-amber:hover  { color: var(--accent-amber-fg); }
-  .acc-red:hover    { color: var(--accent-red-fg); }
+  .collapsed-page-nav :global(.acc-green.active) { background: var(--accent-green-bg);  border-color: var(--accent-green-fg);  color: var(--accent-green-fg); }
+  .collapsed-page-nav :global(.acc-blue.active) { background: var(--accent-blue-bg);   border-color: var(--accent-blue-fg);   color: var(--accent-blue-fg); }
+  .collapsed-page-nav :global(.acc-amber.active) { background: var(--accent-amber-bg);  border-color: var(--accent-amber-fg);  color: var(--accent-amber-fg); }
+  .collapsed-page-nav :global(.acc-red.active) { background: var(--accent-red-bg);    border-color: var(--accent-red-fg);    color: var(--accent-red-fg); }
+  .collapsed-page-nav :global(.acc-green:hover) { color: var(--accent-green-fg); }
+  .collapsed-page-nav :global(.acc-blue:hover) { color: var(--accent-blue-fg); }
+  .collapsed-page-nav :global(.acc-amber:hover) { color: var(--accent-amber-fg); }
+  .collapsed-page-nav :global(.acc-red:hover) { color: var(--accent-red-fg); }
 
   /* A control, not a destination: no page colour, and a lighter border so the
      block below the rule does not compete with the menu above it. */
-  .ctl-btn { border-color: var(--line-soft); color: var(--ink-300); }
-  .ctl-btn:hover { color: var(--ink-700); }
-  .ctl-btn.is-text { font-size: 10.5px; letter-spacing: 0.02em; }
+  .collapsed-page-nav :global(.ctl-btn) { border-color: var(--line-soft); color: var(--ink-300); }
+  .collapsed-page-nav :global(.ctl-btn:hover) { color: var(--ink-700); }
+  .collapsed-page-nav :global(.ctl-btn.is-text) { font-size: 10.5px; letter-spacing: 0.02em; }
 
   /* The cut between the menu and the page's controls, as the rail draws it.
      Same boundary as the open sidebar's heavy divider, and it stays even
@@ -1863,7 +817,7 @@
     border-top: 2px solid var(--line-boundary);
   }
 
-  .mini-btn-wrap {
+  .collapsed-page-nav :global(.mini-btn-wrap) {
     position: relative;
     width: 26px;
   }
@@ -1871,7 +825,7 @@
   /* What a rail button says when the pointer rests on it: its full name
      first, then whatever it offers. A destination has only the name; a
      control has the name and its options under it. */
-  .fly {
+  .collapsed-page-nav :global(.fly) {
     position: absolute;
     left: 30px;
     top: -4px;
@@ -1885,7 +839,7 @@
     padding-bottom: 3px;
   }
 
-  .fly-title {
+  .collapsed-page-nav :global(.fly-title) {
     padding: 6px 10px 5px;
     border-bottom: 1px solid var(--line-soft);
     margin-bottom: 3px;
@@ -1895,8 +849,7 @@
     white-space: nowrap;
   }
 
-  .fly-pse { padding: 4px 8px 6px; }
-  .fly-item {
+  .collapsed-page-nav :global(.fly-item) {
     display: flex;
     align-items: center;
     gap: 7px;
@@ -1911,12 +864,12 @@
     text-align: left;
     white-space: nowrap;
   }
-  .fly-item:hover { background: var(--surface-hover); }
-  .fly-item.fly-on { color: var(--brand-accent); font-weight: 600; background: var(--brand-tint-soft); }
+  .collapsed-page-nav :global(.fly-item:hover) { background: var(--surface-hover); }
+  .collapsed-page-nav :global(.fly-item.fly-on) { color: var(--brand-accent); font-weight: 600; background: var(--brand-tint-soft); }
 
   /* On or off, said the way a checkbox says it and no other way: these four
      are switches, while the colour and the group filter are one-of-many. */
-  .fly-box {
+  .collapsed-page-nav :global(.fly-box) {
     flex: 0 0 auto;
     width: 10px;
     height: 10px;
@@ -1924,15 +877,15 @@
     border-radius: 2px;
     background: white;
   }
-  .fly-box.on { background: var(--brand-accent); border-color: var(--brand-accent); }
+  .collapsed-page-nav :global(.fly-box.on) { background: var(--brand-accent); border-color: var(--brand-accent); }
 
-  .fly-rule {
+  .collapsed-page-nav :global(.fly-rule) {
     height: 1px;
     background: var(--line-soft);
     margin: 4px 0;
   }
 
-  .fly-note {
+  .collapsed-page-nav :global(.fly-note) {
     padding: 3px 10px 2px;
     font-size: 11.5px;
     font-style: italic;
@@ -1963,17 +916,6 @@
   }
   .sidebar-toggle:hover { background: var(--surface-hover); color: var(--ink-700); }
 
-  /* One look to a line. Side by side they read as part of the colour choice
-     above rather than as three separate cuts, and the pill shapes, which are
-     what say what each switch does to a band, get lost in the wrap. */
-  .look-pills {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-    margin-top: 4px;
-  }
-
   .sidebar :global(h3) {
     margin: 0 0 8px 0;
     font-size: 14px;
@@ -1993,19 +935,6 @@
     cursor: pointer;
     box-sizing: border-box;
     margin-bottom: 4px;
-  }
-
-  .divider {
-    border: none;
-    border-top: 1px solid var(--line-soft);
-    margin: 12px 0;
-  }
-
-  /* The one divider that separates two kinds of thing rather than two
-     controls: above it the atlas, below it this page. */
-  .divider.strong {
-    border-top: 2px solid var(--line-boundary);
-    margin: 14px 0;
   }
 
   /* ── Main content ── */
@@ -2038,89 +967,6 @@
     overflow-y: hidden; /* vertical scroll happens inside .chart-scroll instead */
   }
 
-  /* The chart page is a row: everything the chart owns on the left, the
-     selected band's sidebar on the right. Both stretch, so the sidebar is a
-     column the full height of the page rather than a card at the top of one. */
-  .chart-row {
-    flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    align-items: stretch;
-    gap: 12px;
-  }
-
-  .chart-main {
-    flex: 1 1 auto;
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .band-side {
-    flex: 0 0 var(--band-panel-w);
-    min-height: 0;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    padding: 10px 12px 12px;
-    background: var(--surface);
-    border-left: 1px solid var(--line-panel);
-    /* The page's own padding would otherwise leave the sidebar floating off
-       the right edge; it runs to it instead, the way a sidebar does. */
-    margin-right: -40px;
-  }
-
-  /* The empty column says what it is waiting for, in the same quiet grey the
-     card's own hint line uses, and carries the only way to close the column.
-     There is no ✕ over the card: a band's detail is what the column is for,
-     and a close button sitting on top of it all day is chrome competing with
-     content. Clearing the band (a click on empty chart) is the step before
-     closing anyway, and that is where the offer belongs. */
-  .side-empty {
-    margin: 10px 2px 0;
-    font-size: var(--t-tip-hint-size);
-    color: var(--t-tip-hint-color);
-    line-height: 1.6;
-  }
-
-  .side-empty-link {
-    padding: 0;
-    background: none;
-    border: none;
-    font: inherit;
-    color: var(--brand-700);
-    text-decoration: underline;
-    cursor: pointer;
-  }
-
-  /* Chart itself scrolls internally so the legend below stays pinned in
-     view regardless of how tall the lane stack gets. flex-grow:0 keeps it
-     sized to its own content (no leftover blank space above the legend
-     when there are few enough lanes to fit); flex-shrink:1 still lets it
-     shrink down to the available space (enabling internal scroll) once the
-     lane stack grows past that. */
-  .chart-scroll {
-    flex: 0 1 auto;
-    min-height: 0;
-    overflow-y: auto;
-    overflow-x: hidden;
-  }
-
-  .legend-box {
-    flex: 0 0 auto;
-    border: 1px solid var(--line-panel);
-    border-radius: 6px;
-    margin: 4px 0 8px;
-    background: white;
-  }
-
-  .legend-divider {
-    border: none;
-    border-top: 1px solid var(--surface-hover);
-    margin: 0;
-  }
-
   .state-msg {
     padding: 40px;
     font-size: 15px;
@@ -2128,105 +974,8 @@
   }
   .state-msg.error { color: var(--danger); }
 
-  /* ── Style guide table of contents ── */
+  /* The Dataset page's Contents heading sits under its View dropdown. */
   .toc-head { margin-top: 14px; }
-
-  .sg-toc {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-  }
-
-  /* References page: what else lists its citations. Which claims are listed
-     is ClaimFilterPanel's, the same three sections as the band chart.
-     No checkboxes anywhere: a row is on when it reads normally and off when
-     it is greyed and struck through, the same idiom the chart sidebar uses
-     for a switched-off group. The state IS the styling. */
-  .include-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    width: 100%;
-    padding: 2px 4px;
-    background: none;
-    border: none;
-    border-radius: var(--radius);
-    font: inherit;
-    font-size: var(--t-nav-size);
-    color: var(--t-nav-color);
-    text-align: left;
-    cursor: pointer;
-    user-select: none;
-  }
-  .include-row:hover { background: var(--surface-hover); }
-
-  /* Only the label is struck, never the count beside it: a strike through a
-     ratio reads as a deleted number rather than a switched-off row. */
-  .include-row.off .inc-label {
-    color: var(--ink-025);
-    text-decoration: line-through;
-  }
-  .include-hint {
-    margin: 6px 0 0;
-    font-size: var(--t-code-size);
-    line-height: 1.4;
-    color: var(--ink-050);
-  }
-
-  /* The counts sit hard right and never wrap: a ratio broken across two lines
-     stops reading as one number, and in a sidebar this narrow that is exactly
-     what "319 / 319" does if you let it. */
-  .count {
-    margin-left: auto;
-    padding-left: 6px;
-    font-family: var(--font-mono);
-    color: var(--ink-200);
-    white-space: nowrap;
-  }
-  .inc-label { min-width: 0; }
-
-  .sg-toc-item {
-    display: block;
-    width: 100%;
-    padding: 4px 8px 4px 18px;
-    background: none;
-    border: none;
-    border-left: 2px solid transparent;
-    border-radius: 3px;
-    font-family: inherit;
-    font-size: 12.5px;
-    color: var(--ink-500);
-    text-align: left;
-    cursor: pointer;
-    line-height: 1.35;
-  }
-  .sg-toc-item:hover { background: var(--surface-hover); color: var(--ink-700); }
-
-  /* Part headings sit flush left and anchor the list; subsections indent. */
-  .sg-toc-item.sg-part {
-    padding-left: 8px;
-    margin-top: 8px;
-    font-weight: 700;
-    color: var(--brand-900);
-  }
-  .sg-toc-item.sg-part:first-child { margin-top: 0; }
-
-  .sg-toc-item.active {
-    background: var(--brand-tint);
-    border-left-color: var(--brand-tint-line);
-    color: var(--brand-accent);
-    font-weight: 600;
-  }
-
-  /* The card that is open. An outline rather than a fill, so it can sit on
-     top of the scroll highlight without either one being hidden: where the
-     reader is and what they have opened are usually the same card, and then
-     the box simply frames the highlight. Drawn as an inset shadow so it
-     costs no layout and the row does not shift when it appears. */
-  .sg-toc-item.opened {
-    box-shadow: inset 0 0 0 1px var(--brand-tint-line);
-    color: var(--brand-accent);
-  }
 
   /* ── Page navigation ── */
   .page-nav {
@@ -2329,7 +1078,6 @@
   @media (prefers-reduced-motion: reduce) {
     :global(html[data-narrow]) .sidebar { transition: none; }
   }
-
 
   /* ─────────────────────────────────────────────────────────────────────────
      Presentation mode

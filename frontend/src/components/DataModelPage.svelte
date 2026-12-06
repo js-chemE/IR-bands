@@ -9,7 +9,7 @@
   export type DmView = 'structure' | 'contents';
 
   /**
-   * Two tables of contents, consumed by the sidebar in App.svelte. The page
+   * Two tables of contents, shown by the sidebar's TocNav. The page
    * holds two different things and they are read for different reasons: the
    * shape of the data, and what is actually in it. Every id exists as a
    * `data-dm-section` anchor below and the scroll spy keys off the list for

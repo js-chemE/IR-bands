@@ -88,8 +88,6 @@
     step="any"
     min="0"
     aria-label="Zero of the shift, in {unit}"
-    aria-haspopup="listbox"
-    aria-expanded={open}
     {placeholder}
     value={shown}
     on:input={onInput}
