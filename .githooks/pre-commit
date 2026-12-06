@@ -1,0 +1,18 @@
+#!/bin/sh
+# Refuses a commit that would publish what a raw Zotero export carries:
+# local PDF paths, private tags, abstracts. `python build.py` strips them.
+# Enable once per clone:  git config core.hooksPath .githooks
+bad=$(git diff --cached --name-only -- data/references.bib docs/data/references.bib docs/data/references.json \
+  | while read -r f; do
+      git show ":$f" | grep -nE '^[[:space:]]*"?(file|abstract|keywords|note|annotation|annote)"?[[:space:]]*[=:]|[A-Za-z]\\?:\\\\+Users' \
+        | head -3 | sed "s|^|$f:|"
+    done)
+if [ -n "$bad" ]; then
+  echo "pre-commit: private Zotero fields in the bibliography. Run: python build.py" >&2
+  echo "$bad" | cut -c1-120 >&2
+  exit 1
+fi
+# Secret scan, when gitleaks is installed.
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --no-banner || exit 1
+fi

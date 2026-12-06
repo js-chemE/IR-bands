@@ -1797,6 +1797,63 @@ def validate_vibrations(
 # BibTeX loader
 # ---------------------------------------------------------------------------
 
+# The only BibTeX fields that leave the machine. A Zotero export also carries
+# local PDF paths (file), private tags (keywords), publisher abstracts and
+# free-text notes; none of that belongs in a public repository, so anything
+# not listed here is dropped, both from data/references.bib and from the JSON.
+BIB_FIELDS = frozenset({
+    "author", "editor", "title", "shorttitle", "titleaddon", "booktitle",
+    "journaltitle", "journal", "shortjournal", "date", "year", "volume",
+    "number", "issue", "pages", "pagetotal", "publisher", "location",
+    "series", "edition", "isbn", "issn", "doi", "url", "langid",
+})
+_BIB_FIELD_START = re.compile(r"\s*([A-Za-z_-]+)\s*=")
+_BIB_BRACE = re.compile(r"(?<!\\)[{}]")
+
+
+def clean_bib_text(text: str) -> tuple[str, dict[str, int]]:
+    """A .bib with every field outside BIB_FIELDS removed, and what was removed.
+
+    Walks the file by brace depth, so a value that runs over several lines is
+    kept or dropped whole. Entries, keys and the kept fields are untouched.
+    """
+    out: list[str] = []
+    dropped: dict[str, int] = {}
+    depth, keep = 0, True
+    for line in text.splitlines(keepends=True):
+        if depth == 1:  # inside an entry, between fields
+            m = _BIB_FIELD_START.match(line)
+            if m:
+                name = m.group(1).lower()
+                keep = name in BIB_FIELDS
+                if not keep:
+                    dropped[name] = dropped.get(name, 0) + 1
+            else:
+                keep = True  # the closing brace of the entry
+        elif depth == 0:
+            keep = True
+        if keep:
+            out.append(line)
+        for b in _BIB_BRACE.findall(line):
+            depth += 1 if b == "{" else -1
+    if depth != 0:
+        raise ValueError("references.bib: unbalanced braces, not cleaned")
+    return "".join(out), dropped
+
+
+def clean_bib_file(path: str | Path) -> dict[str, int]:
+    """Clean a .bib in place (see clean_bib_text). Returns {field: times removed};
+    the file is only rewritten when something was removed."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    text = path.read_text(encoding="utf-8")
+    cleaned, dropped = clean_bib_text(text)
+    if dropped:
+        path.write_text(cleaned, encoding="utf-8", newline="")
+    return dropped
+
+
 def load_references(path: str | Path) -> dict[str, dict]:
     """Parse a BibTeX file into a dict {citekey: {field: value, ...}}.
 
@@ -1828,7 +1885,12 @@ def load_references(path: str | Path) -> dict[str, dict]:
     except ImportError:
         refs = _parse_bibtex_minimal(text)
 
-    return {key: _clean_bibtex_fields(fields) for key, fields in refs.items()}
+    return {
+        key: _clean_bibtex_fields(
+            {k: v for k, v in fields.items() if k.startswith("_") or k.lower() in BIB_FIELDS}
+        )
+        for key, fields in refs.items()
+    }
 
 
 # BibTeX escapes what it has to; the frontend should never see any of it.

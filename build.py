@@ -22,6 +22,7 @@ from ir_bands.layout import assign_lanes, assign_sub_lanes
 from ir_bands.loader import (
     assign_reference_uids,
     load_dataset,
+    clean_bib_file,
     load_references,
     load_surfaces,
     load_elements,
@@ -623,6 +624,12 @@ def main() -> int:
     DOCS_DATA.mkdir(parents=True, exist_ok=True)
 
     print(f"→ Loading references from {REFS_SRC.relative_to(ROOT)}")
+    # A fresh Zotero paste carries local paths, private tags and abstracts;
+    # strip them from the source before anything is read or copied to docs/.
+    dropped = clean_bib_file(REFS_SRC)
+    if dropped:
+        print("  cleaned references.bib, removed: "
+              + ", ".join(f"{n} {k}" for k, n in sorted(dropped.items())))
     references = load_references(REFS_SRC)
     print(f"  {len(references)} reference entries")
 
