@@ -1269,7 +1269,7 @@ band hidden by a disabled group must not keep holding a slot. The chart renders
 from the TypeScript one, so **a change to `layout.py` alone has no visible
 effect** and the two must be edited together.
 
-**JSONC (`loader.py`):** Comments are stripped with a hand-rolled regex that correctly skips string literals (so URLs inside strings survive). `bibtexparser` is used for BibTeX if installed; otherwise a minimal hand-rolled parser handles the common cases.
+**JSONC (`loader.py`):** Comments are stripped with a hand-rolled regex that correctly skips string literals (so URLs inside strings survive). BibTeX is read by a minimal hand-rolled parser (`_parse_bibtex_minimal`), and only the fields in `BIB_FIELDS` are kept; `build.py` first cleans `data/references.bib` in place (`clean_bib_file`), so a raw Zotero paste never reaches `docs/`.
 
 ## Reading a paper into the atlas
 

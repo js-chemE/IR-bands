@@ -1855,10 +1855,8 @@ def clean_bib_file(path: str | Path) -> dict[str, int]:
 
 
 def load_references(path: str | Path) -> dict[str, dict]:
-    """Parse a BibTeX file into a dict {citekey: {field: value, ...}}.
-
-    Uses bibtexparser if available, otherwise a minimal hand-rolled parser
-    that handles the common cases (entries with @type{key, field=value, ...}).
+    """Parse a BibTeX file into a dict {citekey: {field: value, ...}}, keeping
+    only the fields in BIB_FIELDS.
 
     Returns empty dict if the file doesn't exist (so the build can run before
     references.bib has been created).
@@ -1867,23 +1865,7 @@ def load_references(path: str | Path) -> dict[str, dict]:
     if not path.exists():
         return {}
 
-    text = path.read_text(encoding="utf-8")
-
-    try:
-        import bibtexparser  # type: ignore
-        # bibtexparser v2 API
-        try:
-            library = bibtexparser.parse_string(text)
-            refs = {
-                e.key: {**e.fields_dict, "_type": e.entry_type}
-                for e in library.entries
-            }
-        except AttributeError:
-            # Fall back to v1 API
-            db = bibtexparser.loads(text)
-            refs = {e["ID"]: {k: v for k, v in e.items() if k != "ID"} for e in db.entries}
-    except ImportError:
-        refs = _parse_bibtex_minimal(text)
+    refs = _parse_bibtex_minimal(path.read_text(encoding="utf-8"))
 
     return {
         key: _clean_bibtex_fields(

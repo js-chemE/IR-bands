@@ -1,16 +1,10 @@
 [project]
 name = "ir-bands"
 version = "0.1.0"
-description = "Add your description here"
+description = "Data build for the IR-bands atlas: validates the band data and emits JSON for the frontend"
 readme = "README.md"
 requires-python = ">=3.10"
-dependencies = [
-    "json5>=0.14.0",
-    "matplotlib>=3.10.9",
-    "plotly>=6.7.0",
-    "pydantic>=2.13.3",
-    "scipy>=1.15.3",
-]
+dependencies = []
 
 
 [build-system]
