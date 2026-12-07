@@ -323,8 +323,7 @@
   .axis { stroke: var(--line-slate-strong); stroke-width: 1; }
   .axis-line { fill: none; stroke: var(--line-slate-strong); stroke-width: 1; }
   .baseline { stroke: var(--line-slate); stroke-width: 1; }
-  /* The dashed unmixed positions are the ghost trace now, not a pair of
-     verticals, so there is no `.exact` rule here any more. */
+  /* The dashed unmixed positions are drawn by the ghost trace. */
   .trace { fill: none; stroke: var(--brand-700); stroke-width: 1.5; stroke-linejoin: round; }
   /* Where the pair would have been with no mixing: it stays put while the
      solid line moves off it. */

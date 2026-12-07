@@ -98,7 +98,7 @@ export function citeJournal(ref: Record<string, string | undefined>): string {
 }
 
 /**
- * "Fehr and Krossing (2020), ChemCatChem" — enough to recognise a paper
+ * "Fehr and Krossing (2020), ChemCatChem": enough to recognise a paper
  * without reading a full citation, for the places that show a row of them.
  *
  * Plain text, not HTML: it goes in a chip, not in a bibliography. Falls back

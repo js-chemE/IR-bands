@@ -24,9 +24,9 @@ cd frontend && npm run build
 #  Screenshots taken while working go outside the repo, never into frontend/.)
 
 # Outputs:
-#   docs/data/bands.json      — clean JSON for the frontend
-#   docs/data/references.json — parsed BibTeX as JSON
-#   docs/index.html           — frontend entry point (built by Vite)
+#   docs/data/bands.json: clean JSON for the frontend
+#   docs/data/references.json: parsed BibTeX as JSON
+#   docs/index.html: frontend entry point (built by Vite)
 ```
 
 There are no tests and no linter configured.
@@ -565,7 +565,7 @@ cards are drawn from real 3D data, not hand-placed points:
 
 ## Editing the JSONC data files
 
-`data/bands.jsonc` and `data/vibrations.jsonc` both open with a commented schema preamble documenting every key. **Keep it in sync**: whenever a key is added, removed, renamed, or its meaning changes — in `schema.py`, `loader.py`, or the JSONC file itself — update that file's preamble in the same change. A stale preamble is actively misleading, worse than no preamble at all.
+`data/bands.jsonc` and `data/vibrations.jsonc` both open with a commented schema preamble documenting every key. **Keep it in sync**: whenever a key is added, removed, renamed, or its meaning changes, in `schema.py`, `loader.py`, or the JSONC file itself: update that file's preamble in the same change. A stale preamble is actively misleading, worse than no preamble at all.
 
 ## Design system
 
@@ -878,9 +878,9 @@ guide, source guide):
   (`KnowledgePage.svelte`, the `.kn-sec` classes). Only these two, and only
   their place is fixed:
 
-  - `.kn-related` — where the card leads, as blocks linking to other cards.
+  - `.kn-related`: where the card leads, as blocks linking to other cards.
     Second from last.
-  - `.card-refs` — the references, behind a divider. Always last.
+  - `.card-refs`: the references, behind a divider. Always last.
 
   Everything above them is whatever the card needs, in whatever order reads
   best: a flow of prose and floats, a full-width list, a three-column
@@ -962,9 +962,9 @@ guide, source guide):
   puts the line break back, and once a card opens the spacer goes and the
   remaining cards pack up to a full row instead of leaving a continuation
   line stranded alone underneath.
-- **Band chart** (blue) — the spectral map.
-- **References** (amber) — the literature.
-- **Dataset** (red) — everything the atlas holds *and* how it is put together,
+- **Band chart** (blue): the spectral map.
+- **References** (amber): the literature.
+- **Dataset** (red), everything the atlas holds *and* how it is put together,
   in two views chosen from the sidebar: **Structure** (entity map, entities,
   relations, band-to-band links, what nothing checks yet) and **Contents**
   (vibration modes, species, surfaces, technique, tags, references).
@@ -1307,9 +1307,9 @@ schema change that caused it.
 
 ## Adding bands
 
-Edit `data/bands.jsonc`. Required fields per band: `id`, `species` (a key in `data/species.jsonc`), `group`, `vibration` (object with `category`, optionally `subtype`/`branch`), `atoms`, `wn_start`, `wn_end`. Optional but usually wanted: `phase`, `topology`. Run `python build.py` — validation errors are printed before any files are written, and an unresolved species, surface or topology key is an error rather than a warning.
+Edit `data/bands.jsonc`. Required fields per band: `id`, `species` (a key in `data/species.jsonc`), `group`, `vibration` (object with `category`, optionally `subtype`/`branch`), `atoms`, `wn_start`, `wn_end`. Optional but usually wanted: `phase`, `topology`. Run `python build.py`: validation errors are printed before any files are written, and an unresolved species, surface or topology key is an error rather than a warning.
 
-The `region` a band belongs to is derived at runtime via `Band.region_for(dataset.regions)` — it finds the `Region` whose `wn_min`/`wn_max` range contains the band's center. Do not add `region` back to individual band entries.
+The `region` a band belongs to is derived at runtime via `Band.region_for(dataset.regions)`: it finds the `Region` whose `wn_min`/`wn_max` range contains the band's center. Do not add `region` back to individual band entries.
 
 Valid enum values:
 - `vibration.category`: `stretch | bend | combination | lattice | electronic | rotational`.
@@ -1339,8 +1339,8 @@ Valid enum values:
 - `measured_on` in a reference object: one or more keys from `data/surfaces.jsonc`, naming where that source measured the band at whatever scale it stated (`"cu_1p"`, `"tio2"`, `"cu_zno"`). Name the catalyst measured and whatever the paper placed the species on (a site, a support, or both), one catalyst per row, and the most specific record it supports (`al2o3_gamma`, not `al2o3`). The build reads the specimen and the placement off the hierarchy of the keys. No reaction conditions: put those in `note`. Use a JSON array for several surfaces: `["zr_4p", "cugazrox"]`
 - `diluent` in a reference object: keys from `data/surfaces.jsonc` for what the sample was mixed with but is not made of (`["kbr"]`). Never in `measured_on`, never in the element sets. `site_elements`, `specimen_elements`, `specimens` and `placement` are derived by build.py; never author them
 - Combinations may not have a `subtype`
-- Overtone bands are **not** a separate category — use the parent's category (e.g. `stretch`) and add `"overtone"` to `tags`; keep `based_on` pointing to the parent mode
-- Isotopologues (ν(C–D) of DCOO*, ν(¹³CO), ν(OD) of CH₃OD, …) get their **own band entry** with `isotopologue_of` pointing at the natural-abundance band plus an `isotope` label (`"D"`, `"¹³C"`). Never bury an isotopologue's wavenumber in the parent band's `references[].wn`. The link is one-directional (child → parent, no chains); `build.py` auto-adds the substitution tag to the child only (`deuterium`, `carbon-13` or `oxygen-18`, named after `isotope`, whose vocabulary is closed in `VALID_ISOTOPES`), and the frontend draws those bands hatched. A source that merely *used* isotope substitution as evidence for an ordinary band gets the per-citation `isotope-labeling` tag instead — the two are different claims
+- Overtone bands are **not** a separate category: use the parent's category (e.g. `stretch`) and add `"overtone"` to `tags`; keep `based_on` pointing to the parent mode
+- Isotopologues (ν(C–D) of DCOO*, ν(¹³CO), ν(OD) of CH₃OD, …) get their **own band entry** with `isotopologue_of` pointing at the natural-abundance band plus an `isotope` label (`"D"`, `"¹³C"`). Never bury an isotopologue's wavenumber in the parent band's `references[].wn`. The link is one-directional (child → parent, no chains); `build.py` auto-adds the substitution tag to the child only (`deuterium`, `carbon-13` or `oxygen-18`, named after `isotope`, whose vocabulary is closed in `VALID_ISOTOPES`), and the frontend draws those bands hatched. A source that merely *used* isotope substitution as evidence for an ordinary band gets the per-citation `isotope-labeling` tag instead: the two are different claims
 
 Atoms value `"diverse"` is used for combination bands whose two parent modes involve different atom groups; it renders in neutral grey.
 

@@ -862,7 +862,7 @@ export const SURFACE_LEVELS: SurfaceLevel[] = ['material', 'site'];
 
 /**
  * Oxidation state in Stock notation: Cu(I), Ga(III), Zr(IV). This is how a
- * chemist writes an oxidation number, and it reads as one — where "(+1)" reads
+ * chemist writes an oxidation number, and it reads as one: where "(+1)" reads
  * like a charge on an ion, which is a different statement about a lattice
  * cation. Zero has no Roman numeral and is written as the digit, as usual.
  */
@@ -1254,7 +1254,7 @@ export function analyse(
     // restates the one beside it reads as noise rather than as information.
     // The facet is deliberately not folded in: a termination is not part of
     // the chemistry, and Fe₃O₄(001) and Fe₃O₄(111) are the same compound cut
-    // two ways. Leaving the formula bare is what shows that — the label
+    // two ways. Leaving the formula bare is what shows that: the label
     // already carries the cut.
     const formula = rec
       ? rec.level === 'site'

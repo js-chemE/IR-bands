@@ -125,7 +125,7 @@ def assign_sub_lanes(bands: list[Band], gap: int = 0) -> set[str]:
     for lane_idx, lane_bands in by_lane.items():
         # Two-step sort: group first (so one group's bands consistently claim
         # the same sub-lane priority before a second group sharing this lane
-        # gets considered), then by wavenumber within that group — rather
+        # gets considered), then by wavenumber within that group, rather
         # than a single wn-only sort, which can interleave two groups'
         # bands and place them in a visually inconsistent sub-lane pattern.
         units = sorted(

@@ -327,7 +327,7 @@
   // `parts` is authored as bare keys, but a key is not what a reader recognises
   // and it hides the one thing that matters about a part: its level. Resolve
   // each through the same table the rows come from, so a part is drawn as the
-  // badge that entry gets everywhere else — filled for a site, hollow above it.
+  // badge that entry gets everywhere else: filled for a site, hollow above it.
   $: surfaceByKey = new Map(stats.surfaces.map(s => [s.value, s]));
   const surfaceLabel = (key: string) => surfaceByKey.get(key)?.label ?? key;
   const surfaceLevel = (key: string) => surfaceByKey.get(key)?.level;
@@ -363,7 +363,7 @@
   }
   function partTitle(key: string) {
     const lv = surfaceLevel(key);
-    return lv ? `${key} — ${LEVEL_LABEL[lv].toLowerCase()}` : key;
+    return lv ? `${key}: ${LEVEL_LABEL[lv].toLowerCase()}` : key;
   }
 
   $: tagsByRole = (() => {

@@ -62,8 +62,7 @@
   <!-- Appearance, not Color by: the section holds the colour
        dimension, the looks a band takes and the marking of the
        spectral regions, and only the first of those is a colour.
-       The dropdown says "Color by" itself now that the heading
-       no longer does. -->
+       The dropdown says \"Color by\" itself, since the heading does not. -->
   <SectionHead title="Appearance" bind:open={$appearanceOpen}
     summary={COLOR_DIM_OPTIONS.find(o => o.dim === $colorDim)?.label.toLowerCase() ?? $colorDim} />
   {#if $appearanceOpen}
@@ -73,10 +72,9 @@
     label="Color by"
     on:change={e => pickColorDim(e.detail.value)}
   />
-  <!-- The one look left here is the regions'. The looks of the
-       inactive and unreferenced bands moved to Band States, where
-       each is one three-way choice with its filter rather than a
-       pill here and a second pill there. -->
+  <!-- The one look here is the regions'. The looks of the inactive
+       and unreferenced bands are under Band States, where each is
+       one three-way choice together with its filter. -->
   <div class="look-pills">
     <LookPill
       look="region"

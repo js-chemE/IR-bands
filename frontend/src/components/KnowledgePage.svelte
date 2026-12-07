@@ -1560,9 +1560,6 @@
     font-size: var(--t-nav-size);
   }
 
-  /* `.field-note` and `code` moved to AtlasExamples with the "Recorded as"
-     line itself, which now folds away with the rest of the box. */
-
   .ref-chip {
     font: inherit;
     font-size: var(--t-code-size);

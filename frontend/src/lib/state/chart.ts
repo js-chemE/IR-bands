@@ -333,7 +333,7 @@ export function toggleCat(cat: string, visible: boolean) {
 
 export function isolateCat(cat: string) {
   // Checked directly against current hiddenCats rather than trusting a
-  // "was it visible" flag carried on the event — same fix as the tag
+  // "was it visible" flag carried on the event, same fix as the tag
   // legend's debounce, just inspecting live state instead since
   // categories are single-valued and don't need a separate isolate var.
   const allKeys = get(legendCats).map(c => c.key);
@@ -355,7 +355,7 @@ export function toggleTag(tag: string, visible: boolean) {
   }
   // A single click always exits isolate mode first and applies the
   // toggle from a clean (all-visible) slate, rather than against
-  // whatever hiddenTags isolate left behind — guarantees the individual
+  // whatever hiddenTags isolate left behind: guarantees the individual
   // toggle is never left stuck in an inconsistent state.
   if (get(tagIsolate)) {
     tagIsolate.set(null);
@@ -371,11 +371,11 @@ export function toggleTag(tag: string, visible: boolean) {
 
 // Isolate: show ONLY bands carrying this one tag. Unlike the category
 // legend (isolateCat), a band can carry several tags at once, so
-// "hide every tag except this one" doesn't work here — combined with the
+// "hide every tag except this one" doesn't work here: combined with the
 // hide-if-ANY-hidden-tag rule the chart otherwise uses, that would also
 // hide this tag's own bands whenever they carry a second tag too (often
 // all of them). tagIsolate is a separate filter the chart applies
-// instead of hiddenTags entirely while it's set — see chart.ts.
+// instead of hiddenTags entirely while it's set: see chart.ts.
 export function isolateTag(tag: string) {
   const members = techniqueMembers(tag);
   if (members) {

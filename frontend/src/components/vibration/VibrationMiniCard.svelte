@@ -11,13 +11,13 @@
   export let mode: VibrationMode;
   export let geometry: MoleculeGeometry | null;
   // Bumped by the parent every time a *new* hover or click should kick off
-  // the 3-second auto-play below — a plain prop change, not an event, so
+  // the 3-second auto-play below: a plain prop change, not an event, so
   // re-triggering on the exact same value still works (the parent always
   // increments, never just sets truthy).
   export let triggerNonce: number;
   // Whether this card can actually respond to mouseenter/leave on its own
   // diagram. Mirrors the band tooltip's own pointer-events split (none while
-  // merely hovering the band, auto once the tooltip is clicked/locked) —
+  // merely hovering the band, auto once the tooltip is clicked/locked):
   // see BandChart.svelte. Without this, moving the mouse off the band and
   // onto this card during a live hover would itself clear the band hover
   // and make the whole thing disappear before the mouseenter ever lands.
@@ -118,7 +118,7 @@
     flex-wrap: wrap;
   }
 
-  /* Clickable — same quiet hover darkening as the references page's own
+  /* Clickable: same quiet hover darkening as the references page's own
      expandable band rows, rather than looking like a normal button. */
   .mini-name {
     font: inherit;
@@ -144,7 +144,7 @@
   .mini-herzberg :global(sub) { font-size: 0.75em; }
 
   /* Same pill metrics as .mini-herzberg, colored via TAG_STYLES instead of
-     the herzberg pill's neutral fill — a frustrated mode (CO's/methoxy's
+     the herzberg pill's neutral fill: a frustrated mode (CO's/methoxy's
      tethered translation/rotation) is worth flagging at a glance here too,
      not just on the Vibration modes page's own mode list. */
   .mini-frustrated {
@@ -155,8 +155,8 @@
     white-space: nowrap;
   }
 
-  /* Same pill metrics as .mini-herzberg right next to it — same row, same
-     size — just with the atoms palette's own color instead of the
+  /* Same pill metrics as .mini-herzberg right next to it, same row, same
+     size, just with the atoms palette's own color instead of the
      herzberg pill's neutral fill. Purely decorative; the name button above
      is the actual link to the Vibration modes page. */
   .mini-atoms {

@@ -9,7 +9,7 @@ from dataclasses import dataclass, field
 from typing import Optional, Literal, Union
 
 
-# Allowed enum values — keep in sync with the JSONC schema header
+# Allowed enum values, keep in sync with the JSONC schema header
 VibCategory = Literal["stretch", "bend", "combination", "lattice", "electronic", "rotational"]
 VibSubtype = Literal["symmetric", "asymmetric", "scissoring", "rocking", "wagging", "twisting"]
 Branch = Literal["O", "P", "Q", "R", "S"]
@@ -225,7 +225,7 @@ class BasedOn:
     """A reference from a derived band (combination/overtone) to a parent mode.
 
     Exactly one of band_id or branch_group is normally set:
-      - band_id points at one specific observed band — the common case, for
+      - band_id points at one specific observed band, the common case, for
         vibrations with only one reported branch (no resolved R/P/Q).
       - branch_group points at the *vibration* via its branch_group key
         instead of any one specific band, used when the parent vibration is
@@ -341,15 +341,15 @@ class Reference:
 
     key is the only required field (must resolve to an entry in
     references.bib). wn/site/note record how *this particular* source
-    describes the band — e.g. a different exact wavenumber or assumed surface
-    site — for cases where sources disagree and collapsing to one
+    describes the band: e.g. a different exact wavenumber or assumed surface
+    site: for cases where sources disagree and collapsing to one
     interpretation (or the band's general description) would lose information.
     wn is a single value normally, or a list when this one source reports
     multiple distinct resolved components under the same band (e.g. separate
-    p-/s-polarized peaks) — same array-or-scalar convention as site.
+    p-/s-polarized peaks): same array-or-scalar convention as site.
     tags are free-form, scoped to this one citation rather than the whole
     band (e.g. one source's claim is a "misassignment-warning" while another
-    source's isn't) — styled the same as band-level tags in the frontend.
+    source's isn't): styled the same as band-level tags in the frontend.
     """
     key: str
     # The claim's own number: unique across the whole file, never reused
@@ -429,13 +429,13 @@ class VibrationMode:
 
     category/subtype/atoms are written here as a *manual fallback* only.
     Bands point UP at modes (Band.vibration_modes, in bands.jsonc) rather
-    than modes listing bands — see that field's docstring — so whenever a
+    than modes listing bands, see that field's docstring, so whenever a
     mode has at least one linked band, _link_modes_to_bands() in loader.py
     overwrites category/atoms with whatever the linked band(s) themselves
     say (and errors if multiple linked bands disagree). subtype is the one
     exception: it's only auto-derived when every linked band points at just
     this one mode. A band shared by more than one mode (the degenerate-pair
-    case — e.g. CO2's ν₂ scissoring and wagging components are frequency-
+    case: e.g. CO2's ν₂ scissoring and wagging components are frequency-
     coincident and share one observed band) can't supply a single correct
     subtype for both, so subtype must stay manually authored for those modes.
     The common case (one band <-> one mode) still gets every field derived
@@ -444,24 +444,24 @@ class VibrationMode:
     bands is computed by the same function: every band id whose
     vibration_modes list contains this mode's id directly, PLUS every band
     with no vibration_modes of its own whose based_on entries resolve (one
-    level) to a band that itself directly links to this mode — so an
+    level) to a band that itself directly links to this mode, so an
     overtone/combination band built from a fundamental automatically shows up
     under that fundamental's mode page without needing its own link. Not
-    part of the authored JSONC — set in place after loading, same as Band's
+    part of the authored JSONC: set in place after loading, same as Band's
     own lane/sub_lane.
 
     reference entries are citekeys, validated against references.bib.
 
     topology is which Topology.id (on the owning Molecule) this specific
     mode entry represents, or None if it applies regardless of binding
-    geometry. Binding geometry can genuinely change a mode's point group —
+    geometry. Binding geometry can genuinely change a mode's point group,
     and therefore its Mulliken symmetry label, its characteristic frequency,
-    even its category/subtype in extreme cases — so when a "conceptually
+    even its category/subtype in extreme cases, so when a "conceptually
     similar" vibration actually differs meaningfully between, say,
     monodentate and bidentate coordination, author TWO separate
     VibrationMode entries (one per topology, e.g.
     "carbonate_scissoring_bidentate" / "..._monodentate") rather than one
-    shared entry trying to hold both stories — there's no requirement that
+    shared entry trying to hold both stories: there's no requirement that
     every topology get its own entry if the physical picture genuinely is
     the same throughout (most molecules only have one topology anyway, so
     this rarely comes up). The frontend filters a molecule's mode list to
@@ -471,18 +471,18 @@ class VibrationMode:
     herzberg_notation is the textbook normal-mode index (e.g. "ν₁") under
     Herzberg's classic labeling convention; symmetry is this specific mode's
     Mulliken symmetry label (the irreducible representation it transforms
-    as under the molecule's point group, e.g. "Σg⁺", "A1'") — both distinct
+    as under the molecule's point group, e.g. "Σg⁺", "A1'"): both distinct
     from category/subtype above (this page's own, deliberately non-numbered
     ν/δ/ρ/ω/τ/γ notation). Mostly unset right now (only a few modes have
     values filled in); the frontend only ever shows them when present, so
     leaving them empty is always safe. symmetry is written with literal
     <sub>/<sup> HTML tags where it needs a letter subscript (e.g.
-    "Σ<sub>g</sub>⁺") — same convention as Topology.point_group;
+    "Σ<sub>g</sub>⁺"): same convention as Topology.point_group;
     herzberg_notation doesn't need this since its subscripts are always
     digits, which already have real Unicode subscript characters (ν₁, ν₂...).
 
-    wn_start/wn_end are this mode's own characteristic wavenumber — a single
-    representative value (wn_end omitted) or a range (both set) — completely
+    wn_start/wn_end are this mode's own characteristic wavenumber, a single
+    representative value (wn_end omitted) or a range (both set), completely
     independent of whatever the linked bands' own positions are. Deliberately
     NOT derived/validated against `bands` the way category/atoms are: real
     DRIFTS-observed positions are support/condition-dependent and shift
@@ -527,19 +527,19 @@ class Topology:
     """One binding-geometry option for a surface-bound molecule (or just
     "gas phase" for a gas molecule with no real topology choice).
 
-    short/long are both display text — short for the (often-hidden, single-
+    short/long are both display text: short for the (often-hidden, single-
     option) selector pill, long for its tooltip. id is what the frontend's
     moleculeGeometry.ts keys its per-topology pixel geometry by, alongside
     the molecule's own id.
 
     point_group is this topology's own symmetry point group (e.g.
-    "D<sub>∞h</sub>", "C<sub>s</sub>", "C<sub>2v</sub>") — binding geometry
+    "D<sub>∞h</sub>", "C<sub>s</sub>", "C<sub>2v</sub>"): binding geometry
     genuinely changes the point group (that's the entire reason
     ModeTopologyInfo.symmetry is topology-keyed rather than living flat on
-    VibrationMode — see its docstring), so this lives on the Topology that
+    VibrationMode: see its docstring), so this lives on the Topology that
     actually has one, not on the Molecule as a whole. Optional; mostly unset
     for now. Written with literal <sub>/<sup> HTML tags, same convention as
-    Band.short/description in bands.jsonc — the frontend renders it with
+    Band.short/description in bands.jsonc: the frontend renders it with
     {@html}, so the order/reflection-type letter actually renders subscript
     instead of sitting on the baseline like a typo.
     """
@@ -553,10 +553,10 @@ class Topology:
 class Molecule:
     """A molecule on the vibration-modes page, with its real vibrational modes.
 
-    species matches Band.species; band_groups matches Band.group — both
+    species matches Band.species; band_groups matches Band.group: both
     validated against the real dataset in validate_vibrations. Pixel
     geometry/displacement vectors for rendering live in the frontend, not
-    here — this is editorial content only.
+    here: this is editorial content only.
 
     shape (linear/nonlinear) is the textbook classification used by the
     3N-5 / 3N-6 normal-mode-count formula; the frontend combines it with the
@@ -565,10 +565,10 @@ class Molecule:
 
     topologies lists every binding geometry this molecule's diagram can show
     (e.g. mono-/bidentate for a surface species, or just one "gas phase"
-    entry for a gas molecule) — every molecule needs at least one. The
+    entry for a gas molecule): every molecule needs at least one. The
     animated diagram is keyed per-(molecule, topology) in the frontend's own
     geometry table; the mode list is filtered to whichever of `modes` have
-    topology=None or topology=<selected> — see VibrationMode.topology.
+    topology=None or topology=<selected>: see VibrationMode.topology.
     """
     id: str
     label: str
@@ -649,7 +649,7 @@ class Band:
     # parent: only the substituted band carries the link, the natural-
     # abundance parent stays unmarked. Both fields are set together or
     # neither; tag_isotopologues() then auto-assigns the "isotope"
-    # tag to the child alone — that tag means "this band IS an
+    # tag to the child alone: that tag means "this band IS an
     # isotopologue", never "this claim was checked with isotopes"
     # (which is a per-citation "isotope-labeling" reference tag instead).
     # Deliberately NOT reciprocal, unlike fermi_partner: the parent's
@@ -675,7 +675,7 @@ class Band:
     confidence: Optional[BandConfidence] = None # confirmed | likely | tentative | speculative
 
     # Optional, manually-authored link(s) to VibrationMode.id in
-    # vibrations.jsonc — this band documents that mode on the vibration-modes
+    # vibrations.jsonc: this band documents that mode on the vibration-modes
     # page. Almost always 0 or 1 entries; 2 only for the rare case of a band
     # frequency-coincident with another mode (a real degenerate pair, e.g.
     # CO2's ν₂ scissoring + wagging components share one observed band).
@@ -684,7 +684,7 @@ class Band:
     # loader.py's _link_modes_to_bands() resolves it into each mode's
     # computed `bands` list and derives category/subtype/atoms from it. Left
     # empty on a combination/overtone band (which points `based_on` at its
-    # parent instead) — _link_modes_to_bands() back-fills this field itself,
+    # parent instead): _link_modes_to_bands() back-fills this field itself,
     # in place, with the union of that parent's own vibration_modes, so this
     # may legitimately differ between the authored JSONC and what actually
     # ends up in the emitted bands.json.

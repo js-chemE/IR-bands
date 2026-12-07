@@ -10,7 +10,7 @@
   const GREY = C['data-grey'];
 
   // Allowlist of every mode tag worth surfacing as its own pill in the
-  // collapsed card, alongside the atoms badge — everything in a mode's tags
+  // collapsed card, alongside the atoms badge: everything in a mode's tags
   // not listed here stays hidden until the mode is opened (the full tag
   // list is always shown there; an "inactive" ir/raman state in particular
   // isn't a notable-enough fact for a badge at a glance). Add to this list
@@ -32,7 +32,7 @@
 
   // Stacking towards the atoms badge (rightmost, anchored): tags with their
   // own custom TAG_STYLES color sit closest to it, plain/uncolored tags
-  // (DEFAULT_TAG_STYLE) stack further left of those — not a fixed per-tag
+  // (DEFAULT_TAG_STYLE) stack further left of those, not a fixed per-tag
   // order, just colored-before-uncolored among whichever of SHOWN_TAGS this
   // mode actually has.
   function shownTags(m: VibrationMode): string[] {
@@ -43,16 +43,16 @@
   }
 
   // Herzberg's classic normal-mode index + Mulliken symmetry label, combined
-  // into one small tag to the left of the mode's name — only when at least
+  // into one small tag to the left of the mode's name: only when at least
   // one of the two is actually filled in.
   function herzbergTag(m: VibrationMode): string | null {
     if (m.herzberg_notation && m.symmetry) return `${m.herzberg_notation} (${m.symmetry})`;
     return m.herzberg_notation || m.symmetry || null;
   }
 
-  // This mode's own characteristic wavenumber — a single value (rendered
+  // This mode's own characteristic wavenumber, a single value (rendered
   // with a "~" prefix, since by definition it's not one precise observed
-  // line) or a range — independent of whichever real bands it's linked to.
+  // line) or a range, independent of whichever real bands it's linked to.
   function wnLabel(m: VibrationMode): string | null {
     if (m.wn_start == null) return null;
     if (m.wn_end == null) return `~${m.wn_start} cm⁻¹`;
@@ -144,7 +144,7 @@
   }
 
   /* Same pill metrics used everywhere on the site (chart tooltip, references
-     list) — only the fill color changes per tag source. */
+     list): only the fill color changes per tag source. */
   .pill {
     border: 1px solid rgba(0, 0, 0, 0.15);
     border-radius: 3px;
@@ -156,7 +156,7 @@
   }
 
   /* Same metrics as .pill, but light-fill/colored-text (TAG_STYLES
-     convention) instead of solid-fill/white-text — atoms/vibration are
+     convention) instead of solid-fill/white-text: atoms/vibration are
      primary classifications, ir-active/raman-active are auxiliary tags. */
   .tag-pill {
     border: 1px solid;
@@ -168,7 +168,7 @@
   }
 
   /* Unstyled (no TAG_STYLES entry) until real herzberg_notation/symmetry
-     values exist — plain default tag-pill colors. */
+     values exist: plain default tag-pill colors. */
   .herzberg-pill {
     background: var(--pill-muted-bg);
     border-color: var(--pill-muted-border);

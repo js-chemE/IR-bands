@@ -3,7 +3,7 @@
 // every figure, animation and Illustrator drawing): CPK hues toned to the
 // phd_ui scheme, carbon a dark grey rather than black. Change them there
 // first and copy them here. Kept
-// consistent across every molecule regardless of bonding context — distinct
+// consistent across every molecule regardless of bonding context: distinct
 // from ATOMS_PALETTE in colors.ts, which colors whole bond-environments
 // (e.g. 'O=C=O') for the band chart's legend, a different concern.
 export const ELEMENT_COLORS: Record<string, string> = {
@@ -23,8 +23,8 @@ export const ELEMENT_COLORS: Record<string, string> = {
   // phd_ui since 2026-11-04 (pink Ga next to red O read as one colour).
   Zn: '#797CAA',
   Ga: '#69C5FF',
-  // Generic metal center (Lewis-acidic cation, isolated surface atom, etc.)
-  // — for diagrams that need a real bonded/pivot atom drawn, but where the
+  // Generic metal center (Lewis-acidic cation, isolated surface atom, etc.):
+  // for diagrams that need a real bonded/pivot atom drawn, but where the
   // underlying mode is deliberately metal-generic rather than tied to one
   // specific element. Use it where the source did not say which metal; where
   // it did, name the element, or the band cannot be reasoned about.
@@ -47,9 +47,9 @@ export function colorForElement(element: string): string {
   return ELEMENT_COLORS[element] ?? DEFAULT_ELEMENT_COLOR;
 }
 
-// Single-bond covalent radii (pm) — real relative atom sizes, not arbitrary.
+// Single-bond covalent radii (pm): real relative atom sizes, not arbitrary.
 // H's value is nudged down slightly from its literature covalent radius
-// (31pm) — even at the true proportion it still reads as visually too
+// (31pm): even at the true proportion it still reads as visually too
 // prominent at this rendering scale, sitting right next to its own text
 // label.
 export const ELEMENT_RADIUS_PM: Record<string, number> = {

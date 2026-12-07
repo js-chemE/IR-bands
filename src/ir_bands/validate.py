@@ -253,7 +253,7 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
             if b.isotopologue_of in id_set and dataset.band_by_id(b.isotopologue_of).isotopologue_of:
                 errors.append(
                     f"Band {b.id}: isotopologue_of points at {b.isotopologue_of!r}, which is "
-                    "itself an isotopologue — link to the natural-abundance band instead"
+                    "itself an isotopologue: link to the natural-abundance band instead"
                 )
         elif b.isotope:
             errors.append(f"Band {b.id}: isotope={b.isotope!r} is set but isotopologue_of is missing")
@@ -610,7 +610,7 @@ def validate_vibrations(
     """Raise ValueError on any structural problem in the vibrations data.
 
     Tightly coupled to the real band dataset via link_modes_to_bands() (see
-    its docstring) — every band_groups entry must also be a real Group key,
+    its docstring): every band_groups entry must also be a real Group key,
     every topology id must be unique per molecule, and every mode.reference
     citekey resolves against references.bib if given.
 

@@ -13,13 +13,13 @@
   export let sortedGroupKeys: string[];
   // Set by a parent that wants to jump straight to one mode's detail panel
   // (e.g. clicking a linked vibration's atoms tag in the band chart's own
-  // tooltip) — `nonce` forces re-application even if the same mode is
+  // tooltip): `nonce` forces re-application even if the same mode is
   // focused twice in a row, since plain reactivity wouldn't notice an
   // unchanged id.
   export let focusMode: { moleculeId: string; topologyId: string; modeId: string; nonce: number } | null = null;
 
   // Same group order the band chart and references page use (by first lane
-  // appearance), so a molecule lines up with where its species sits there —
+  // appearance), so a molecule lines up with where its species sits there:
   // props are stable for the component's lifetime, so this can be plain JS.
   const orderedMolecules = [...vibrations.molecules].sort((a, b) => {
     const ia = sortedGroupKeys.indexOf(a.band_groups[0] ?? '');
@@ -47,10 +47,10 @@
   $: geometry = molecule ? geometryFor(molecule.id, selectedTopologyId) : null;
 
   // A molecule's full modes[] may hold several topology-specific entries for
-  // "the same" conceptual vibration (see VibrationMode.topology) — keep only
+  // "the same" conceptual vibration (see VibrationMode.topology): keep only
   // the ones that apply to whichever topology is currently selected, then
   // sort by Herzberg index (ν₁, ν₂, ν₃…; modes with none sort last, stable
-  // otherwise) — sorting explicitly rather than relying on authoring order,
+  // otherwise): sorting explicitly rather than relying on authoring order,
   // since interleaving topology-specific entries makes "just author them in
   // the right order" unreliable once a molecule has more than one topology.
   const SUB_DIGITS: Record<string, string> = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9' };
@@ -66,11 +66,11 @@
         .sort((a, b) => herzbergNumber(a) - herzbergNumber(b))
     : [];
 
-  // Static at rest — only animate while a mode is actually hovered/focused.
+  // Static at rest: only animate while a mode is actually hovered/focused.
   $: activeMode = previewModeId ? filteredModes.find(m => m.id === previewModeId) ?? null : null;
   $: activeVectors = (geometry && activeMode) ? geometry.modes[activeMode.id] ?? null : null;
 
-  // mode.bands is a flat, fully-resolved list of band ids — already computed
+  // mode.bands is a flat, fully-resolved list of band ids: already computed
   // by derive.py from each band's own vibration_modes link (plus a based_on
   // chase for combinations/overtones), so no branch_group indirection is
   // needed here at all.
@@ -83,7 +83,7 @@
 
   $: openMode = filteredModes.find(m => m.id === openModeId) ?? null;
 
-  // Hand-derived Γvib for whichever topology is selected — see
+  // Hand-derived Γvib for whichever topology is selected: see
   // moleculeGeometry.ts for why this isn't just the generic 3N-5/3N-6
   // atom-counting formula. Absent entirely for topologies no one has
   // worked through the character table for yet.
@@ -96,7 +96,7 @@
 
   // The same sum, but with each term's degeneracy multiplier spelled out
   // arithmetically (E always ×2, T/F always ×3, ...) rather than left
-  // implicit in the symbol — e.g. "1×A₁ + 1×E(×2) + 2×T₂(×3) = 1+2+6 = 9".
+  // implicit in the symbol: e.g. "1×A₁ + 1×E(×2) + 2×T₂(×3) = 1+2+6 = 9".
   $: symmetryArithmetic = (() => {
     if (!symmetryAnalysis) return '';
     const pieces = symmetryAnalysis.terms.map(t => {
@@ -110,7 +110,7 @@
 
   // Tally the dataset's own authored modes (for the selected topology) by
   // their symmetry label, and compare each against how many Γvib actually
-  // calls for — a plain-text "is everything here" check, species by
+  // calls for: a plain-text "is everything here" check, species by
   // species, rather than a single pass/fail count.
   interface SymmetryCoverage { symbol: string; expected: number; actual: number; ok: boolean; }
   $: symmetryCoverage = ((): SymmetryCoverage[] => {
@@ -126,7 +126,7 @@
       // entry per representation (e.g. CH4's E/T₂ modes) or as one entry
       // per individual degenerate component (e.g. CO2's Πᵤ bend, split
       // into in-plane + out-of-plane entries so each gets its own drawn
-      // animation) — both count as "fully listed", just two different
+      // animation): both count as "fully listed", just two different
       // authoring conventions for the same physical content.
       const deg = mullikenDegeneracy(t.symbol);
       const ok = actual === t.count || actual === t.count * deg;
@@ -142,7 +142,7 @@
   }
 
   // Switching topology can make the currently-open mode (a topology-specific
-  // entry) no longer applicable — close the panel rather than keep showing
+  // entry) no longer applicable: close the panel rather than keep showing
   // a mode that doesn't belong to what's now selected.
   function selectTopology(id: string) {
     if (openMode && openMode.topology !== null && openMode.topology !== id) {
@@ -410,7 +410,7 @@
     margin: 16px 0;
   }
 
-  /* Column-aligned, but never a real <table> — display:contents lets each
+  /* Column-aligned, but never a real <table>, display:contents lets each
      row's spans drop straight into the grid's column tracks. */
   .notation-table {
     display: grid;

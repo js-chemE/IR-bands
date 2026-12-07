@@ -22,9 +22,9 @@
   $: color = VIBRATION_PALETTE[vibKey] ?? GREY;
   $: subtitle = `${mode.category}${mode.subtype ? ` (${mode.subtype})` : ''} | ${mode.atoms}`;
 
-  // This mode's own characteristic wavenumber — a single value (with a "~"
+  // This mode's own characteristic wavenumber, a single value (with a "~"
   // prefix, since by definition it's not one precise observed line) or a
-  // range — independent of whichever real bands it's linked to below.
+  // range, independent of whichever real bands it's linked to below.
   function wnLabel(m: VibrationMode): string | null {
     if (m.wn_start == null) return null;
     if (m.wn_end == null) return `~${m.wn_start} cm⁻¹`;
@@ -33,7 +33,7 @@
 
   // Spelled out as a sentence rather than bare tags, so it reads clearly as
   // "this is the Herzberg index" / "this is the Mulliken symmetry label"
-  // rather than two unlabeled fragments — composed to degrade gracefully
+  // rather than two unlabeled fragments: composed to degrade gracefully
   // when only some of the three pieces are filled in (true for every mode
   // right now except a handful).
   $: herzbergLine = (() => {
@@ -43,21 +43,21 @@
     let sentence = parts.join(', ');
     const wn = wnLabel(mode);
     if (wn) {
-      sentence = sentence ? `${sentence} — characteristic wavenumber ${wn}.` : `Characteristic wavenumber ${wn}.`;
+      sentence = sentence ? `${sentence}: characteristic wavenumber ${wn}.` : `Characteristic wavenumber ${wn}.`;
     } else if (sentence) {
       sentence += '.';
     }
     return sentence || null;
   })();
 
-  // ir-active/raman-active already get their own colored badge below — drop
+  // ir-active/raman-active already get their own colored badge below: drop
   // them from the generic tag list so they don't show up twice.
   $: modeTags = mode.tags.filter(t => t !== 'ir-active' && t !== 'raman-active');
 
   // One citation list aggregated across the mode's own reference list (e.g.
   // a paper whose figure the note's physical description is grounded in,
   // not tied to any one band) plus every real band this mode points to,
-  // deduped by key — same citations a user would find by opening each band
+  // deduped by key: same citations a user would find by opening each band
   // individually, just collected in one place.
   $: citationKeys = [...new Set([...mode.reference, ...bands.flatMap(b => b.references.map(r => r.key))])];
 
@@ -266,7 +266,7 @@
   }
 
   /* Same pill metrics as the band chart's tooltip tags / references list
-     badges — only the fill color varies by source. */
+     badges: only the fill color varies by source. */
   .pill {
     background: var(--pill-bg);
     border: 1px solid var(--line-panel);
@@ -304,7 +304,7 @@
     text-align: left;
   }
 
-  /* Collapsible (2+ bands) — toggles its own description/citations open or
+  /* Collapsible (2+ bands): toggles its own description/citations open or
      closed, same convention as the band chart tooltip's own reference list
      (BandChart.svelte's .tip-ref-btn). A single linked band always shows
      fully expanded instead, with no click affordance at all. */
@@ -323,7 +323,7 @@
   }
   .band-box-chevron.open { transform: rotate(90deg); }
 
-  /* Corner button — jumps to this band on the band chart; separate from
+  /* Corner button: jumps to this band on the band chart; separate from
      the box's own expand/collapse click, same split as the band chart
      tooltip's .tip-ref-goto-btn. */
   .band-goto-btn {

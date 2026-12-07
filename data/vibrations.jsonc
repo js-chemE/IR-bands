@@ -4,7 +4,7 @@
 // This file is JSONC (JSON with Comments). The build step strips // and /* */
 // comments before shipping clean JSON to the browser.
 //
-// IMPORTANT — keep this preamble in sync: whenever a key below is added,
+// IMPORTANT, keep this preamble in sync: whenever a key below is added,
 // removed, renamed, or its meaning changes (in schema.py, loader.py, or this
 // file), update this comment block in the same change. See CLAUDE.md.
 //
@@ -17,18 +17,18 @@
 // Unicode, see its own preamble. The frontend renders both with {@html}, not
 // plain text interpolation. Every OTHER text field (topologies[].long/short,
 // modes[].label/note) uses plain Unicode super/subscript characters instead
-// (ν₁, η¹, μ₂, Oₛ...) — HTML is reserved for point_group/symmetry
+// (ν₁, η¹, μ₂, Oₛ...): HTML is reserved for point_group/symmetry
 // specifically because point-group labels need letter subscripts (2v, ∞h)
 // that Unicode has no equivalent for, unlike digits. herzberg_notation
-// doesn't need HTML either — its subscripts are always digits, which
+// doesn't need HTML either: its subscripts are always digits, which
 // already have real Unicode subscript characters (ν₁, ν₂...).
 //
 // -----------------------------------------------------------------------------
-// Cross-file links — the keys that actually connect this file to bands.jsonc
+// Cross-file links: the keys that actually connect this file to bands.jsonc
 // and references.bib. Everything else below is this file's own schema.
 // -----------------------------------------------------------------------------
 //   band_groups → must be real Group keys from bands.jsonc's "groups" table
-//                 (the same keys bands.jsonc's own `group` field uses) — not
+//                 (the same keys bands.jsonc's own `group` field uses): not
 //                 validated against any one band.
 //   modes[].reference → citekeys, resolved against references.bib.
 //   molecules[].id, topologies[].id, modes[].id and modes[].symmetry are read
@@ -37,50 +37,50 @@
 //                 build refuses a symmetry mismatch, so renaming a mode id
 //                 or changing a symmetry here means updating that file too.
 //
-// IMPORTANT — this file does NOT point at bands.jsonc at all; the link runs
+// IMPORTANT: this file does NOT point at bands.jsonc at all; the link runs
 // the other way. A Band in bands.jsonc optionally lists its own
-// `vibration_modes: [mode id, ...]` — this is the ONLY place that connection
+// `vibration_modes: [mode id, ...]`: this is the ONLY place that connection
 // is authored. Why: a mode's category/subtype/atoms would otherwise have to
 // be typed out twice (once on the band, once again here) and kept in sync by
 // hand. Instead, _link_modes_to_bands() in src/ir_bands/loader.py resolves
 // the link FROM bands.jsonc and uses it to:
-//   1. Build each mode's `bands` list (which real bands document it) —
+//   1. Build each mode's `bands` list (which real bands document it):
 //      computed, not part of this file's schema at all. See modes[].bands
 //      below.
 //   2. Overwrite modes[].category/atoms with whatever the linked band(s)
 //      say (erroring if more than one linked band disagrees). modes[].
 //      subtype gets the same treatment UNLESS the linked band is itself
-//      shared with another mode (see modes[].subtype below) — that's the
+//      shared with another mode (see modes[].subtype below): that's the
 //      one case where this file must still author it by hand.
 // A combination/overtone band doesn't need its own vibration_modes entry at
 // all: if it has none, but its `based_on` points (one level) at a band that
 // DOES link to a mode, it's automatically included in that mode's `bands`
-// list too — e.g. CO₂'s νₛ+νₐₛ combination band is based_on co2_sym
+// list too, e.g. CO₂'s νₛ+νₐₛ combination band is based_on co2_sym
 // (which links to co2_stretch_symmetric) and the ν₃ branch_group (which
 // links to co2_stretch_asymmetric), so it shows up under both fundamentals'
 // "Bands" sections without being listed here at all. The same resolution
 // also writes the inherited mode id(s) back onto that band's own
 // vibration_modes field in the emitted bands.json (still empty in this
-// source file) — see bands.jsonc's own preamble.
+// source file): see bands.jsonc's own preamble.
 //
 // Pixel geometry/displacement vectors for the animated diagrams live in the
 // frontend (frontend/src/lib/moleculeGeometry.ts), keyed by molecule.id and
-// mode.id — NOT in this file, which is editorial content only.
+// mode.id: NOT in this file, which is editorial content only.
 //
 // -----------------------------------------------------------------------------
-// Top-level shape: { "molecules": [ Molecule, ... ] } — one entry per
+// Top-level shape: { "molecules": [ Molecule, ... ] }: one entry per
 // molecule, each carrying its own self-contained list of modes. A mode's id
 // only needs to be unique within its molecule's `modes` array, but in
 // practice every id in this file is globally unique (prefixed with the
 // molecule id) to make bands.jsonc's vibration_modes/reference debugging
-// easier — including telling apart topology-split entries at a glance, e.g.
+// easier: including telling apart topology-split entries at a glance, e.g.
 // carbonate_wagging_bidentate vs carbonate_wagging_monodentate.
 // -----------------------------------------------------------------------------
 //
 // Molecule fields:
-//   id          — unique snake_case, matches the key used in
+//   id, unique snake_case, matches the key used in
 //                 moleculeGeometry.ts's MOLECULE_GEOMETRY table.
-//   label       — SHORT, common display name, e.g. "Formate", "Carbonate".
+//   label: SHORT, common display name, e.g. "Formate", "Carbonate".
 //                 This is what's shown prominently in the UI: the molecule
 //                 selector's pill buttons and the big title at the top of
 //                 the molecule card. Optimized for being compact/readable at
@@ -95,25 +95,25 @@
 //                 bands. It used to be a free string here and a different
 //                 free string in bands.jsonc, so the two files described the
 //                 same chemical two ways and nothing noticed.
-//   shape       — "linear" | "nonlinear", the textbook geometry
+//   shape: "linear" | "nonlinear", the textbook geometry
 //                 classification. Combined with the atom count from this
 //                 molecule's own entry in moleculeGeometry.ts, the frontend
 //                 computes the standard 3N-5 (linear) / 3N-6 (non-linear)
 //                 fundamental-mode count and shows how many of those are
 //                 actually listed below (e.g. "2 fundamental modes
-//                 missing") — an honest, self-updating completeness signal,
+//                 missing"): an honest, self-updating completeness signal,
 //                 not something to edit by hand.
-//   band_groups — see "Cross-file links" above.
-//   topologies  — list of {id, short, long, point_group}: every binding
+//   band_groups: see "Cross-file links" above.
+//   topologies, list of {id, short, long, point_group}: every binding
 //                 geometry this molecule's animated diagram can show. Every
 //                 molecule needs at least one. id matches a key in this
 //                 molecule's entry in moleculeGeometry.ts's MOLECULE_GEOMETRY
 //                 table (which has its own, separate pixel geometry per
-//                 topology — different atoms are fixed/bound for, say,
+//                 topology: different atoms are fixed/bound for, say,
 //                 monodentate vs bidentate) AND must match whatever
 //                 modes[].topology entries reference (see below). short is
 //                 currently unused in the UI (the selector shows `long` in
-//                 full — see VibrationMode.topology for why); kept for any
+//                 full: see VibrationMode.topology for why); kept for any
 //                 future spot that needs a compact abbreviation. long is the
 //                 selector's button text, e.g. {"id": "monodentate",
 //                 "short": "m", "long": "monodentate"}. A gas-phase molecule
@@ -127,67 +127,67 @@
 //                 VIBRATIONAL_SYMMETRY look the diagram up by. A surface
 //                 species with only one real binding geometry still gets the
 //                 matching real id/long even though there's no second
-//                 topology to contrast it with — e.g. methoxy is
+//                 topology to contrast it with: e.g. methoxy is
 //                 "monodentate" rather than some generic "bound"/
 //                 "surface-bound" placeholder, same convention as
 //                 carbonate's two. The selector is always shown, even for a
-//                 single-topology molecule — it's a small, factual label of
-//                 what's being shown, not just a picker — and changes which
+//                 single-topology molecule, it's a small, factual label of
+//                 what's being shown, not just a picker, and changes which
 //                 diagram/animation is shown AND which of modes[] (see
 //                 VibrationMode.topology) the page even lists. point_group
 //                 is this topology's own symmetry point group, written with
-//                 literal <sub> tags (e.g. "C<sub>2v</sub>") — see "HTML in
+//                 literal <sub> tags (e.g. "C<sub>2v</sub>"): see "HTML in
 //                 text fields" above. Binding geometry genuinely changes the
 //                 point group (the same reason VibrationMode.symmetry can
 //                 differ between topology-specific mode entries), so it
 //                 lives here, not on the molecule as a whole. Optional;
 //                 mostly unset.
-//   modes       — list of VibrationMode (below).
+//   modes: list of VibrationMode (below).
 //
 // VibrationMode fields:
-//   id          — unique (see note above); matches a key in this molecule's
+//   id, unique (see note above); matches a key in this molecule's
 //                 entry in moleculeGeometry.ts's `modes` map.
-//   label       — this MODE's own short notation label, e.g. "νₐₛ(OCO)" —
+//   label: this MODE's own short notation label, e.g. "νₐₛ(OCO)",
 //                 distinct from the MOLECULE's label above (the page shows
 //                 both: molecule label as the card title, mode label as
 //                 each row's title). Follows the localized ν/δ/ρ/ω/τ/γ
 //                 notation explained in the page's own in-app "Notation"
 //                 box, not the normal-mode-numbered (ν₁, ν₂, ν₃…) form.
-//   note        — one or two sentences: what is physically happening (which
-//                 atoms move, how — not just a restatement of category/
+//   note, one or two sentences: what is physically happening (which
+//                 atoms move, how, not just a restatement of category/
 //                 subtype), and, where one exists, a cross-reference to this
 //                 mode's name in the OTHER notation system (the normal-mode-
 //                 numbered ν₁/ν₂/ν₃… convention this page deliberately
-//                 doesn't use as the primary label — see the in-app
+//                 doesn't use as the primary label, see the in-app
 //                 "Notation" box). E.g. "Both C=O bonds stretch in phase
-//                 while C stays put — the totally symmetric stretch,
+//                 while C stays put: the totally symmetric stretch,
 //                 conventionally ν₁." Keep it that short. Don't name
 //                 specific papers/authors here, compare numbers across
 //                 sources, or restate the symmetry/wavenumber that's already
-//                 shown as its own badge — citations are tracked structurally
+//                 shown as its own badge: citations are tracked structurally
 //                 via `reference` (below) and rendered separately in the UI,
 //                 so repeating "Author et al. found..." in prose just bloats
 //                 the note without adding anything the reference list and
 //                 wn_start/wn_end fields don't already provide.
-//   ir_active, raman_active — true | false | null (unknown/undocumented).
+//   ir_active, raman_active: true | false | null (unknown/undocumented).
 //                 When true, the loader auto-adds "ir-active"/"raman-active"
-//                 to this mode's `tags` (see below) — don't add those tags
+//                 to this mode's `tags` (see below): don't add those tags
 //                 by hand, and don't bother adding the false case as a tag
 //                 either (an "inactive" mode isn't a notable fact worth
 //                 flagging at a glance; the full active/inactive state is
 //                 always shown once the mode is opened).
-//   tags        — free-form, mirrors the real bands' tags vocabulary;
+//   tags: free-form, mirrors the real bands' tags vocabulary;
 //                 "ir-active"/"raman-active" are auto-added by the loader,
 //                 don't write them here.
-//   reference   — see "Cross-file links" above.
-//   topology    — which Topology.id (on the owning Molecule) this specific
+//   reference: see "Cross-file links" above.
+//   topology: which Topology.id (on the owning Molecule) this specific
 //                 mode entry represents, or omit/null if it applies
-//                 regardless of binding geometry (the common case — most
+//                 regardless of binding geometry (the common case: most
 //                 molecules only have one topology anyway, so this is unset
 //                 throughout CO2/CO/formate/methoxy's modes below). When a
-//                 vibration genuinely differs between topologies — point
+//                 vibration genuinely differs between topologies, point
 //                 group, Mulliken label, frequency, sometimes even category/
-//                 subtype — author TWO separate VibrationMode entries
+//                 subtype, author TWO separate VibrationMode entries
 //                 instead of cramming both stories into one (carbonate's 6
 //                 conceptual modes below are each split into a "_bidentate"
 //                 and a "_monodentate" entry this way, 12 total). There's no
@@ -196,15 +196,15 @@
 //                 multiple topologies if nothing here actually changes. The
 //                 frontend filters a molecule's mode list to topology===null
 //                 || topology===<selected>, then sorts by herzberg_notation.
-//   category, subtype, atoms — same enums/vocabulary as bands.jsonc's own
+//   category, subtype, atoms: same enums/vocabulary as bands.jsonc's own
 //                 vibration.category/subtype and atoms field. ALL THREE are
 //                 omittable: whenever at least one bands.jsonc band links
-//                 here (directly or via a based_on chase — see "Cross-file
+//                 here (directly or via a based_on chase: see "Cross-file
 //                 links" above), _link_modes_to_bands() overwrites whatever
 //                 is written here with what the linked band(s) say, so for
 //                 most modes just leave them out entirely. The one exception
 //                 is subtype on a mode whose linked band is ITSELF shared
-//                 with a sibling mode — either a real degenerate pair (one
+//                 with a sibling mode: either a real degenerate pair (one
 //                 observed band frequency-coincident for two distinct
 //                 motions, e.g. co2_bend/co2_bend_wagging both resolving to
 //                 the co2_nu2_branches bands) or a generic band shared across
@@ -213,33 +213,33 @@
 //                 bidentate AND carbonate_wagging_monodentate). The band
 //                 can't supply two different subtypes for the two modes
 //                 sharing it, so those modes keep `subtype` written here by
-//                 hand — everything else (category, atoms) still derives
+//                 hand: everything else (category, atoms) still derives
 //                 normally since those never differ between the two. A mode
 //                 with NO linked band at all (none authored yet) must set
-//                 category and atoms by hand or the build fails — there's
+//                 category and atoms by hand or the build fails: there's
 //                 nothing else to derive them from.
-//   bands       — NOT authored here; computed by _link_modes_to_bands() and
+//   bands: NOT authored here; computed by _link_modes_to_bands() and
 //                 added to the emitted JSON for the frontend, same as
 //                 bands.jsonc's own lane/sub_lane. See "Cross-file links".
-//   herzberg_notation — this mode's textbook normal-mode index (e.g. "ν₆"),
-//                 under Herzberg's classic labeling convention — distinct
+//   herzberg_notation: this mode's textbook normal-mode index (e.g. "ν₆"),
+//                 under Herzberg's classic labeling convention: distinct
 //                 from category/subtype above (this page's own, deliberately
 //                 non-numbered ν/δ/ρ/ω/τ/γ notation; see the in-app
-//                 "Notation" box). Mostly unset — only a few modes have a
-//                 value — rendered (as a small tag next to the mode's name
+//                 "Notation" box). Mostly unset, only a few modes have a
+//                 value, rendered (as a small tag next to the mode's name
 //                 in the collapsed card, and spelled out in a sentence at
 //                 the top of the expanded detail panel) only when present.
-//   symmetry    — this mode's MULLIKEN SYMMETRY LABEL: the irreducible
+//   symmetry, this mode's MULLIKEN SYMMETRY LABEL: the irreducible
 //                 representation it transforms as under the molecule's
-//                 point group (e.g. "Σ<sub>g</sub>⁺", "A1'") — not a
+//                 point group (e.g. "Σ<sub>g</sub>⁺", "A1'"): not a
 //                 free-form description of "the symmetry", specifically the
 //                 Mulliken-convention species label paired with
 //                 herzberg_notation in the textbook/literature tables this
 //                 is sourced from. Written with literal <sub> tags where it
-//                 needs a letter subscript — see "HTML in text fields" above.
-//   wn_start, wn_end — this mode's own characteristic wavenumber: a single
+//                 needs a letter subscript: see "HTML in text fields" above.
+//   wn_start, wn_end, this mode's own characteristic wavenumber: a single
 //                 representative value (omit wn_end) or a range (set both).
-//                 Deliberately independent of `bands` above — real DRIFTS-
+//                 Deliberately independent of `bands` above: real DRIFTS-
 //                 observed positions are support/condition-dependent and
 //                 shift around, so this can and often will read differently
 //                 from any one linked band's own wn_start/wn_end.
@@ -1476,9 +1476,9 @@
       // methoxy's C3v picture: in real Cs methanol, two of the three
       // methyl C-H stretches (ν₂, ν₃) are BOTH symmetric-species (A′)
       // mixtures of the same internal coordinates, just in different
-      // ratios — neither is "the asymmetric one." Only ν₉ is genuinely
+      // ratios, neither is "the asymmetric one." Only ν₉ is genuinely
       // antisymmetric, and it involves just the two H's related by the
-      // mirror plane (Hε), not the third, in-plane H (Hσ) — hence "CH₂"
+      // mirror plane (Hε), not the third, in-plane H (Hσ): hence "CH₂"
       // rather than "CH₃" for that one. The same A′/A″ split tracks
       // symmetric/antisymmetric character throughout: every A′ mode here
       // is some kind of symmetric motion, every A″ mode some kind of

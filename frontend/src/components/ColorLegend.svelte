@@ -12,12 +12,12 @@
   }>();
 
   // A native <button> fires click, click, THEN dblclick for one double-click
-  // gesture — so the single-click handler below would otherwise always run
+  // gesture: so the single-click handler below would otherwise always run
   // twice (toggling on, then off again) before the dblclick handler ever
   // sees it, and a *second* double-click on an already-isolated item would
   // have its first click already mutate state out from under the dblclick
-  // handler's own logic. Debouncing the single click — deferring it just
-  // long enough to cancel if a second click (dblclick) follows — makes
+  // handler's own logic. Debouncing the single click, deferring it just
+  // long enough to cancel if a second click (dblclick) follows, makes
   // single- and double-click mutually exclusive at the source, the way a
   // user actually intends them.
   const DBLCLICK_WINDOW_MS = 280;

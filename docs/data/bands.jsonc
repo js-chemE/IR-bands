@@ -4,19 +4,19 @@
 // This file is JSONC (JSON with Comments). The build step strips // and /* */
 // comments before shipping clean JSON to the browser.
 //
-// IMPORTANT — keep this preamble in sync: whenever a key below is added,
+// IMPORTANT, keep this preamble in sync: whenever a key below is added,
 // removed, renamed, or its meaning changes (in schema.py, loader.py, or this
 // file), update this comment block in the same change. See CLAUDE.md.
 //
-// Notation: every text field here is written with real Unicode characters —
-// CO₂, cm⁻¹, Cu²⁺, ¹³CO, κ²-HCOO*, νₐₛ(OCO), μ₂ — and never with markup. No
+// Notation: every text field here is written with real Unicode characters,
+// CO₂, cm⁻¹, Cu²⁺, ¹³CO, κ²-HCOO*, νₐₛ(OCO), μ₂, and never with markup. No
 // <sub>/<sup>, no <em>/<strong>, no HTML entities, no LaTeX. The chart tooltip
 // renders these fields as plain text and strips any tag, while the References
 // page renders tags for real, so markup makes the same sentence read
 // differently in two places. build.py warns when it finds any. Underscores go
 // the same way: "ν_as" is a subscript nobody typed, so write νₐₛ (or A(HF), when
 // the letter has no Unicode subscript). The only underscores that belong in a
-// text field are machine identifiers — band ids, group keys, enum values —
+// text field are machine identifiers, band ids, group keys, enum values,
 // which prose does sometimes name verbatim. The places tags ARE used in this
 // project are point_group/symmetry in vibrations.jsonc and a band's own
 // `symmetry` here, where the subscript is a letter Unicode has no character
@@ -24,7 +24,7 @@
 // guide page.
 //
 // -----------------------------------------------------------------------------
-// Cross-file links — the keys that actually connect the three data files.
+// Cross-file links: the keys that actually connect the three data files.
 // Everything else below is this file's own, self-contained schema.
 // -----------------------------------------------------------------------------
 //   id:                 stable, and treated as append-only: renaming one means
@@ -33,32 +33,32 @@
 //                        description that names it verbatim. build.py catches
 //                        a dangling reference, so a rename is survivable, just
 //                        not free.
-//   vibration_modes    — optional list of VibrationMode `id`s (from
+//   vibration_modes: optional list of VibrationMode `id`s (from
 //                        data/vibrations.jsonc) this band documents. This is
-//                        the ONLY place that link is authored — a mode does
+//                        the ONLY place that link is authored: a mode does
 //                        NOT list its own bands; see vibrations.jsonc's own
 //                        preamble for why (short version: category/subtype/
 //                        atoms would otherwise have to be typed twice and
 //                        kept in sync by hand). Usually 0 or 1 entries; 2
 //                        only when this exact band is frequency-coincident
-//                        with another mode (a real degenerate pair — see
+//                        with another mode (a real degenerate pair: see
 //                        co2_bend_r below, shared by co2_bend AND
 //                        co2_bend_wagging) OR when this band doesn't itself
 //                        distinguish between binding geometries but the
 //                        molecule's modes are split per topology (e.g.
 //                        carbonate_wagging lists both
 //                        carbonate_wagging_bidentate AND
-//                        carbonate_wagging_monodentate — see
+//                        carbonate_wagging_monodentate: see
 //                        VibrationMode.topology in vibrations.jsonc's own
 //                        preamble). A combination/overtone band built from a
-//                        fundamental doesn't need its own entry here at all
-//                        — leave it empty and point `based_on` at the
+//                        fundamental doesn't need its own entry here at all:
+//                        leave it empty and point `based_on` at the
 //                        fundamental instead; loader.py chases that one level
 //                        and BACK-FILLS this field at build time with the
 //                        union of its based_on parents' own vibration_modes
 //                        (so the emitted bands.json a combination band ships
 //                        with is never actually empty when a parent links to
-//                        something — this is what lets the band-chart
+//                        something: this is what lets the band-chart
 //                        tooltip show a combination's inherited vibration(s)
 //                        too, not just a fundamental's own).
 //   species            → must be a key in data/species.jsonc. This used to be
@@ -82,7 +82,7 @@
 //   references[].key  → must resolve to a citekey in data/references.bib.
 //
 // -----------------------------------------------------------------------------
-// Schema v3 — one entry per band in the "bands" array:
+// Schema v3, one entry per band in the "bands" array:
 // -----------------------------------------------------------------------------
 //   id:           unique snake_case, built from what the band IS: species,
 //                 mode, and whatever qualifier separates it from its siblings
@@ -128,7 +128,7 @@
 //                 whose symmetry is not its parent's. Author it where no mode
 //                 carries it (a lattice phonon); build.py warns where an
 //                 authored value disagrees with the modes.
-//   vibration   — {category, subtype, branch}
+//   vibration: {category, subtype, branch}
 //                 category ∈ stretch | bend | combination | lattice |
 //                           electronic | rotational
 //                 Two of these are not normal modes. electronic is a
@@ -174,21 +174,21 @@
 //                          leave it out where they blur into a tail, as
 //                          for N₂ at about 2 cm⁻¹. Requires branch.
 //                 note: overtones use the parent's category + tags: ["overtone"]
-//   atoms       — which atoms/bond actually move in this band, e.g. "O=C=O",
+//   atoms, which atoms/bond actually move in this band, e.g. "O=C=O",
 //                 "C-H"; "diverse" for a combination band whose two parent
 //                 modes involve unrelated atom groups, and for an
 //                 electronic band, where no atom moves. Drives the "atoms"
 //                 color dimension in the chart and the atoms chip in the
 //                 vibration-modes page.
-//   wn_start, wn_end — the band's wavenumber range (cm⁻¹) as drawn on the
+//   wn_start, wn_end: the band's wavenumber range (cm⁻¹) as drawn on the
 //                 chart. Often an envelope (e.g. an R/P branch spread) rather
-//                 than one precise line — see references[].wn below for a
+//                 than one precise line: see references[].wn below for a
 //                 specific source's own exact value.
-//   short       — short display label for the chart/legend, e.g.
+//   short: short display label for the chart/legend, e.g.
 //                 "νₐₛ(OCO) CO₂ (R)". Falls back to an auto-generated label
 //                 (species + vibration) if omitted.
-//   description — a band-level synthesis, independent of any single
-//                 reference's wording — this is the editorial summary, not a
+//   description, a band-level synthesis, independent of any single
+//                 reference's wording, this is the editorial summary, not a
 //                 quote from one paper. Should say more than just restating
 //                 vibration.category/subtype: what makes this band worth
 //                 recognizing experimentally (what it overlaps with or gets
@@ -196,26 +196,26 @@
 //                 species or a mechanistic step, pressure/temperature
 //                 behavior, why a symmetry-forbidden transition still gets an
 //                 entry). A specific paper's specific claim belongs in that
-//                 reference's own `note` instead (see references[].note) —
+//                 reference's own `note` instead (see references[].note):
 //                 not here.
-//   based_on    — list of parent-mode references, each with `multiplier` plus
+//   based_on, list of parent-mode references, each with `multiplier` plus
 //                 exactly one of:
-//                   band_id      — one specific observed band (the common
+//                   band_id, one specific observed band (the common
 //                                  case: the parent vibration has no
 //                                  resolved R/P/Q branching)
-//                   branch_group — the parent *vibration* via its
+//                   branch_group, the parent *vibration* via its
 //                                  branch_group key instead of one specific
 //                                  branch, used when the parent is itself
 //                                  branched and the composition doesn't
 //                                  depend on which branch was observed
-//                   (neither, + label) — parent mode outside the dataset
+//                   (neither, + label), parent mode outside the dataset
 //                                  entirely, e.g. IR-inactive ν₁ of CO₂
-//   references  — list of citation entries, resolved against references.bib.
+//   references: list of citation entries, resolved against references.bib.
 //                 Each entry is either a bare BibTeX key string (shorthand for
 //                 {key}), or an object {id, key, wn, measured_on, diluent,
 //                 technique, note, tags}. key is mandatory: entries without one are
 //                 disregarded.
-//                   id   — the claim's own number, a positive integer,
+//                   id: the claim's own number, a positive integer,
 //                          unique across the whole file. A new claim takes
 //                          metadata.next_claim_id and that mark goes up
 //                          by one; it never goes down, so a deleted claim's
@@ -226,12 +226,12 @@
 //                          each has its own. build.py fails on a missing,
 //                          repeated or out-of-range id and names the next free
 //                          ones.
-//                   wn   — THIS source's own reported wavenumber, when it
+//                   wn: THIS source's own reported wavenumber, when it
 //                          differs from the band's general wn_start/wn_end
 //                          range (sources often disagree by a few cm⁻¹). Use
 //                          a JSON array when this one source resolves
 //                          multiple distinct components under this band
-//                          (e.g. separate p-/s-polarized peaks) — same
+//                          (e.g. separate p-/s-polarized peaks): same
 //                          array-or-scalar convention as site.
 //                   measured_on: where this source measured the band, as one
 //                          or more keys from data/surfaces.jsonc. Entries
@@ -350,19 +350,19 @@
 //                          (build.py warns otherwise). Derives a tag of the
 //                          same name. A band with a counted anti-Stokes claim
 //                          is also drawn at the negative shift on the chart.
-//                   note — THIS source's specifics: experimental conditions
+//                   note, THIS source's specifics: experimental conditions
 //                          (catalyst, loading, temperature, pressure,
 //                          pretreatment) and any claim/finding unique to that
 //                          one paper (e.g. "confirmed as RWGS intermediate by
 //                          ¹³C isotopic exchange at 200°C"). Contrast with the
 //                          band-level `description` above, which stays true
 //                          independent of which source you're reading.
-//                   tags — scoped to this one citation, not the whole band
+//                   tags: scoped to this one citation, not the whole band
 //                          (e.g. only this source's claim is a
 //                          "misassignment-warning"); styled the same as
 //                          band-level tags in the frontend. "isotope-
 //                          labeling" marks a source that used isotope
-//                          substitution as EVIDENCE for the attribution — a
+//                          substitution as EVIDENCE for the attribution: a
 //                          different claim from the band-level
 //                          "isotope", which says the band itself IS
 //                          an isotopologue and is only ever auto-added via
@@ -388,7 +388,7 @@
 //                           "technique": "drifts", "note": "...",
 //                           "tags": ["..."]}
 //                 Multi-wn:   {"key": "...", "wn": [1555, 1548]}
-//   tags        — free-form list of strings, band-level (as opposed to the
+//   tags, free-form list of strings, band-level (as opposed to the
 //                 per-citation tags above, which are scoped to one
 //                 reference); "overtone" marks overtone bands.
 //                 Auto-added, never written by hand: "isotope" (from
@@ -397,17 +397,17 @@
 //                 and "fundamental" (from vibration.category
 //                 plus based_on: anything that is not a combination, an
 //                 overtone, built on another mode, or electronic).
-//   fermi_partner — id of the other band in a Fermi resonance doublet, or
+//   fermi_partner: id of the other band in a Fermi resonance doublet, or
 //                 omit/null. Must be reciprocal (A.fermi_partner=B AND
 //                 B.fermi_partner=A) for the pair to be considered complete;
 //                 build.py then auto-adds "fermi-resonance" to both bands'
 //                 tags. A one-sided link raises a build warning, not an error.
-//   fermi_partner_group — like fermi_partner, but pointing at an entire
+//   fermi_partner_group: like fermi_partner, but pointing at an entire
 //                 branch_group instead of one band, used when the resonance
 //                 partner vibration is itself split into branches (e.g. two
 //                 multi-branch combination bands resonating with each
 //                 other). Mutually exclusive with fermi_partner.
-//   isotopologue_of — id of the band this one is the isotope-substituted
+//   isotopologue_of, id of the band this one is the isotope-substituted
 //                 twin of: the SAME normal mode, measured on a heavier
 //                 molecule (e.g. ν(C-D) of κ²-DCOO* -> ν(C-H) of
 //                 κ²-HCOO*). Deliberately ONE-directional, child -> parent,
@@ -416,7 +416,7 @@
 //                 "isotope" tag (added by loader.tag_isotopologues),
 //                 because the parent's position is a property of the
 //                 ordinary molecule and shouldn't be relabelled just
-//                 because someone measured its heavy twin. No chains — the
+//                 because someone measured its heavy twin. No chains: the
 //                 parent must itself be a natural-abundance band. Like a
 //                 combination's based_on, this link back-fills
 //                 vibration_modes: leave that empty on an isotopologue and
@@ -424,22 +424,22 @@
 //                 A source's isotopologue value belongs in a band of its
 //                 own via this field, NOT crammed into the natural-abundance
 //                 band's references[].wn array.
-//   isotope     — which substitution, as display text: "D", "¹³C", "¹⁸O".
+//   isotope, which substitution, as display text: "D", "¹³C", "¹⁸O".
 //                 Required exactly when isotopologue_of is set (and
 //                 forbidden otherwise).
-//   branch_group — shared string key linking the R/P/Q branches of one
+//   branch_group: shared string key linking the R/P/Q branches of one
 //                 vibrational transition (2-way for R/P, 3-way when Q is
 //                 also IR-allowed), or omit/null. All bands sharing the same
 //                 key become mutual partners; build.py auto-adds
 //                 "rotational-branches" to all of them. A key used by only
 //                 one band raises a build warning (likely a typo or a
 //                 forgotten sibling), not an error.
-//   vibration_modes — see "Cross-file links" above. Omit/[] if this band
+//   vibration_modes: see "Cross-file links" above. Omit/[] if this band
 //                 isn't documented on the vibration-modes page.
-//   intensity   — signal strength: vs | s | m | w | vw  (omit if unknown)
-//   width       — spectral linewidth: sharp | medium | broad | very_broad  (omit if unknown)
-//   confidence  — how firmly the band is identified: confirmed | likely | tentative | speculative  (omit if unknown)
-//   lane, sub_lane — NOT set in this file. Computed at load time by
+//   intensity, signal strength: vs | s | m | w | vw  (omit if unknown)
+//   width, spectral linewidth: sharp | medium | broad | very_broad  (omit if unknown)
+//   confidence, how firmly the band is identified: confirmed | likely | tentative | speculative  (omit if unknown)
+//   lane, sub_lane, NOT set in this file. Computed at load time by
 //                 layout.py from the "lanes" table above (which row this
 //                 band's group sits in) plus the overlap stagger, and added
 //                 to the emitted JSON for the frontend.
@@ -458,7 +458,7 @@
   },
 
   // ---------------------------------------------------------------------------
-  // Spectral regions — used for layout grouping and the lane-label margin.
+  // Spectral regions: used for layout grouping and the lane-label margin.
   // ---------------------------------------------------------------------------
   "regions": {
     "very_high": {
@@ -619,7 +619,7 @@
   },
 
   // ---------------------------------------------------------------------------
-  // Lanes — the chart's rows, top to bottom.
+  // Lanes: the chart's rows, top to bottom.
   // Each entry names the groups that share one row; two groups share a lane
   // only when they read as one family on screen, which is rarer than it
   // sounds: methoxy and the methanol it converts into shared one until their
@@ -660,14 +660,14 @@
   ],
 
   // ---------------------------------------------------------------------------
-  // Sets — named selections of groups, for the chart's filter.
+  // Sets: named selections of groups, for the chart's filter.
   // A set is an editorial statement about which families belong to one
   // question, so it lives with the data rather than in the frontend. The
   // filter offers "All groups" on top of these; that one is built in and is
   // not listed here.
-  //   label, note, groups[] — what the filter shows, one sentence on what the
+  //   label, note, groups[]: what the filter shows, one sentence on what the
   //                  set leaves out, and the groups it turns on.
-  //   phases[]     — optional. When given, the set also keeps only bands of
+  //   phases[]: optional. When given, the set also keeps only bands of
   //                  these phases (gas | adsorbed | surface | solution | solid); a band with no
   //                  phase applies to both forms and always stays. Use it
   //                  where a group holds both the free molecule and its
@@ -745,7 +745,7 @@
   "bands": [
     // ---------------------------------------------------------------------------
     // GAS-PHASE CO₂
-    // Reactant — combination bands, asym stretch (ν₃), bending (ν₂) with P/Q/R branches.
+    // Reactant, combination bands, asym stretch (ν₃), bending (ν₂) with P/Q/R branches.
     // ---------------------------------------------------------------------------
     {
       "id": "co2_asym_r",
@@ -793,7 +793,7 @@
       "tags": ["raman-inactive"]
     },
       // Symmetry-forbidden Q-branch (Σᵤ⁺←Σg⁺ parallel transition forbids
-      // ΔJ=0) — shown as a thin ir-inactive marker for the gap between the
+      // ΔJ=0), shown as a thin ir-inactive marker for the gap between the
       // R/P envelopes, not an observed line. Unrelated to the ν₁/2ν₂ Fermi
       // resonance (that pair is co2_sym / the bend overtone, not ν₃).
     {
@@ -1841,7 +1841,7 @@
       ],
       "confidence": "confirmed"
     },
-      // The other half of the ν₁/2ν₂ Fermi dyad — IR-forbidden (Σg⁺) like
+      // The other half of the ν₁/2ν₂ Fermi dyad, IR-forbidden (Σg⁺) like
       // νₛ itself; listed for the same reason, and as the explicit parent
       // of the 2δ+νₐₛ combination band below.
     {
@@ -1956,7 +1956,7 @@
 
     // ---------------------------------------------------------------------------
     // GAS-PHASE CO
-    // Intermediate/byproduct — diatomic stretch with P/R branches; Q-branch is
+    // Intermediate/byproduct: diatomic stretch with P/R branches; Q-branch is
     // symmetry-forbidden for this Σ→Σ transition (same rule as CO₂'s νₐₛ Q, see
     // co2_asym_q) but kept as a thin ir-inactive marker for the gap.
     // ---------------------------------------------------------------------------
@@ -2015,7 +2015,7 @@
       "confidence": "confirmed",
       "tags": ["raman-inactive"]
     },
-      // Symmetry-forbidden Q-branch (Σ→Σ parallel transition forbids ΔJ=0) —
+      // Symmetry-forbidden Q-branch (Σ→Σ parallel transition forbids ΔJ=0),
       // shown as a thin ir-inactive marker for the gap between the R/P
       // envelopes, not an observed line; same treatment as co2_asym_q.
     {
@@ -2471,7 +2471,7 @@
       "tags": ["ir-inactive", "degenerated"]
     },
       // IR-forbidden (A1 in Td); listed for the same reason as
-      // ch4g_bend_sym above — completeness, not a real IR band.
+      // ch4g_bend_sym above: completeness, not a real IR band.
     {
       "id": "ch4g_sym",
       "species": "ch4",
@@ -4500,7 +4500,7 @@
 
     // ---------------------------------------------------------------------------
     // SURFACE CARBONYLS (mechanistic intermediates)
-    // HCO*, H₂CO*, R-C=O*, H₂COH* — proposed methanol-pathway intermediates.
+    // HCO*, H₂CO*, R-C=O*, H₂COH*: proposed methanol-pathway intermediates.
     // ---------------------------------------------------------------------------
     {
       "id": "formyl_co_stretch",
@@ -9018,8 +9018,8 @@
       "confidence": "confirmed",
       "tags": ["site-sensitive", "misassignment-warning"]
     },
-    // The OCO frame of DCOO*. These barely move on deuteration — the hydrogen
-    // hardly participates — but they are the deuterated molecule's own bands and
+    // The OCO frame of DCOO*. These barely move on deuteration, the hydrogen
+    // hardly participates, but they are the deuterated molecule's own bands and
     // carry their own numbers, so they are entries rather than a sentence in the
     // ν(CD) note.
     {
@@ -9352,7 +9352,7 @@
 
     // ---------------------------------------------------------------------------
     // SURFACE METHOXY (CH₃O*)
-    // Methanol precursor — bonds via O to surface cations on a wide variety of
+    // Methanol precursor: bonds via O to surface cations on a wide variety of
     // oxide and oxide-supported catalysts (TiO₂, ZrO₂, SiO₂, Ga₂O₃, ZnO, Cu-based
     // systems, ...). On most oxide supports CH₃O* exists in two adsorption
     // geometries diagnostically distinguished by ν(C-O): monodentate (bonded
@@ -10184,7 +10184,7 @@
       // Tentative, low-confidence entry: Mudalige (2000) computes the genuine
       // asymmetric (E) deformation well above the symmetric one (~1534 vs
       // ~1433 cm⁻¹ for CH3O/Cu(100)), so a band this close to the symmetric
-      // mode's own position is unlikely to actually be the asymmetric one —
+      // mode's own position is unlikely to actually be the asymmetric one,
       // kept here as-is pending a real citation that resolves it.
     {
       "id": "methoxy_bend_asym",
@@ -12904,7 +12904,7 @@
 
     // ---------------------------------------------------------------------------
     // SURFACE HYDROXYLS
-    // Isolated (sharp, high) vs H-bonded (broad, lower) — support-dependent positions.
+    // Isolated (sharp, high) vs H-bonded (broad, lower): support-dependent positions.
     // ---------------------------------------------------------------------------
     {
       "id": "oh_surface",
@@ -13272,7 +13272,7 @@
 
     // ---------------------------------------------------------------------------
     // GAS-PHASE WATER
-    // Free H₂O(g) fundamentals (C2v) — RWGS byproduct before it condenses/adsorbs;
+    // Free H₂O(g) fundamentals (C2v): RWGS byproduct before it condenses/adsorbs;
     // see ADSORBED WATER below for the broadened, merged surface-phase bands.
     // ---------------------------------------------------------------------------
     {

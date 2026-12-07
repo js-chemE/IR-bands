@@ -65,7 +65,7 @@
   export let hoveredCat: string | null = null;
   export let hoveredTag: string | null = null;
   // Set by a parent that wants to jump straight to one band (e.g. clicking
-  // a band card on the Vibration Modes page) — `nonce` forces re-application
+  // a band card on the Vibration Modes page): `nonce` forces re-application
   // even if the same band is focused twice in a row, since plain reactivity
   // wouldn't notice an unchanged id.
   export let focusBand: { id: string; nonce: number } | null = null;
@@ -94,13 +94,13 @@
       : [];
 
   // The "active" band for partner highlighting: a frozen selection takes
-  // precedence over a live hover — same precedence the tooltip itself uses
-  // (see `shown` below) — so the glow/connectors stay put once you click,
+  // precedence over a live hover, same precedence the tooltip itself uses
+  // (see `shown` below), so the glow/connectors stay put once you click,
   // even after the mouse moves off the band.
   $: active = selected ?? hovered;
 
   // Resolve a band id to a hit, even if it's not currently drawn (hidden by
-  // a category/tag filter, or panned/zoomed out of view) — falls back to
+  // a category/tag filter, or panned/zoomed out of view): falls back to
   // chart.ts's allPositions so a connector can still reach it "as it would
   // be". Synthetic hits are zero-size and carry only what connectors need
   // (position + branchGroup); they're never glow-highlighted (see glowHits).
@@ -147,7 +147,7 @@
     return { x, y };
   }
 
-  // Branch partners resolve one-to-one and connect directly — there's no
+  // Branch partners resolve one-to-one and connect directly: there's no
   // "other side" to collapse to a center, since all siblings are mutually
   // each other's branch partner.
   $: directLinks = active
@@ -225,15 +225,15 @@
   }
   $: isotopologuePairs = active ? isotopologuePairsFor(active) : [];
 
-  // The active band's own group (its branch siblings, or just itself) — the
+  // The active band's own group (its branch siblings, or just itself): the
   // shared source anchor for every fermi/based_on connector, so hovering any
   // one sibling draws the exact same connectors.
   $: activeGroup = active ? groupHits(active) : [];
 
   // Legend hover (category/tag) takes priority; otherwise glow the active
-  // band plus any partners — full group membership for fermi/based_on
+  // band plus any partners: full group membership for fermi/based_on
   // links, not just the center point used to anchor the connector. Synthetic
-  // (currently-hidden) hits are filtered out here — only real, drawn bands
+  // (currently-hidden) hits are filtered out here: only real, drawn bands
   // get the glow treatment; hidden partners only anchor a connector.
   /* With a band selected and open in the sidebar, the pointer still has to
      say where it is: the hovered band glows too, on top of the selection's
@@ -276,14 +276,14 @@
 
   // Connector geometry differs by kind:
   //  - branch: a plain line straight through the vertical center of both
-  //    bars — branches of one transition are close enough that a flat line
+  //    bars, branches of one transition are close enough that a flat line
   //    through them is all the relationship needs.
   //  - fermi: a "staple" bridging up from each side's group-center to a
   //    height 80% of the way to mid-lane, clearing any other band sitting
-  //    between the partners — Fermi partners aren't guaranteed to be
+  //    between the partners, Fermi partners aren't guaranteed to be
   //    lane-adjacent the way branches are.
   //  - based_on: a shallow arc from the active band's group-center to each
-  //    parent group-center, bowing upward all the way to mid-lane (100%) —
+  //    parent group-center, bowing upward all the way to mid-lane (100%),
   //    distinct from fermi since it's a parent/child relationship, not a
   //    peer one. Parents only: hovering a fundamental does not show every
   //    combination built from it.
@@ -291,7 +291,7 @@
   //    the substituted band back to its natural-abundance parent. Child ->
   //    parent only, like based_on: hovering ν(C-H) doesn't fan out to every
   //    isotopologue someone happened to measure. Unlike the other two it
-  //    anchors band to band where the child names one branch — see
+  //    anchors band to band where the child names one branch: see
   //    isotopologuePairsFor.
   // Fermi, based_on and isotopologue share the same anchor (group center,
   // expanding any multi-branch side to its center) but not the same peak
@@ -375,7 +375,7 @@
   // Béziers sharing a start point, with the control point at the exact
   // horizontal midpoint and peak height proportional to span, the shorter
   // curve is provably never above the longer one in their overlapping
-  // range — they only ever touch at the shared origin.
+  // range, they only ever touch at the shared origin.
   $: scaledBasedOnConnectors = basedOnGroups.length === 0
     ? []
     : (() => {
@@ -421,7 +421,7 @@
     : undefined;
 
   // ---------------------------------------------------------------------------
-  // Chart build — returns svg + pixel hit rects
+  // Chart build, returns svg + pixel hit rects
   // ---------------------------------------------------------------------------
   let hitBands: PlotBandHit[] = [];
   let chartSvgHeight = 0;
@@ -453,7 +453,7 @@
     label: emLabel(r.region, name => textWidth(name) + 2 * EM_REGION_LOOK.labelPad <= r.px2 - r.px1),
   }));
 
-  // Sticky axis strip — mirrors the main chart's own x-axis so it stays
+  // Sticky axis strip: mirrors the main chart's own x-axis so it stays
   // visible while the (potentially much taller than the viewport) lane
   // stack scrolls underneath it. See buildAxisStrip's own docstring.
   let axisContainer: HTMLDivElement;
@@ -501,7 +501,7 @@
   });
 
   // External focus request (e.g. clicking a band card on the Vibration
-  // Modes page) — select that one band exactly as a real click would,
+  // Modes page): select that one band exactly as a real click would,
   // just without a PointerEvent to read tip coordinates from, and make
   // sure it's actually scrolled into view first.
   let appliedFocusNonce = -1;
@@ -520,8 +520,8 @@
       const x = (found.hit.px1 + found.hit.px2) / 2;
       const y = (found.hit.py1 + found.hit.py2) / 2;
       // Vertical scroll now happens inside .chart-scroll (so the sticky
-      // axis-strip/legend stay put — see ChartView.svelte), while horizontal
-      // scroll still happens on .main-area — two different ancestors now,
+      // axis-strip/legend stay put: see ChartView.svelte), while horizontal
+      // scroll still happens on .main-area: two different ancestors now,
       // scrolled independently.
       const vScrollParent = container.closest('.chart-scroll') as HTMLElement | null;
       const hScrollParent = container.closest('.main-area') as HTMLElement | null;
@@ -557,7 +557,7 @@
   // ---------------------------------------------------------------------------
   let hovered: PlotBandHit | null = null;
   let selected: PlotBandHit | null = null;
-  let selectedId: string | null = null;  // band.id — survives chart rebuilds
+  let selectedId: string | null = null;  // band.id: survives chart rebuilds
 
   let mouseX = 0;
   let mouseY = 0;
@@ -588,7 +588,7 @@
 
   // Per-reference expand/collapse, scoped to whichever band's tooltip is
   // currently shown (collapsed-by-default whenever a band cites more than
-  // one reference — see the references-section markup below). Keyed by
+  // one reference: see the references-section markup below). Keyed by
   // index rather than ref.key since one band can cite the same paper twice.
   let expandedRefs = new Set<number>();
   let expandedForBandId: string | null = null;
@@ -604,7 +604,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Linked vibration mini-cards — resolves each of the shown band's own
+  // Linked vibration mini-cards: resolves each of the shown band's own
   // vibration_modes ids to its full VibrationMode plus the matching animated
   // diagram geometry (mode.topology if the mode is topology-specific,
   // otherwise the molecule's first/only topology). Computed before the
@@ -616,7 +616,7 @@
 
   // Selected tooltip stays at click position; hover tooltip follows the mouse.
   const TIP_W = CHART_LAYOUT.tooltipWidth;
-  // .band-tooltip's CSS `width` is its content box only — its actual
+  // .band-tooltip's CSS `width` is its content box only, its actual
   // rendered (and translateX(-100%)-shifted) box is wider by its own
   // padding (8px 10px) + border (1px, except the 3px overridden top) on
   // left/right: 2×10 + 2×1 = 22px. Using bare TIP_W for the flip/placement
@@ -637,7 +637,7 @@
   $: _anchorX = mouseX;
   $: _anchorY = mouseY;
   // Reserve room for the vibrations panel too whenever one will actually be
-  // shown — otherwise the flip threshold only knows about the tooltip's own
+  // shown: otherwise the flip threshold only knows about the tooltip's own
   // width, and a panel attached further out can clip off the right edge of
   // the screen even though the tooltip itself still fit fine.
   $: roomNeeded = TIP_OUTER_W + (linkedModes.length ? VIB_GAP + VIB_OUTER_W : 0);
@@ -649,7 +649,7 @@
   $: vibX = flipLeft ? tipX - TIP_OUTER_W - VIB_GAP : tipX + TIP_OUTER_W + VIB_GAP;
   $: vibTransform = flipLeft ? 'translateX(-100%)' : 'none';
   // Leaves the panel free to grow until it would run off the bottom of the
-  // viewport, then scrolls internally instead — same idea as the tooltip's
+  // viewport, then scrolls internally instead: same idea as the tooltip's
   // own refs section, just sized against whatever room is actually left
   // below its (shared) top edge rather than a fixed pixel cap.
   $: vibPanelMaxH = Math.max(80, (typeof window !== 'undefined' ? window.innerHeight / zoomF : 800) - tipY - 10);
@@ -764,7 +764,7 @@
   function detectZone(svgX: number, svgY: number): Zone {
     const innerW = containerWidth - ML - MR;
     const inXBand = svgX >= ML && svgX <= ML + innerW;
-    // No 'axis' branch here — the chart's own axis is hidden (drawn instead
+    // No 'axis' branch here: the chart's own axis is hidden (drawn instead
     // by the always-visible buildAxisStrip()), so dragging-to-zoom now
     // starts from that separate strip; see onAxisPointerDown below.
     if (inXBand && svgY >= MT && svgY < chartSvgHeight - MB) {
@@ -895,7 +895,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Axis-strip interaction — the strip (.axis-strip below) is a separate,
+  // Axis-strip interaction: the strip (.axis-strip below) is a separate,
   // always-visible element rendered via buildAxisStrip(), but shares
   // container's ML/MR margins, so its horizontal pixel math reuses
   // container's own bounding rect. Pointer
@@ -1303,7 +1303,7 @@
 <style>
   .wrap { position: relative; width: 100%; }
 
-  /* Pinned x-axis — sticks to the bottom of the chart's scroll container
+  /* Pinned x-axis: sticks to the bottom of the chart's scroll container
      (ChartView.svelte's .chart-scroll) so it stays readable regardless of how
      far down the lane stack the user has scrolled; the lane stack scrolls
      underneath it. The main chart's own axis is disabled (see buildChart's
@@ -1403,7 +1403,7 @@
     border-color: var(--ink-025);
   }
 
-  /* ── Linked vibrations panel — a separate, narrow box attached to the
+  /* ── Linked vibrations panel: a separate, narrow box attached to the
      outer side of the band tooltip (top-aligned with it), one mini-card per
      linked mode stacked vertically when there's more than one. ── */
   .vib-panel {

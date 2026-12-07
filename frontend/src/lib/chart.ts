@@ -64,10 +64,10 @@ export function computeLaneMetrics(bands: Band[], enabledGroups: ReadonlySet<str
 
 // Sub-lane stagger is computed at build time in Python over
 // ALL bands in a lane (src/ir_bands/layout.py's assign_sub_lanes), so a band
-// hidden by a disabled group can still hold a sub-lane slot hostage — e.g.
+// hidden by a disabled group can still hold a sub-lane slot hostage: e.g.
 // two bands that visually look unrelated once a third, group-hidden one is
 // toggled off. Recomputing it here, over only the currently-enabled bands,
-// re-centers/re-compacts the stagger to match what's actually on screen —
+// re-centers/re-compacts the stagger to match what's actually on screen:
 // the exact same algorithm, just re-run client-side on a filtered set
 // instead of once over the full dataset.
 //
@@ -179,7 +179,7 @@ function computeSubLanes(bands: Band[], enabledGroups: ReadonlySet<string>): Map
   for (const laneBands of byLane.values()) {
     // Two-step sort: group first (so one group's units consistently claim
     // the same sub-lane priority before a second group sharing this lane is
-    // considered), then by wavenumber within that group — matches
+    // considered), then by wavenumber within that group, matches
     // layout.py's own assign_sub_lanes() ordering.
     const units = placementUnits(laneBands).sort((a, b) =>
       a.group !== b.group ? a.group.localeCompare(b.group) : a.min - b.min
@@ -194,7 +194,7 @@ function computeSubLanes(bands: Band[], enabledGroups: ReadonlySet<string>): Map
         }
       }
       // Units that don't fit any of the 3 sub-lanes (4-way+ overlap) are
-      // left unset — the caller falls back to 0, same as the dataclass
+      // left unset: the caller falls back to 0, same as the dataclass
       // default for a band layout.py itself couldn't place. A branch group
       // is skipped whole rather than split, since keeping its members
       // together is the point of treating it as a unit.
@@ -272,7 +272,7 @@ export function getLegendCategories(
 }
 
 // ---------------------------------------------------------------------------
-// Structured tooltip data — consumed by BandChart.svelte's HTML overlay
+// Structured tooltip data: consumed by BandChart.svelte's HTML overlay
 // ---------------------------------------------------------------------------
 
 export interface TipRef {
@@ -428,7 +428,7 @@ export function getBandTags(b: Band, spectroscopy: Spectroscopy | null = null): 
       if (!auto.includes(t)) auto.push(t);
     }
   }
-  // Mirrors derive.py's tag_isotopologues() — the child of an
+  // Mirrors derive.py's tag_isotopologues(): the child of an
   // isotopologue_of link, never its natural-abundance parent.
   if (b.isotopologue_of) auto.push('isotope');
   // auto-tags first, then explicit tags (deduped)
@@ -596,7 +596,7 @@ export function getLegendTags(
     // its own light and has no entry in the table.
     const style = tagStyle(key);
     const role = tagRole(key);
-    // The family chip stays the bare colour name now that each line has a
+    // The family chip is the bare colour name: each line has a
     // chip of its own sitting right after it.
     return {
       key, label: key, count, visibleCount: visible.get(key) ?? 0,
@@ -668,14 +668,14 @@ export interface TipData {
   description: string;
   refs: TipRef[];
   // Other bands to highlight/connect when this one is hovered or selected.
-  // General over connection kind — Fermi resonance, rotational branches, and
+  // General over connection kind: Fermi resonance, rotational branches, and
   // based_on (parent/child) links; a future kind just appends more entries.
   partners: TipPartner[];
-  // This band's own branch_group, if any — lets BandChart.svelte collapse a
+  // This band's own branch_group, if any: lets BandChart.svelte collapse a
   // whole group of branch siblings to one "center" anchor point when drawing
   // based_on arcs, rather than fanning out to every individual branch.
   branchGroup: string | null;
-  // VibrationMode ids this band documents (Band.vibration_modes, verbatim) —
+  // VibrationMode ids this band documents (Band.vibration_modes, verbatim):
   // lets BandChart.svelte look up and render each linked mode's own mini
   // animated diagram alongside the tooltip.
   vibrationModeIds: string[];
@@ -698,12 +698,12 @@ export interface ChartResult {
   svg: SVGElement;
   hitBands: PlotBandHit[];
   chartHeight: number;
-  // One lane's pixel height at the current zoom/lane-count — lets
+  // One lane's pixel height at the current zoom/lane-count: lets
   // BandChart.svelte size the based_on arc's bow relative to lane spacing.
   laneHeightPx: number;
   // Pixel center for every band whose group is enabled and has a lane, even
   // if the band itself is currently hidden by a category/tag filter or
-  // panned/zoomed out of the visible domain — lets connectors still reach
+  // panned/zoomed out of the visible domain: lets connectors still reach
   // a partner that isn't actually drawn right now.
   allPositions: Record<string, { px: number; py: number }>;
   // The electromagnetic regions the window runs through, left to right, for
@@ -855,7 +855,7 @@ function bandName(b: Band): string {
 }
 
 // ---------------------------------------------------------------------------
-// Chart builder — the only function BandChart.svelte calls
+// Chart builder: the only function BandChart.svelte calls
 // ---------------------------------------------------------------------------
 
 interface PlotBand {
@@ -1042,7 +1042,7 @@ function appendRegionBorders(
   svg.insertBefore(layer, svg.querySelector(':scope > g'));
 }
 
-// A small, mark-free plot containing only the x-axis — kept visually pinned
+// A small, mark-free plot containing only the x-axis: kept visually pinned
 // (via sticky CSS in BandChart.svelte) above the scrolling lane stack, since
 // the main chart's own axis sits at the bottom of a potentially very tall
 // SVG and would otherwise scroll out of view while inspecting earlier lanes.
@@ -1096,7 +1096,7 @@ export function buildChart(
   xDomainOverride?: [number, number],
   // Tag "isolate" (double-click): show ONLY bands carrying this one tag,
   // bypassing hiddenTags entirely. A real, separate filter rather than
-  // "hide every other tag" — unlike the category legend, a band can carry
+  // "hide every other tag": unlike the category legend, a band can carry
   // several tags at once, so "hide every tag except T" combined with the
   // hide-if-ANY-hidden-tag rule below would also hide T's own bands
   // whenever they carry a second tag too (in practice, often ALL of them).
@@ -1286,7 +1286,7 @@ export function buildChart(
     });
   }
 
-  // One label per lane — multiple groups are joined "A / B" each in its own color
+  // One label per lane: multiple groups are joined "A / B" each in its own color
   const laneGroupMap = new Map<number, string[]>();
   for (const b of bands) {
     if (!laneGroupMap.has(b.lane)) laneGroupMap.set(b.lane, []);
@@ -1375,7 +1375,7 @@ export function buildChart(
     x: {
       domain: xDomain,
       // Axis itself is drawn by the separate, always-visible buildAxisStrip()
-      // instead (pinned via sticky CSS in BandChart.svelte) — rendering it
+      // instead (pinned via sticky CSS in BandChart.svelte): rendering it
       // here too would just duplicate it once both are on screen at once.
       axis: null,
     },
@@ -1574,7 +1574,7 @@ export function buildChart(
 
   const laneHeightPx = innerH * (LANE_HEIGHT / yDataSpan);
 
-  // Unclamped, unconditional pixel position for every enabled-group band —
+  // Unclamped, unconditional pixel position for every enabled-group band:
   // deliberately not run through clampX/HIT_PAD, so a connector can reach a
   // partner that's currently hidden by a filter or panned out of view.
   const allPositions: Record<string, { px: number; py: number }> = {};

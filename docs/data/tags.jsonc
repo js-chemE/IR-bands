@@ -1,28 +1,28 @@
 // =============================================================================
-// Tag tooltips — short, human-readable descriptions of every tag used
+// Tag tooltips: short, human-readable descriptions of every tag used
 // elsewhere in this dataset (band-level tags, per-citation reference tags,
 // and vibration-mode tags in vibrations.jsonc).
 // -----------------------------------------------------------------------------
 // This file is JSONC (JSON with Comments). The build step strips // and /* */
 // comments before shipping clean JSON to the browser.
 //
-// IMPORTANT — keep this in sync: whenever a tag is introduced, renamed, or
+// IMPORTANT, keep this in sync: whenever a tag is introduced, renamed, or
 // retired anywhere in bands.jsonc/vibrations.jsonc, add/update/remove its
 // entry here in the same change. See CLAUDE.md.
 //
-// This file does not gate which tags are *allowed* — tags stay free-form,
+// This file does not gate which tags are *allowed*: tags stay free-form,
 // authored directly in bands.jsonc/vibrations.jsonc. This is purely a
 // lookup table for display: any tag without an entry here just renders
 // without a tooltip in the frontend (Object.lookup, not a fixed enum).
 //
 // Schema:
-//   tags        — object keyed by the exact tag string as it appears in the
+//   tags, object keyed by the exact tag string as it appears in the
 //                 data (e.g. "site-sensitive"). Each value is an object:
-//                   tip — one short sentence, shown as a tooltip wherever
+//                   tip, one short sentence, shown as a tooltip wherever
 //                         this tag renders as a chip (currently: the tag
 //                         selector in the band chart's legend; may extend
-//                         to other tag chips — ReferencesPage, vibration-
-//                         modes page — later without a schema change).
+//                         to other tag chips, ReferencesPage, vibration-
+//                         modes page, later without a schema change).
 // -----------------------------------------------------------------------------
 {
   "tags": {

@@ -5,7 +5,7 @@ Run from repo root:
 
 Outputs, all under docs/data/:
     bands.json, vibrations.json, tags.json, molecules3d.json
-    references.json         — parsed BibTeX as JSON
+    references.json: parsed BibTeX as JSON
     copies of the source files, offered as downloads on the site
 """
 from __future__ import annotations
@@ -86,7 +86,7 @@ TAGS_OUT = DOCS_DATA / "tags.json"
 def _band_to_dict(b) -> dict:
     d = asdict(b)
     d.pop("pair", None)       # internal lane-assignment field, not needed by frontend
-    d["wn_min"] = b.wn_min    # computed properties — convenient for frontend
+    d["wn_min"] = b.wn_min    # computed properties: convenient for frontend
     d["wn_max"] = b.wn_max
     return d                  # lane and sub_lane are kept (frontend uses them)
 

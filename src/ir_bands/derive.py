@@ -28,7 +28,7 @@ def tag_fermi_pairs(dataset: Dataset) -> list[str]:
     Must run after validate_dataset(), which guarantees any set fermi_partner
     resolves to a real band id, fermi_partner_group resolves to a real
     branch_group, and a band never sets both. One-sided links are left
-    untagged and reported as warnings — returned here rather than printed,
+    untagged and reported as warnings: returned here rather than printed,
     so the caller controls how build output looks.
     """
     branch_group_members: dict[str, list[str]] = {}
@@ -249,7 +249,7 @@ def tag_calculated_only(dataset: Dataset) -> None:
 
 def tag_isotopologues(dataset: Dataset) -> list[str]:
     """Auto-assign the substitution tag to every band that declares an
-    isotopologue_of link — and only to those.
+    isotopologue_of link, and only to those.
 
     The tag names the substitution ("deuterium", "carbon-13", "oxygen-18")
     rather than the fact of being one, so a deuteration experiment can be
@@ -264,8 +264,8 @@ def tag_isotopologues(dataset: Dataset) -> list[str]:
     "isotope-labeling" reference tag instead.
 
     Must run after validate_dataset(), which guarantees isotopologue_of
-    resolves and never chains. Always returns an empty warning list — there
-    is no reciprocity or group cardinality left to check by this point — but
+    resolves and never chains. Always returns an empty warning list, there
+    is no reciprocity or group cardinality left to check by this point, but
     keeps the same signature as the other two taggers so build.py can treat
     all three identically.
     """
@@ -548,17 +548,17 @@ def link_modes_to_bands(vib: Vibrations, dataset: Dataset) -> list[str]:
     Two kinds of link, combined:
       - direct: a band whose own vibration_modes list names this mode.
       - derived: a band with NO vibration_modes of its own, whose based_on
-        entries (band_id or branch_group) or isotopologue_of link resolve —
-        one level — to a band that directly links to this mode. This is how
+        entries (band_id or branch_group) or isotopologue_of link resolve,
+        one level, to a band that directly links to this mode. This is how
         an overtone/combination band, or an isotope-substituted twin,
         automatically shows up under its parent fundamental's mode without
         needing its own link. As a side effect, this function also
         back-fills that band's own Band.vibration_modes in place with the
-        resolved parent mode id(s) — so the band's *own* field reflects the
+        resolved parent mode id(s): so the band's *own* field reflects the
         inherited link too, not just the mode's computed `bands` list.
 
     category/atoms are always overwritten from the direct bands (erroring if
-    they disagree with each other) — both are real properties of the band
+    they disagree with each other): both are real properties of the band
     itself, so they can never legitimately differ from what a linked band
     says. subtype is only overwritten when every direct band links to ONLY
     this one mode; a band shared by more than one mode (a real degenerate
@@ -593,7 +593,7 @@ def link_modes_to_bands(vib: Vibrations, dataset: Dataset) -> list[str]:
                 parents.extend(branch_group_members.get(bo.branch_group, []))
         # An isotopologue is literally the same normal mode on a heavier
         # molecule, so it inherits its parent's vibration_modes the same way
-        # a combination inherits its fundamentals' — see Band.isotopologue_of.
+        # a combination inherits its fundamentals': see Band.isotopologue_of.
         if b.isotopologue_of is not None and b.isotopologue_of in band_ids:
             parents.append(dataset.band_by_id(b.isotopologue_of))
         return parents
@@ -613,8 +613,8 @@ def link_modes_to_bands(vib: Vibrations, dataset: Dataset) -> list[str]:
             # Inherit in place: a combination/overtone band never authors its
             # own vibration_modes (see Band.vibration_modes' docstring), but
             # the frontend's band-chart tooltip reads this field directly, so
-            # it needs the real, resolved list here rather than staying empty
-            # — sorted for a deterministic emitted order.
+            # it needs the real, resolved list here rather than staying empty:
+            # sorted for a deterministic emitted order.
             b.vibration_modes = sorted(parent_modes)
         for mid in parent_modes:
             if mid in derived_members:

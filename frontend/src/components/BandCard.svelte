@@ -399,9 +399,9 @@
     margin-top: 4px;
   }
 
-  /* Clickable ref box — toggles its own note/badges open or closed
+  /* Clickable ref box: toggles its own note/badges open or closed
      (2+ references only; a band with a single reference always shows it
-     fully, never collapsed — see isCollapsible in the markup above).
+     fully, never collapsed: see isCollapsible in the markup above).
      The jump-to-reference-page button below is a separate nested control
      (stopPropagation'd) so it doesn't also trigger this toggle. */
   .tip-ref-btn {

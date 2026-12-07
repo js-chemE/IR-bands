@@ -183,7 +183,7 @@ def _parse_mode(raw: dict) -> VibrationMode:
     ir_active = raw.get("ir_active")
     raman_active = raw.get("raman_active")
 
-    # Auto-tag the active case only — an "inactive" mode isn't itself a
+    # Auto-tag the active case only: an "inactive" mode isn't itself a
     # notable fact worth flagging as a tag, just the absence of one.
     tags = list(raw.get("tags", []))
     if ir_active is True and "ir-active" not in tags:
@@ -199,7 +199,7 @@ def _parse_mode(raw: dict) -> VibrationMode:
         raman_active=raman_active,
         tags=tags,
         reference=list(raw.get("reference", [])),
-        # Manual fallback only — see VibrationMode's docstring.
+        # Manual fallback only: see VibrationMode's docstring.
         # link_modes_to_bands() overwrites these once a band links here.
         category=raw.get("category"),
         subtype=raw.get("subtype"),
@@ -441,7 +441,7 @@ def load_species(path: str | Path) -> dict[str, Species]:
 def load_tags(path: str | Path) -> dict:
     """Load the tag-tooltip lookup table: {tag: {"tip": str}}.
 
-    Free-form by design (see tags.jsonc's own preamble) — this isn't
+    Free-form by design (see tags.jsonc's own preamble): this isn't
     validated against the tags actually used in bands.jsonc/vibrations.jsonc,
     just checked for basic shape so a typo'd entry fails loudly at build time
     rather than silently rendering no tooltip.

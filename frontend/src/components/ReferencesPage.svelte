@@ -117,7 +117,7 @@
     ].filter(Boolean) as string[];
   }
 
-  // A mode's own characteristic wavenumber — same convention as
+  // A mode's own characteristic wavenumber: same convention as
   // ModeList.svelte/ModeDetailPanel.svelte: a single value (with a "~"
   // prefix) or a range, independent of any band's own position.
   function modeWnLabel(m: VibrationMode): string | null {

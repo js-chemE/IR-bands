@@ -266,7 +266,7 @@ export const PHENOMENA: Phenomenon[] = [
       }
       // Both sides of such a pair usually point at each other, so one resonance
       // would otherwise be listed twice; the band set identifies it.
-      // The vibration alone: `short` no longer carries the branch letter.
+      // The vibration alone: `short` carries no branch letter.
       const vibration = (b: Band) => b.short || b.id;
       const listed = new Set<string>();
       for (const [key, members] of groups) {

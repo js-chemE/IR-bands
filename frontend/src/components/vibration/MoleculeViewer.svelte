@@ -9,11 +9,11 @@
   export let geometry: MoleculeGeometry;
   export let activeVectors: ModeVector[] | null = null;
   // Rendered width in px (height follows the viewBox's own 100:104 aspect
-  // ratio) — defaults to the page's full-size diagram; the band-chart
+  // ratio), defaults to the page's full-size diagram; the band-chart
   // tooltip's mini cards pass a smaller value to stay compact.
   export let size = 180;
 
-  // Bonds need their real endpoint positions recomputed every frame — a pure
+  // Bonds need their real endpoint positions recomputed every frame: a pure
   // CSS transform on a <line> can only translate/scale/rotate it as a rigid
   // whole, it can't make one end move differently from the other, so a bond
   // between two independently-moving atoms would stay parallel to its rest
@@ -58,11 +58,11 @@
   onDestroy(stop);
 
   // Reference: carbon's covalent radius (70pm) renders at 9px, so existing
-  // diagrams don't change scale — other elements size relative to that, by
+  // diagrams don't change scale, other elements size relative to that, by
   // their own real covalent radius (e.g. O at 60pm comes out a bit smaller).
   const PX_PER_PM = 9 / 70;
 
-  // x/y are the atom's real position — bonds always connect here, never to
+  // x/y are the atom's real position: bonds always connect here, never to
   // a separate "anchor" point, so a bond can never drift off an atom's
   // center regardless of which mode (in-plane or out-of-plane) is active.
   $: positions = geometry.atoms.map((atom, i) => {
@@ -71,7 +71,7 @@
     const restR = (atom.radiusOverride ?? radiusForElement(atom.element)) * PX_PER_PM;
     let x: number, y: number;
     if (v.rotateDeg) {
-      // Genuine rotation about `pivot` (defaulting to the origin) —
+      // Genuine rotation about `pivot` (defaulting to the origin):
       // preserves distance from the pivot exactly (bond length), unlike a
       // dx/dy translation.
       const px = v.pivot?.x ?? 0, py = v.pivot?.y ?? 0;
@@ -131,7 +131,7 @@
     >{p.element}</text>
   {/each}
   {#if geometry.surface && geometry.surface.buriedAtoms?.length}
-    <!-- Opaque slab covering everything below the surface line — drawn
+    <!-- Opaque slab covering everything below the surface line: drawn
          after the atoms/bonds above so it visually "buries" whichever
          atom(s) are meant to poke up out of the surface rather than float
          above it, simply cutting off their lower portion. Re-drawing the

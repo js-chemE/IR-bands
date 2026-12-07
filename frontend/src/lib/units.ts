@@ -176,7 +176,7 @@ export function axisLabel(axis: AxisProperty, unit: string, shiftZero: number | 
     : `${axis} shift / ${unit}`;
 }
 
-/** Inverse of wnToValue — converts a display value back to wavenumber (cm⁻¹). */
+/** Inverse of wnToValue: converts a display value back to wavenumber (cm⁻¹). */
 export function valueToWn(value: number, axis: AxisProperty, unit: string, shiftZero: number | null = null): number {
   if (shiftZero === null) return plainWn(value, axis, unit);
   // Must mirror wnToValue exactly, or zoom and pan drift: on the wavelength

@@ -6,7 +6,7 @@
   export let hiddenTags: ReadonlySet<string>;
   // Double-click "isolate": which one tag (if any) is the sole active
   // filter right now. Drives visibility on its own, independent of
-  // hiddenTags — see isolateTag in lib/state/chart.ts for why isolating a
+  // hiddenTags: see isolateTag in lib/state/chart.ts for why isolating a
   // multi-valued tag can't just be "hide every other tag".
   export let tagIsolate: string | null = null;
   // Tag -> short tooltip text, loaded from data/tags.jsonc. Optional: tags
@@ -31,12 +31,12 @@
   }>();
 
   // A native <button> fires click, click, THEN dblclick for one double-click
-  // gesture — so the single-click handler below would otherwise always run
+  // gesture: so the single-click handler below would otherwise always run
   // twice (toggling on, then off again) before the dblclick handler ever
   // sees it, and a *second* double-click on an already-isolated item would
   // have its first click already mutate state out from under the dblclick
-  // handler's own logic. Debouncing the single click — deferring it just
-  // long enough to cancel if a second click (dblclick) follows — makes
+  // handler's own logic. Debouncing the single click, deferring it just
+  // long enough to cancel if a second click (dblclick) follows, makes
   // single- and double-click mutually exclusive at the source, the way a
   // user actually intends them.
   const DBLCLICK_WINDOW_MS = 280;

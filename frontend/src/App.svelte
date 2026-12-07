@@ -294,7 +294,7 @@
       installTechniques(d.techniques);
       installTechniqueSpecs(d.techniques);
       $refs = (await rRes.json()) as RefMap;
-      // Vibrations/tag-tooltip content is supplementary — don't fail the
+      // Vibrations/tag-tooltip content is supplementary: don't fail the
       // whole app if either is missing (e.g. build.py predates the feature).
       $vibrations = vRes.ok ? ((await vRes.json()) as Vibrations) : { molecules: [] };
       $tagTips = tRes.ok ? ((await tRes.json()) as Record<string, { tip: string }>) : {};
@@ -346,7 +346,7 @@
     const band = $dataset?.bands.find(b => b.id === e.detail.id);
     if (!band) return;
     setColorDim('vibration');
-    // Make sure the band's own group is actually enabled — otherwise it
+    // Make sure the band's own group is actually enabled: otherwise it
     // would be selected but invisible if the user had toggled that group
     // off via the sidebar at some point.
     $enabledGroups = new Set($enabledGroups).add(band.group);
@@ -699,7 +699,7 @@
   }
   .header-affil :global(sup) { font-size: 9px; vertical-align: super; }
 
-  /* ── Hint banner (footer) — always visible as the last flex item ── */
+  /* ── Hint banner (footer): always visible as the last flex item ── */
   .hint-banner {
     flex: 0 0 auto;
     background: var(--notice-bg);

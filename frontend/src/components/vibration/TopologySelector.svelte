@@ -10,10 +10,10 @@
 
 <!-- Always rendered, even for a single-topology molecule (gas-phase CO2/CO
      just shows one "fluid" pill, formate just shows one "bidentate"
-     pill) — it's a small, factual label of what's being shown, not just a
+     pill): it's a small, factual label of what's being shown, not just a
      picker. Shows the long form (not the short abbreviation) since it now
-     picks between genuinely separate VibrationMode entries — which modes
-     are even listed, not just the animation — so it needs to read clearly
+     picks between genuinely separate VibrationMode entries, which modes
+     are even listed, not just the animation, so it needs to read clearly
      on its own, not just as a tooltip-backed abbreviation. -->
 <div class="topology-selector">
   {#each topologies as t (t.id)}
