@@ -146,7 +146,6 @@
               {#each linkedModes as lm (lm.mode.id)}
                 <VibrationMiniCard
                   mode={lm.mode}
-                  geometry={lm.geometry}
                   moleculeId={lm.moleculeId}
                   topologyId={lm.topologyId}
                   triggerNonce={playNonce}

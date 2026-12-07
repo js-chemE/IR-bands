@@ -6,7 +6,7 @@
 //
 // IMPORTANT, keep this preamble in sync: whenever a key below is added,
 // removed, renamed, or its meaning changes (in schema.py, loader.py, or this
-// file), update this comment block in the same change. See CLAUDE.md.
+// file), update this comment block in the same change. See DEVELOPMENT.md.
 //
 // Notation: every text field here is written with real Unicode characters,
 // CO₂, cm⁻¹, Cu²⁺, ¹³CO, κ²-HCOO*, νₐₛ(OCO), μ₂, and never with markup. No

@@ -225,6 +225,5 @@ frontend/test-results/
 frontend/playwright-report/
 frontend/*.png
 
-# Machine-local: Claude Code's per-machine permissions, throwaway analysis scripts
-.claude/settings.local.json
+# Throwaway analysis scripts
 .tmp-dm/

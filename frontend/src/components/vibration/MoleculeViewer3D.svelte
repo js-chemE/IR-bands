@@ -1,8 +1,7 @@
 <script lang="ts">
   // A real 3D molecule (lib/molecule3d.ts) vibrating along its CCCBDB normal
-  // mode. Same footprint, viewBox and timing as the hand-drawn
-  // MoleculeViewer; geometry and motion are computed, not authored, and
-  // atoms and bonds take phd_ui's look (see lib/molecule3d.ts).
+  // mode. Geometry and motion are computed, not authored, and atoms and
+  // bonds take phd_ui's look (see lib/molecule3d.ts).
   // With `interactive`, dragging turns the molecule and a double-click puts
   // it back to its default view.
   import { onDestroy } from 'svelte';
@@ -18,8 +17,9 @@
   export let size = 180;
   export let depthCue = 0.2;
   export let interactive = false;
+  /** Element symbols on the atoms. */
+  export let labels = true;
 
-  // Timing and amplitude as in MoleculeViewer.
   const PERIOD_MS = 1200;
   const AMPLITUDE = 6;            // viewBox units of travel for the most-moving atom
   // One scale for positions and balls, as in phd_ui; molecules that would not
@@ -130,12 +130,14 @@
         stroke={atomStyle(it.element).edge}
         stroke-width={ATOM_EDGE_WIDTH}
       />
-      <text
-        x={it.x} y={it.y}
-        class="atom-label"
-        style="font-size: {7 * (it.r / it.rRest)}px"
-        fill={atomStyle(it.element).text}
-      >{it.element}</text>
+      {#if labels}
+        <text
+          x={it.x} y={it.y}
+          class="atom-label"
+          style="font-size: {7 * (it.r / it.rRest)}px"
+          fill={atomStyle(it.element).text}
+        >{it.element}</text>
+      {/if}
     {/if}
   {/each}
 </svg>

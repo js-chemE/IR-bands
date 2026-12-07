@@ -480,7 +480,7 @@
     stroke-linejoin: round;
   }
 
-  /* The surface the molecule is adsorbed on, drawn as MoleculeViewer draws
+  /* The surface the molecule is adsorbed on, drawn as the vibration viewer draws
      it: one line for the top layer, dashed bonds down onto it. */
   .surface-line { stroke: var(--ink-050); stroke-width: 1.5; }
   .surface-bond { stroke: var(--ink-050); stroke-width: 1; stroke-dasharray: 2.5 2.5; }

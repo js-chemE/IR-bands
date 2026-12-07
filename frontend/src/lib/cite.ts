@@ -10,7 +10,7 @@
  * stays short; each entry collects every locator cited from it, and the
  * superscript's own locator goes in its tooltip.
  *
- * Text stays plain Unicode (see the notation rules in CLAUDE.md); the markers
+ * Text stays plain Unicode (see the notation rules in DEVELOPMENT.md); the markers
  * are the only syntax, and anything that is not a marker passes through.
  */
 

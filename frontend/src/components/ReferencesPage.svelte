@@ -609,7 +609,7 @@
 
   /* No heading is upper-cased: group names hold formulas too, and "Al₂O₃"
      upper-cased reads "AL₂O₃", as "Cu⁺" would read "CU⁺" and "Co" carbon
-     monoxide. Formula and symbol case is never touched (CLAUDE.md). */
+     monoxide. Formula and symbol case is never touched (DEVELOPMENT.md). */
 
   /* Composition, kind, elements: the detail under a heading that is not a
      citation and not a coloured group. */

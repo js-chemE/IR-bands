@@ -1,6 +1,6 @@
-# CLAUDE.md
+# Development notes
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+How this repository is built and why it is shaped the way it is: the commands, the architecture, the design system, the data model and the rules for adding bands.
 
 ## What this project is
 
@@ -1367,7 +1367,3 @@ Writing rules (the full version is on the style guide page):
   (max 150 words). Wavenumbers go in `wn`, the surface goes in `site`,
   conditions go in `note`.
 - `short` is a label, not a sentence: a few words, no full stop.
-
-## Commit attribution
-
-No `Co-Authored-By: Claude` trailer, `Claude-Session` link or "Generated with Claude Code" line in commit messages or pull request descriptions. Julius credits AI use in acknowledgements and READMEs, not in the GitHub contributor list.

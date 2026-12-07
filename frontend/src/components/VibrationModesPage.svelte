@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Band, RefMap, Vibrations, VibrationMode } from '../lib/types';
-  import { geometryFor, VIBRATIONAL_SYMMETRY, mullikenDegeneracy, vibrationalModeTotal } from '../lib/moleculeGeometry';
+  import { VIBRATIONAL_SYMMETRY, mullikenDegeneracy, vibrationalModeTotal } from '../lib/moleculeGeometry';
   import MoleculeSelector from './vibration/MoleculeSelector.svelte';
   import TopologySelector from './vibration/TopologySelector.svelte';
   import MoleculeView from './vibration/MoleculeView.svelte';
@@ -44,7 +44,6 @@
 
   $: molecule = orderedMolecules.find(m => m.id === selectedMoleculeId) ?? null;
   $: selectedTopology = molecule?.topologies.find(t => t.id === selectedTopologyId) ?? null;
-  $: geometry = molecule ? geometryFor(molecule.id, selectedTopologyId) : null;
 
   // A molecule's full modes[] may hold several topology-specific entries for
   // "the same" conceptual vibration (see VibrationMode.topology): keep only
@@ -68,7 +67,6 @@
 
   // Static at rest: only animate while a mode is actually hovered/focused.
   $: activeMode = previewModeId ? filteredModes.find(m => m.id === previewModeId) ?? null : null;
-  $: activeVectors = (geometry && activeMode) ? geometry.modes[activeMode.id] ?? null : null;
 
   // mode.bands is a flat, fully-resolved list of band ids: already computed
   // by derive.py from each band's own vibration_modes link (plus a based_on
@@ -246,7 +244,7 @@
       />
     {/if}
 
-    {#if molecule && geometry}
+    {#if molecule}
       <div class="content-row">
         <div class="main-col">
           <div class="viewer-row">
@@ -281,8 +279,6 @@
             <div class="viewer-inner">
               <div class="diagram-col">
                 <MoleculeView
-                  {geometry}
-                  {activeVectors}
                   moleculeId={molecule.id}
                   topologyId={selectedTopologyId}
                   modeId={activeMode?.id ?? null}

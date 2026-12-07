@@ -5,7 +5,7 @@
    * Formula lines are the one place in the project written in LaTeX rather
    * than Unicode: a radical has to span its argument and a fraction has to
    * stack, and neither survives as characters. Everything else, prose and
-   * the data files included, stays plain Unicode (see CLAUDE.md).
+   * the data files included, stays plain Unicode (see DEVELOPMENT.md).
    *
    * What is upright and what is slanted carries meaning, so the rule is
    * fixed (the Mathematical Notation card states it):

@@ -1,6 +1,6 @@
 # Design: IR-bands
 
-The locked system. This project already has a design system; every Hallmark run reads this file first and works inside it. Change it on purpose; the file is the rule.
+The locked system. This project already has a design system; any design work reads this file first and works inside it. Change it on purpose; the file is the rule.
 
 ## System
 - Genre: custom, the house system of this app. Not a landing page: a data atlas (band chart, Knowledge cards, guides).
@@ -17,10 +17,4 @@ The locked system. This project already has a design system; every Hallmark run 
 ## Writing
 - Headers in Title Case through `lib/titleCase.ts`; formula, symbol and unit case untouched (`CO₂`, `ν₁`, `kT`).
 - Axis labels `quantity / unit`, units in power notation, no em dashes.
-- Full rules: `CLAUDE.md`, section Design system.
-
-## Hallmark in this repo
-- Tokens stay in `tokens.ts`. No `tokens.css`, no second `:root` block, no parallel token file.
-- No Hallmark stamp or critique line in any CSS, no `.hallmark/` folder in the repository.
-- Existing pages change only as asked, in this system. `redesign` and `audit` only when Julius names them; an audit reports and changes nothing.
-- Where a Hallmark gate and this system disagree, this system wins; waive the gate on the record as "house system".
+- Full rules: `DEVELOPMENT.md`, section Design system.

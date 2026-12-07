@@ -2,14 +2,12 @@
   import { C } from '../../lib/tokens';
   import { onDestroy, createEventDispatcher } from 'svelte';
   import type { VibrationMode } from '../../lib/types';
-  import type { MoleculeGeometry } from '../../lib/moleculeGeometry';
   import { VIBRATION_PALETTE, ATOMS_PALETTE, TAG_STYLES } from '../../lib/colors';
   import MoleculeView from './MoleculeView.svelte';
 
   const dispatch = createEventDispatcher<{ navigate: void }>();
 
   export let mode: VibrationMode;
-  export let geometry: MoleculeGeometry | null;
   // Bumped by the parent every time a *new* hover or click should kick off
   // the 3-second auto-play below: a plain prop change, not an event, so
   // re-triggering on the exact same value still works (the parent always
@@ -38,8 +36,6 @@
     ? `${mode.herzberg_notation} (${mode.symmetry})`
     : mode.herzberg_notation || mode.symmetry || null;
 
-  $: vectors = geometry?.modes[mode.id] ?? null;
-
   // Auto-play: every fresh trigger from the parent plays for 3s, unless the
   // user is actively hovering the diagram themselves (see `hovered` below),
   // in which case it just keeps going instead of cutting off mid-hover.
@@ -58,8 +54,6 @@
     lastNonce = triggerNonce;
     playFor3s();
   }
-
-  $: activeVectors = (autoPlaying || hovered) && vectors ? vectors : null;
 
   onDestroy(() => { if (stopTimer) clearTimeout(stopTimer); });
 </script>
@@ -83,7 +77,7 @@
       <span class="mini-atoms" style="background:{ATOMS_PALETTE[mode.atoms] ?? GREY}">{mode.atoms}</span>
     {/if}
   </div>
-  {#if geometry}
+  {#if moleculeId && topologyId}
     <!-- svelte-ignore a11y-no-static-element-interactions -->
     <div
       class="mini-diagram"
@@ -92,8 +86,6 @@
       on:mouseleave={() => { hovered = false; }}
     >
       <MoleculeView
-        {geometry}
-        {activeVectors}
         {moleculeId}
         {topologyId}
         modeId={autoPlaying || hovered ? mode.id : null}

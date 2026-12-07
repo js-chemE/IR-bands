@@ -1792,11 +1792,13 @@
       <section class="section" id="drawing" data-sg-section="drawing">
         <h3>Drawing molecules &amp; atoms</h3>
         <p>
-          Molecules are drawn in three places, the Knowledge diagrams, the
-          Vibration Modes viewer and the mode panel, and they all read from one
-          source: <code>lib/moleculeGeometry.ts</code> for the atoms and their
-          displacement vectors, <code>lib/elementColors.ts</code> for the
-          colours and sizes. Nothing redraws a molecule by hand.
+          Molecules are drawn in three places. The Vibration Modes viewer and
+          the mode panel draw the computed 3D model in
+          <code>data/molecules3d.json</code> through <code>lib/molecule3d.ts</code>.
+          The Knowledge diagrams read <code>lib/moleculeGeometry.ts</code> for the
+          atoms and their displacement vectors, and
+          <code>lib/elementColors.ts</code> for the colours and sizes. Nothing
+          redraws a molecule by hand.
         </p>
 
         <h4>Colour and size</h4>

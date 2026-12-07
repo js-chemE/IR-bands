@@ -17,7 +17,6 @@
   const CONN_STROKE = C['ink-500'];
   const CONN_LABEL = C['ink-300'];
   const ISO_STROKE = ISOTOPE_STYLE.color;
-  import { geometryFor, type MoleculeGeometry } from '../lib/moleculeGeometry';
   import VibrationMiniCard from './vibration/VibrationMiniCard.svelte';
   import BandCard from './BandCard.svelte';
   import { linkedModesFor, type LinkedMode } from '../lib/vibrationLinks';
@@ -1286,7 +1285,6 @@
         {#each floatModes as lm (lm.mode.id)}
           <VibrationMiniCard
             mode={lm.mode}
-            geometry={lm.geometry}
             moleculeId={lm.moleculeId}
             topologyId={lm.topologyId}
             triggerNonce={playNonce}

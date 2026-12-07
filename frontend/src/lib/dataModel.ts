@@ -370,7 +370,7 @@ export const ENTITIES: EntitySpec[] = [
     blurb:
       'One binding geometry of a molecule: monodentate, bidentate, linear, bridged, and so on. Carries its own point group, because geometry changes it. Now does double duty as the vocabulary for band.topology.',
     fields: [
-      { name: 'id', type: 'string', req: 'req', note: 'Keys moleculeGeometry.ts alongside the molecule id, and referenced by band.topology.' },
+      { name: 'id', type: 'string', req: 'req', note: 'Keys the 3D model in molecules3d.json alongside the molecule id, and referenced by band.topology.' },
       { name: 'short / long', type: 'string', req: 'req', note: 'Selector pill and its tooltip.' },
       { name: 'point_group', type: 'string', req: 'opt', note: 'One of the two fields allowed literal <sub>/<sup> markup.' },
     ],

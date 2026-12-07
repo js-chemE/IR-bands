@@ -8,7 +8,7 @@
 //
 // IMPORTANT, keep this in sync: whenever a tag is introduced, renamed, or
 // retired anywhere in bands.jsonc/vibrations.jsonc, add/update/remove its
-// entry here in the same change. See CLAUDE.md.
+// entry here in the same change. See DEVELOPMENT.md.
 //
 // This file does not gate which tags are *allowed*: tags stay free-form,
 // authored directly in bands.jsonc/vibrations.jsonc. This is purely a

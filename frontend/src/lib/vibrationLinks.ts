@@ -1,6 +1,6 @@
 /**
  * A band's `vibration_modes` ids, resolved to the modes themselves and to the
- * geometry each one is drawn with.
+ * molecule and binding geometry each one is drawn in.
  *
  * It lives here rather than in the chart because two things now render those
  * diagrams: the tooltip the chart floats on hover, and the card the sidebar
@@ -8,11 +8,9 @@
  * asked in one place.
  */
 import type { Vibrations, VibrationMode } from './types';
-import { geometryFor, type MoleculeGeometry } from './moleculeGeometry';
 
 export interface LinkedMode {
   mode: VibrationMode;
-  geometry: MoleculeGeometry | null;
   moleculeId: string;
   topologyId: string;
 }
@@ -31,7 +29,6 @@ export function resolveMode(vibrations: Vibrations, modeId: string): LinkedMode 
     const topologyId = mode.topology ?? molecule.topologies[0]?.id ?? '';
     return {
       mode,
-      geometry: topologyId ? geometryFor(molecule.id, topologyId) : null,
       moleculeId: molecule.id,
       topologyId,
     };
