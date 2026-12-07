@@ -3,6 +3,7 @@
   // The same drawings the collapsed sidebar uses, so a reader who learns a
   // symbol here recognises it in the rail.
   import Icon from './Icon.svelte';
+  import TuDelftLogo from './TuDelftLogo.svelte';
 
   /** Live scope line: what the atlas currently covers, and how much of it. */
   export let bandCount = 0;
@@ -109,9 +110,17 @@
     way, CO on metals and on cations, the support hydroxyls, and the water. Both
     infrared and Raman, gas-phase and adsorbed.
   </p>
+
+  <div class="affiliation"><TuDelftLogo height={64} /></div>
 </main>
 
 <style>
+  /* Bottom left, where the brand guide prefers the logo. */
+  .affiliation {
+    align-self: flex-start;
+    margin-top: 28px;
+  }
+
   .home {
     min-height: 100%;
     display: flex;

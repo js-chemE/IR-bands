@@ -1,4 +1,5 @@
 <script lang="ts">
+  import TuDelftLogo from './TuDelftLogo.svelte';
   import { createEventDispatcher } from 'svelte';
 
   const dispatch = createEventDispatcher<{ navigate: { page: string } }>();
@@ -27,6 +28,7 @@
 
   <section class="section">
     <h2>Authors &amp; Affiliation</h2>
+    <div class="affil-logo"><TuDelftLogo height={79} /></div>
     <div class="info-grid">
       <div class="info-row">
         <span class="info-label">Responsible</span>
@@ -235,6 +237,9 @@
   }
 
   /* ── Info grid ── */
+  /* Pulled left by the logo file's own white space, so the mark lines up with the text. */
+  .affil-logo { margin: -8px 0 4px -20px; }
+
   .info-grid {
     display: flex;
     flex-direction: column;
