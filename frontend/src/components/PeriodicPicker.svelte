@@ -21,6 +21,8 @@
   export let present: ReadonlySet<string> = new Set();
   export let isOn: (el: string) => boolean = () => false;
   export let isPinned: (el: string) => boolean = () => false;
+  // Both are called in the markup, not in a `$:` statement: the host's state is read
+  // inside them, and only the markup re-runs when that state changes.
   export let compact = false;
 
   const dispatch = createEventDispatcher<{ toggle: { els: string[] }; only: { els: string[] } }>();
@@ -57,9 +59,6 @@
     if (pending) { clearTimeout(pending); pending = null; }
     dispatch('only', { els });
   }
-  // Re-read whenever the host passes new answers (its isOn changes with its state).
-  $: onMap = new Map(cells.map(c => [c.el, isOn(c.el)]));
-  $: pinMap = new Map(cells.map(c => [c.el, isPinned(c.el)]));
 </script>
 
 <div class="pse" class:compact role="group" aria-label="Periodic table"
@@ -79,7 +78,7 @@
   {#each cells as c (c.el)}
     {#if present.has(c.el)}
       <button class="cell" style="grid-row: {c.row}; grid-column: {c.col}"
-        class:on={onMap.get(c.el)} class:pinned={pinMap.get(c.el)} class:lit={lit(c.el, hoverPeriod, hoverGroup)}
+        class:on={isOn(c.el)} class:pinned={isPinned(c.el)} class:lit={lit(c.el, hoverPeriod, hoverGroup)}
         title={c.name}
         on:mouseenter={() => { hoverPeriod = null; hoverGroup = null; }}
         on:click={() => click([c.el])} on:dblclick={() => dbl([c.el])}>{c.el}</button>
