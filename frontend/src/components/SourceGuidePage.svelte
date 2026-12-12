@@ -92,7 +92,7 @@
 </script>
 
 <main class="content" bind:this={root}>
-  <h1 class="page-title">Source guide</h1>
+  <h1 class="page-title">Source Guide</h1>
   <p class="lede">
     How a paper becomes an entry in this atlas: what to take out of it, which field each fact
     belongs in, and what to check when the same paper is read again later. It is a working

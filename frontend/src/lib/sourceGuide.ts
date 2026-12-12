@@ -55,9 +55,9 @@ export const GUIDE: GuideSection[] = [
      ======================================================================= */
   {
     id: 'what',
-    label: '1 · What is recorded',
+    label: '1 · What Is Recorded',
     part: true,
-    title: '1 · What is recorded',
+    title: '1 · What Is Recorded',
     lead: [
       'This atlas is a map of what the literature says an infrared band is. It is not a table of ' +
       'measurements and not a review: it keeps every source’s own statement, including the ones that ' +
@@ -66,8 +66,8 @@ export const GUIDE: GuideSection[] = [
   },
   {
     id: 'claim',
-    label: 'One paper, one claim',
-    title: 'One paper, one claim',
+    label: 'One Paper, One Claim',
+    title: 'One Paper, One Claim',
     lead: [
       'A band here is a mode, not a number. The numbers belong to the papers, and the papers disagree, ' +
       'so every source that reports a band gets its own row on it: the position it reports, the surface ' +
@@ -104,8 +104,8 @@ export const GUIDE: GuideSection[] = [
   },
   {
     id: 'before',
-    label: 'Before adding anything',
-    title: 'Before adding anything, find what is already there',
+    label: 'Before Adding Anything',
+    title: 'Before Adding Anything, Find What Is Already There',
     lead: [
       'Search the atlas by species and mode, never by wavenumber. Two unrelated modes land on the same ' +
       'number all the time, and one mode moves by tens of cm⁻¹ between surfaces, so the number is the ' +
@@ -132,8 +132,8 @@ export const GUIDE: GuideSection[] = [
 
   {
     id: 'si',
-    label: 'Read the supporting information',
-    title: 'Read the supporting information',
+    label: 'Read the Supporting Information',
+    title: 'Read the Supporting Information',
     lead: [
       'The SI is not an appendix to skim once the interesting part is done. In an operando ' +
       'paper it carries three things the main text almost never has: which sample each figure ' +
@@ -189,9 +189,9 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
      ======================================================================= */
   {
     id: 'reading',
-    label: '2 · Reading one claim',
+    label: '2 · Reading One Claim',
     part: true,
-    title: '2 · Reading one claim out of the paper',
+    title: '2 · Reading One Claim Out of the Paper',
     lead: [
       'A claim is one object in `band.references[]`. Five fields, and each of them has exactly one kind ' +
       'of content. Most mistakes in this dataset are a fact written into the wrong one.',
@@ -199,8 +199,8 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
   },
   {
     id: 'number',
-    label: 'The number',
-    title: 'The number',
+    label: 'The Number',
+    title: 'The Number',
     lead: [
       '`wn` is the position this source reports, as printed. It is not the band’s position: the band ' +
       'carries a window, and the claim carries the paper’s point inside it.',
@@ -234,8 +234,8 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
   },
   {
     id: 'species',
-    label: 'The species',
-    title: 'The species, and whether there was a solid at all',
+    label: 'The Species',
+    title: 'The Species, and Whether There Was a Solid at All',
     lead: [
       'Three fields say what was in the beam, and they answer three different questions. `band.species` ' +
       'is what the molecule is (a key in species.jsonc). `band.phase` is what the band is wherever it ' +
@@ -268,8 +268,8 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
   },
   {
     id: 'surface',
-    label: 'Material or site',
-    title: 'Where it was measured, and where the paper put it',
+    label: 'Material or Site',
+    title: 'Where It Was Measured, and Where the Paper Put It',
     lead: [
       '`measured_on` takes one or more keys from `data/surfaces.jsonc`, and every entry there carries a ' +
       '`level`: a **material** is any piece of solid, one compound (TiO₂, γ-Al₂O₃, sapphire) or a whole ' +
@@ -373,8 +373,8 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
   },
   {
     id: 'new-surface',
-    label: 'Adding a surface',
-    title: 'Adding a surface entry',
+    label: 'Adding a Surface',
+    title: 'Adding a Surface Entry',
     lead: [
       'A new key is cheap and a wrong key is expensive, so add one whenever the paper names something ' +
       'the table does not have.',
@@ -430,7 +430,7 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
   {
     id: 'technique',
     label: 'Technique',
-    title: 'How it was measured',
+    title: 'How It Was Measured',
     lead: [
       'One value per claim, from a closed list, and `build.py` derives the tag chip from it. The field ' +
       'is the sampling geometry, not the instrument: nearly every measurement here is an interferometer ' +
@@ -512,8 +512,8 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
   },
   {
     id: 'conditions',
-    label: 'Conditions and the note',
-    title: 'Conditions, and the rest of the note',
+    label: 'Conditions and the Note',
+    title: 'Conditions, and the Rest of the Note',
     lead: [
       'The note is everything true of this paper and this claim alone, at most 150 words. It is prose ' +
       'on purpose: conditions are not comparable enough between papers to be worth a schema yet, and a ' +
@@ -564,8 +564,8 @@ GaZrOₓ           0 wt% Cu, 48 wt% Ga, 25 wt% Zr`,
   },
   {
     id: 'naming',
-    label: 'Naming a band',
-    title: 'Naming a band',
+    label: 'Naming a Band',
+    title: 'Naming a Band',
     lead: [
       'A source may name one mode in four ways: by what it does (νₛ(CH₃)), by an index into a list ' +
       'of normal modes (ν₂, or q₁₁ in a computational paper), by an irreducible representation ' +
@@ -679,8 +679,8 @@ short             δₛ(CH₃) umbrella MeOH`,
   },
   {
     id: 'judgement',
-    label: 'Intensity, width, confidence',
-    title: 'Intensity, width, confidence',
+    label: 'Intensity, Width, Confidence',
+    title: 'Intensity, Width, Confidence',
     lead: [
       'These three are the reader’s shortcut to how much weight a band carries, so they have to come ' +
       'from the paper rather than from an impression of the figure.',
@@ -749,9 +749,9 @@ short             δₛ(CH₃) umbrella MeOH`,
      ======================================================================= */
   {
     id: 'again',
-    label: '3 · Going over it again',
+    label: '3 · Going Over It Again',
     part: true,
-    title: '3 · Going over a paper again',
+    title: '3 · Going Over a Paper Again',
     lead: [
       'A second pass is not a sign the first was careless. The first pass is done against an incomplete ' +
       'atlas: keys, bands and conventions arrive later, and a row that was as specific as the data ' +
@@ -760,8 +760,8 @@ short             δₛ(CH₃) umbrella MeOH`,
   },
   {
     id: 'second-pass',
-    label: 'What to look for',
-    title: 'What to look for the second time',
+    label: 'What to Look For',
+    title: 'What to Look for the Second Time',
     lead: [
       'Open the References page grouped by Reference, read the paper’s own table of claims beside ' +
       'it, and work down this list. Most of it is upgrading, not correcting.',
@@ -790,8 +790,8 @@ short             δₛ(CH₃) umbrella MeOH`,
   },
   {
     id: 'checklist',
-    label: 'Before the build',
-    title: 'Before you run the build',
+    label: 'Before the Build',
+    title: 'Before You Run the Build',
     lead: [
       'Then run `python build.py`, and read the warnings, not only the errors. Errors are broken ' +
       'references; warnings are the things nobody will notice for a year.',

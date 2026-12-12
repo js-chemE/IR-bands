@@ -15,7 +15,7 @@ The locked system. This project already has a design system; any design work rea
 - Exceptions that stay where they are: group colours in `data/bands.jsonc`, element (CPK) colours in `lib/elementColors.ts`, copied from phd_ui.
 
 ## Logo
-- One logo: TU Delft, as the affiliation mark on Home (bottom left) and on the Impressum. No partner logos on the site.
+- One logo: TU Delft, as the affiliation mark on the Impressum only (not on Home). No partner logos on the site.
 - `frontend/src/assets/tudelft-logo.svg` is the official standard variant, used unmodified through `TuDelftLogo.svelte`: no recolouring, cropping, rotating, and never the flame alone. Black or white variants only where the standard one cannot be used.
 - The file's canvas includes the required white space (20 % of the logo's width on each side); keep other elements outside it.
 

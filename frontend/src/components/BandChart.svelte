@@ -1054,7 +1054,7 @@
 </script>
 
 <svelte:window on:keydown={onWindowKey} />
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="wrap">
   <!-- The electromagnetic regions, named. Its bottom edge is the top line of
        the plot; the dashed borders carry on down through the chart below. -->
@@ -1129,7 +1129,7 @@
             <line x1={shadePx[i]} x2={shadePx[i]} y1="0" y2={chartSvgHeight}
               stroke={C['brand-accent']} stroke-width="1.5" stroke-dasharray="6 4" />
             {#if rangePx && !previewPx}
-              <!-- svelte-ignore a11y-no-static-element-interactions -->
+              <!-- svelte-ignore a11y_no_static_element_interactions -->
               <rect class="range-handle" x={shadePx[i] - 6} y={chartSvgHeight / 2 - 22} width="12" height="44" rx="4"
                 fill={C['surface']} stroke={C['brand-accent']} stroke-width="1.5"
                 on:pointerdown={e => onHandleDown(i === 0 ? 0 : 1, e)}

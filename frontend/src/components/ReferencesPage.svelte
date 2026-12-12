@@ -246,10 +246,10 @@
 
           {#each bucket.entries as e (rowId(section.key, bucket.key, e))}
             {@const id = rowId(section.key, bucket.key, e)}
-            <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
             {@const rowHidden = isHidden(e)}
             {@const claimOff = e.ref.id != null && (filter?.claims.has(e.ref.id) ?? false)}
             {@const bandOff = hiddenBands.has(e.band.id)}
+            <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
             <div class="band-row" class:row-hidden={rowHidden && offMode === 'faint'} on:click={() => toggleOpen(id)} aria-expanded={open.has(id)}>
               <div class="band-row-line">
                 <span class="band-name" class:inactive={inactiveTag && e.band.tags.includes(inactiveTag)}
@@ -301,7 +301,7 @@
               {#if open.has(id)}
                 <div class="band-expand">
                   {#if e.band.description}
-                    <div class="expand-desc">{@html e.band.description}</div>
+                    <div class="expand-desc">{e.band.description}</div>
                   {/if}
                   {#if e.ref.wn != null}
                     <div class="expand-note">range: {e.band.wn_min}–{e.band.wn_max} cm⁻¹</div>
@@ -319,7 +319,7 @@
             <div class="group-label mode-group-label">{mm.molecule.label}: vibration modes</div>
             {#each mm.modes as mode (mode.id)}
               {@const id = `${section.key}-${bucket.key}-${mode.id}`}
-              <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+              <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
               <div class="band-row" on:click={() => toggleOpen(id)} aria-expanded={open.has(id)}>
                 <div class="band-row-line">
                   <span class="band-name">{mode.label}</span>
@@ -367,7 +367,7 @@
             <div class="group-label mode-group-label">{mm.molecule.label}: vibration modes</div>
             {#each mm.modes as mode (mode.id)}
               {@const id = `${section.key}-${mode.id}`}
-              <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+              <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
               <div class="band-row" on:click={() => toggleOpen(id)} aria-expanded={open.has(id)}>
                 <div class="band-row-line">
                   <span class="band-name">{mode.label}</span>

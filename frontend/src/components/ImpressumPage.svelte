@@ -9,11 +9,11 @@
   <h1 class="page-title">Impressum</h1>
 
   <section class="section">
-    <h2>About this Atlas</h2>
+    <h2>About This Atlas</h2>
     <p>
-      The Spectral Band Atlas is an interactive reference for IR absorption bands
+      The Spectral Band Atlas is an interactive reference for the IR and Raman bands
       observed in CO₂ hydrogenation catalysis. It compiles and cross-references
-      published band claims from peer-reviewed literature, covering gas-phase
+      published band claims from the literature, covering gas-phase
       molecules (CO₂, CO, CH₄, H₂O&hellip;), surface intermediates (formates,
       carbonates, methoxy groups&hellip;), support hydroxyl groups, and adsorbates on
       metal and oxide surfaces.
@@ -48,7 +48,7 @@
       </div>
       <div class="info-row">
         <span class="info-label">Address</span>
-        <span>Van der Maasweg 9, 2629 HT Delft, The Netherlands</span>
+        <span>Van der Maasweg 9, 2629 HZ Delft, The Netherlands</span>
       </div>
       <div class="info-row">
         <span class="info-label">Contact</span>
@@ -58,7 +58,7 @@
   </section>
 
   <section class="section">
-    <h2>Style guide</h2>
+    <h2>Style Guide</h2>
     <p>
       How the atlas is put together: type scale, colour tokens, colormaps, page
       layout, and the rules for what goes into a band entry and how long it may be.
@@ -76,7 +76,7 @@
   </section>
 
   <section class="section">
-    <h2>Source guide</h2>
+    <h2>Source Guide</h2>
     <p>
       How a paper becomes an entry: what to take out of it, which field each fact belongs
       in, how the surface it was measured on is recorded at the right level, how isotope

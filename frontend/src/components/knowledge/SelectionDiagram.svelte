@@ -419,7 +419,7 @@
       <text class="lbl" x={X(wn)} y={F.raBase + 16} text-anchor="middle">{wn}</text>
     {/each}
     <text class="lbl faint" x={F.x0} y={F.raBase + 32}>← higher energy</text>
-    <text class="lbl faint" x={F.x1} y={F.raBase + 32} text-anchor="end">wavenumber (cm⁻¹)</text>
+    <text class="lbl faint" x={F.x1} y={F.raBase + 32} text-anchor="end">wavenumber / cm⁻¹</text>
   </g>
 
   <!-- ── Opened: every mode frozen at +Q and −Q ── -->

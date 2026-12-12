@@ -195,7 +195,7 @@ class Vibration:
     # and they blur into a tail.
     j: Optional[int] = None
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.category not in VALID_CATEGORIES:
             raise ValueError(f"vibration.category={self.category!r} not in {VALID_CATEGORIES}")
         if self.subtype is not None and self.subtype not in VALID_SUBTYPES:
@@ -240,7 +240,7 @@ class BasedOn:
     multiplier: int = 1
     label: Optional[str] = None  # only used when band_id and branch_group are both None
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.band_id is not None and self.branch_group is not None:
             raise ValueError("based_on entry cannot set both band_id and branch_group")
         if self.band_id is None and self.branch_group is None and not self.label:
@@ -303,7 +303,7 @@ class Surface:
     # composite named alone has not. False for a site.
     compound: bool = field(default=False, init=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.level not in VALID_SURFACE_LEVELS:
             raise ValueError(
                 f"surface {self.key}: level={self.level!r} not in {VALID_SURFACE_LEVELS}"
@@ -400,7 +400,7 @@ class Reference:
     # in it. None for a claim naming no surface.
     placement: Optional[str] = field(default=None, init=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.technique is not None and VALID_TECHNIQUES and self.technique not in VALID_TECHNIQUES:
             raise ValueError(
                 f"reference {self.key}: technique={self.technique!r} not in {VALID_TECHNIQUES}"
@@ -506,7 +506,7 @@ class VibrationMode:
     wn_end: Optional[float] = None
     bands: list[str] = field(default_factory=list, init=False)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.category is not None and self.category not in VALID_CATEGORIES:
             raise ValueError(f"mode {self.id}: category={self.category!r} not in {VALID_CATEGORIES}")
         if self.subtype is not None and self.subtype not in VALID_SUBTYPES:
@@ -581,7 +581,7 @@ class Molecule:
     topologies: list[Topology] = field(default_factory=list)
     modes: list[VibrationMode] = field(default_factory=list)
 
-    def __post_init__(self):
+    def __post_init__(self) -> None:
         if self.shape not in VALID_SHAPES:
             raise ValueError(f"molecule {self.id}: shape={self.shape!r} not in {VALID_SHAPES}")
         if not self.topologies:
@@ -696,14 +696,17 @@ class Band:
 
     @property
     def wn_min(self) -> int:
+        """Lower edge of the band's window in cm⁻¹."""
         return min(self.wn_start, self.wn_end)
 
     @property
     def wn_max(self) -> int:
+        """Upper edge of the band's window in cm⁻¹."""
         return max(self.wn_start, self.wn_end)
 
     @property
     def wn_center(self) -> float:
+        """Middle of the band's window in cm⁻¹."""
         return (self.wn_start + self.wn_end) / 2
 
     def label_for(self, species: "dict[str, Species] | None" = None) -> str:
@@ -711,6 +714,16 @@ class Band:
 
         `species` is the lookup from species.jsonc: Band.species is a key now,
         so the readable name has to be resolved rather than printed directly.
+
+        Parameters
+        ----------
+        species : 'dict[str, Species] | None'
+            The species table, by key. None leaves the key as the name.
+
+        Returns
+        -------
+        str
+            The label shown for the band.
         """
         if self.short:
             return self.short
@@ -726,7 +739,18 @@ class Band:
         return self.vibration.category == "combination"
 
     def region_for(self, regions: "dict[str, Region]") -> "Optional[Region]":
-        """Return the Region whose wn range contains this band's center, or None."""
+        """Return the Region whose wn range contains this band's center, or None.
+
+        Parameters
+        ----------
+        regions : 'dict[str, Region]'
+            The spectral regions, by key.
+
+        Returns
+        -------
+        Region or None
+            The region, or None when no region contains the centre.
+        """
         for r in regions.values():
             if r.wn_min <= self.wn_center <= r.wn_max:
                 return r
@@ -792,15 +816,28 @@ class Dataset:
     species: dict[str, Species] = field(default_factory=dict)
 
     def species_label(self, key: str) -> str:
-        """Readable name for a species key, falling back to the key itself."""
+        """Readable name for a species key, falling back to the key itself.
+
+        Parameters
+        ----------
+        key : str
+            A species key.
+
+        Returns
+        -------
+        str
+            The readable name.
+        """
         sp = self.species.get(key)
         return sp.label if sp else key
 
     def band_by_id(self, band_id: str) -> Band:
+        """Return the band with this id; KeyError if there is none."""
         for b in self.bands:
             if b.id == band_id:
                 return b
         raise KeyError(f"No band with id={band_id!r}")
 
     def n_lanes(self) -> int:
+        """Number of lanes the bands occupy."""
         return max((b.lane for b in self.bands), default=0) + 1

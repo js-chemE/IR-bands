@@ -157,7 +157,7 @@
 
 <div class="modes-page">
   <div class="wip-badge">Work in progress</div>
-  <h1>Normal modes</h1>
+  <h1>Normal Modes</h1>
   <p class="intro">
     Pick a molecule, then hover or focus a mode below to see how its atoms move.
   </p>
@@ -168,7 +168,7 @@
     </button>
     {#if notationOpen}
       <div class="notation-list">
-        <div class="notation-header">The localized notation</div>
+        <div class="notation-header">The localised notation</div>
 
         <div class="notation-subheader">ν, stretch: bond length changes</div>
         <hr class="notation-thin-divider" />
@@ -201,17 +201,17 @@
         </div>
       </div>
       <p class="notation-note">
-        Two notation families coexist in the literature: this localized,
+        Two notation families coexist in the literature: this localised,
         group-frequency form above, and normal-mode numbering (ν₁, ν₂, ν₃…)
         more common for small, highly symmetric gas molecules. This page
-        always uses the localized form, even for gas-phase CO₂, for
+        always uses the localised form, even for gas-phase CO₂, for
         consistency with the rest of the dataset. Many papers also just call
         every non-stretching mode δ without distinguishing ρ/ω/τ/γ; we try
         to keep them separate where the data supports it.
       </p>
       <p class="notation-note">
         Where a mode's Herzberg index (ν₁, ν₂, ν₃…) is shown alongside its
-        localized label, this page always assigns it by the standard
+        localised label, this page always assigns it by the standard
         convention: normal modes of a given molecule are numbered
         consecutively, by <em>decreasing</em> frequency within each symmetry
         species, starting from the totally symmetric species and moving to

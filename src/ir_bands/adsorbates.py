@@ -34,29 +34,40 @@ Linear amounts are in units of the viewer's amplitude (1 = full travel).
 from __future__ import annotations
 
 import math
+from collections.abc import Callable, Collection
+from typing import Any
+
+# A point or a direction: three floats (x, y, z).
+Vec = list[float]
+# Bond lengths and angles of one topology, as written in data/molecules3d.jsonc.
+Params = dict[str, Any]
+# What a geometry builder returns: the atoms (element, xyz in Å) and the
+# surface anchors (index of the bound atom, xyz of the surface atom in Å).
+Geometry = tuple[list[tuple[str, Vec]], list[tuple[int, Vec]]]
 
 # ---------------------------------------------------------------------------
 # vectors (lists of 3 floats)
 # ---------------------------------------------------------------------------
 
 
-def _add(a, b): return [a[i] + b[i] for i in range(3)]
-def _sub(a, b): return [a[i] - b[i] for i in range(3)]
-def _mul(a, s): return [x * s for x in a]
-def _dot(a, b): return sum(a[i] * b[i] for i in range(3))
-def _norm(a): return math.sqrt(_dot(a, a))
-def _cross(a, b):
+def _add(a: Vec, b: Vec) -> Vec: return [a[i] + b[i] for i in range(3)]
+def _sub(a: Vec, b: Vec) -> Vec: return [a[i] - b[i] for i in range(3)]
+def _mul(a: Vec, s: float) -> Vec: return [x * s for x in a]
+def _dot(a: Vec, b: Vec) -> float: return sum(a[i] * b[i] for i in range(3))
+def _norm(a: Vec) -> float: return math.sqrt(_dot(a, a))
+def _cross(a: Vec, b: Vec) -> Vec:
     return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
 
-def _unit(a):
+def _unit(a: Vec) -> Vec:
+    """Return `a` scaled to length 1."""
     n = _norm(a)
     if n < 1e-12:
         raise ValueError("zero-length vector")
     return _mul(a, 1 / n)
 
 
-def _polar(length, angle_from_up_deg, azimuth_deg=0.0):
+def _polar(length: float, angle_from_up_deg: float, azimuth_deg: float = 0.0) -> Vec:
     """Vector of `length` tilted `angle_from_up_deg` from +y toward +x, then
     turned `azimuth_deg` about y (positive toward -z, i.e. away)."""
     t, f = math.radians(angle_from_up_deg), math.radians(azimuth_deg)
@@ -69,19 +80,22 @@ def _polar(length, angle_from_up_deg, azimuth_deg=0.0):
 # ---------------------------------------------------------------------------
 
 
-def _co_linear(g):
+def _co_linear(g: Params) -> Geometry:
+    """CO standing on one surface atom, bound through C. Atoms: C, O."""
     c = [0, g["M-C"], 0]
     return [("C", c), ("O", _add(c, [0, g["C-O"], 0]))], [(0, [0, 0, 0])]
 
 
-def _co_bridged(g):
+def _co_bridged(g: Params) -> Geometry:
+    """CO bridging two surface atoms. Atoms: C, O."""
     half = g["M-M"] / 2
     h = math.sqrt(g["M-C"] ** 2 - half ** 2)
     c = [0, h, 0]
     return [("C", c), ("O", _add(c, [0, g["C-O"], 0]))], [(0, [-half, 0, 0]), (0, [half, 0, 0])]
 
 
-def _co_hollow(g):
+def _co_hollow(g: Params) -> Geometry:
+    """CO in a threefold hollow, above the centre of three surface atoms. Atoms: C, O."""
     r = g["M-M"] / math.sqrt(3)   # centre of a triangle of side M-M to its corners
     h = math.sqrt(g["M-C"] ** 2 - r ** 2)
     c = [0, h, 0]
@@ -89,7 +103,8 @@ def _co_hollow(g):
     return [("C", c), ("O", _add(c, [0, g["C-O"], 0]))], [(0, p) for p in corners]
 
 
-def _co_geminal(g):
+def _co_geminal(g: Params) -> Geometry:
+    """Two CO on one metal atom. Atoms: M, then C, O for each carbonyl."""
     m = [0, 0, 0]
     half = g["C-M-C"] / 2
     atoms = [("M", m)]
@@ -100,12 +115,13 @@ def _co_geminal(g):
     return atoms, []
 
 
-def _co_isocarbonyl(g):
+def _co_isocarbonyl(g: Params) -> Geometry:
+    """CO standing on one surface atom, bound through O. Atoms: O, C."""
     o = [0, g["M-O"], 0]
     return [("O", o), ("C", _add(o, [0, g["C-O"], 0]))], [(0, [0, 0, 0])]
 
 
-def _bidentate_xco2(g, top):
+def _bidentate_xco2(g: Params, top: str) -> Geometry:
     """Formate / carbonate / bicarbonate bridging two surface atoms through
     two O. Atoms: C, O(left), O(right), then `top` above C."""
     half = math.radians(g["O-C-O"] / 2)
@@ -118,7 +134,7 @@ def _bidentate_xco2(g, top):
     return atoms, [(1, [-a, 0, 0]), (2, [a, 0, 0])]
 
 
-def _monodentate_xco2(g, left, right):
+def _monodentate_xco2(g: Params, left: str, right: str) -> Geometry:
     """Formate / carbonate / bicarbonate bound through one O. Atoms: C,
     O(bound), `left`, `right`. The C sits off the vertical by the M-O-C
     angle, toward +x; `left` points away from the surface, `right` out to
@@ -135,7 +151,7 @@ def _monodentate_xco2(g, left, right):
     return atoms, [(1, [0, 0, 0])]
 
 
-def _add_oh(built, o_index, g):
+def _add_oh(built: Geometry, o_index: int, g: Params) -> Geometry:
     """H on atom `o_index`, in the molecular plane, C-O-H angle from the
     config, on the side away from the surface (+x where the O-H could go
     either way, as on a vertical C-OH)."""
@@ -150,7 +166,7 @@ def _add_oh(built, o_index, g):
     return atoms + [("H", _add(o, _mul(d, g["O-H"])))], anchors
 
 
-def _methoxy(g):
+def _methoxy(g: Params) -> Geometry:
     """CH3O on a hollow (three anchors) or atop (one) site. Atoms: C, O,
     H, H, H. The C-O axis tilts by `tilt` toward +x; `azimuth` turns the
     methyl about it (0 puts one H straight behind C in the front view)."""
@@ -177,7 +193,8 @@ def _methoxy(g):
     return [("C", c), ("O", o)] + hs, anchors
 
 
-BUILDERS = {
+# One builder per adsorbate kind named in data/molecules3d.jsonc.
+BUILDERS: dict[str, Callable[[Params], Geometry]] = {
     "co_linear": _co_linear,
     "co_bridged": _co_bridged,
     "co_hollow": _co_hollow,
@@ -193,7 +210,22 @@ BUILDERS = {
 }
 
 
-def build_geometry(kind, g):
+def build_geometry(kind: str, g: Params) -> Geometry:
+    """Build the rest geometry of one adsorbate.
+
+    Parameters
+    ----------
+    kind : str
+        Adsorbate kind, a key of `BUILDERS` (for example ``"co_linear"``).
+    g : Params
+        Bond lengths in Å and angles in degrees for that kind.
+
+    Returns
+    -------
+    Geometry
+        The atoms as (element, xyz in Å) and the surface anchors as
+        (index of the bound atom, xyz of the surface atom in Å).
+    """
     return BUILDERS[kind](g)
 
 
@@ -202,13 +234,37 @@ def build_geometry(kind, g):
 # ---------------------------------------------------------------------------
 
 
-def _in_plane_across(u):
+def _in_plane_across(u: Vec) -> Vec:
+    """Unit vector across the bond direction `u`, in the plane of the drawing."""
     w = _cross([0, 0, 1], u)
     return _unit(w) if _norm(w) > 1e-6 else [1, 0, 0]
 
 
-def resolve_mode(ops, xyz, anchors):
-    """Per-atom displacement vectors (amplitude units) and rotations (pm)."""
+def resolve_mode(
+    ops: list[dict[str, Any] | None],
+    xyz: list[Vec],
+    anchors: list[tuple[int, Vec]],
+) -> tuple[list[Vec], list[dict[str, Any] | None] | None]:
+    """Turn the written mode operations into per-atom motion.
+
+    Parameters
+    ----------
+    ops : list of dict or None
+        One mode operation per atom, in the forms listed in the module
+        docstring. None leaves the atom still.
+    xyz : list of Vec
+        Rest positions of the atoms in pm.
+    anchors : list of (int, Vec)
+        Surface anchors as (index of the bound atom, position in pm).
+
+    Returns
+    -------
+    disp : list of Vec
+        One displacement vector per atom, in units of the viewer's amplitude.
+    rots : list of dict or None, or None
+        One rotation (pivot in pm, axis, angle in degrees) per atom where an
+        atom turns, or None where no atom of the mode does.
+    """
     disp, rots = [], []
     for i, op in enumerate(ops):
         d, r = [0.0, 0.0, 0.0], None
@@ -248,7 +304,41 @@ def resolve_mode(ops, xyz, anchors):
     return disp, (rots if any(rots) else None)
 
 
-def build_adsorbate(mol_id, topo_id, cfg, vib_modes, surface_gap=1.0):
+def build_adsorbate(
+    mol_id: str,
+    topo_id: str,
+    cfg: dict[str, Any],
+    vib_modes: Collection[str],
+    surface_gap: float = 1.0,
+) -> dict[str, Any]:
+    """Build one adsorbed topology for the 3D viewer: atoms, bonds and modes.
+
+    Parameters
+    ----------
+    mol_id : str
+        Molecule id, as in data/vibrations.jsonc. Used in error messages.
+    topo_id : str
+        Topology id of that molecule. Used in error messages.
+    cfg : dict
+        The topology's entry in data/molecules3d.jsonc: adsorbate kind,
+        geometry, bonds, modes and view.
+    vib_modes : collection of str
+        Mode ids that data/vibrations.jsonc lists for this topology.
+    surface_gap : float, default 1.0
+        Fraction of its real height at which the bound atom is drawn.
+
+    Returns
+    -------
+    dict
+        The entry written to molecules3d.json: atoms (pm), bonds, modes,
+        surface anchors with the view, and a source string.
+
+    Raises
+    ------
+    ValueError
+        If a mode is not in vibrations.jsonc, or lists a different number
+        of entries than the topology has atoms.
+    """
     atoms, anchors = build_geometry(cfg["adsorbate"], cfg["geometry"])
     xyz = [_mul(p, 100.0) for _, p in atoms]                 # Å -> pm
     anchors = [(a, _mul(p, 100.0)) for a, p in anchors]

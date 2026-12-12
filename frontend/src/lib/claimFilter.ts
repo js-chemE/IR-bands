@@ -80,7 +80,7 @@ export function techniqueWithRefinements(key: string): string[] {
    and the calculations after them. */
 export const TECHNIQUE_FAMILIES: { key: string; label: string; title: string; members: readonly string[] }[] = [
   { key: 'infrared', label: 'IR', title: 'Absorption of infrared light by vibrations that change the dipole moment.', members: IR_TECHNIQUES },
-  { key: 'raman', label: 'Raman', title: 'Inelastic scattering of laser light by vibrations that change the polarizability.', members: RAMAN_TECHNIQUES },
+  { key: 'raman', label: 'Raman', title: 'Inelastic scattering of laser light by vibrations that change the polarisability.', members: RAMAN_TECHNIQUES },
 ];
 
 /* ── Phase vocabulary ──────────────────────────────────────────────────── */

@@ -122,7 +122,7 @@
     {#each options as o, i (o.value)}
       <!-- Picked on mousedown, before the field loses focus; the keyboard
            path is the field's own handler above. -->
-      <!-- svelte-ignore a11y-click-events-have-key-events -->
+      <!-- svelte-ignore a11y_click_events_have_key_events -->
       <li
         role="option"
         aria-selected={o.value === value}

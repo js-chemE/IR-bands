@@ -29,6 +29,13 @@ def assign_lanes(bands: list[Band], lanes: list[list[str]]) -> None:
 
     validate_dataset() has already checked that every group sits in exactly
     one lane, so a missing group here would be a bug rather than bad data.
+
+    Parameters
+    ----------
+    bands : list[Band]
+        The bands to place. Changed in place.
+    lanes : list[list[str]]
+        The authored lane table: one list of group keys per lane.
     """
     lane_of_group = {
         group_key: index for index, lane in enumerate(lanes) for group_key in lane
@@ -116,6 +123,18 @@ def assign_sub_lanes(bands: list[Band], gap: int = 0) -> set[str]:
     placed (more units overlap at one wavenumber than there are slots). A
     branch group that does not fit is skipped whole rather than split, since
     keeping its members together is the point of treating it as a unit.
+
+    Parameters
+    ----------
+    bands : list[Band]
+        The bands to place. Changed in place.
+    gap : int
+        Smallest distance in cm⁻¹ kept between two bands in the same slot.
+
+    Returns
+    -------
+    set of str
+        Ids of the bands that found no free slot.
     """
     skipped: set[str] = set()
     by_lane: dict[int, list[Band]] = defaultdict(list)

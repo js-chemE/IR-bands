@@ -740,7 +740,7 @@ The reason is that the same string is rendered two ways: the chart tooltip is
 plain text and runs fields through `htmlToUnicode()` (in
 `frontend/src/lib/notation.ts`), which converts sub/sup tags and **strips
 everything else**, while `ReferencesPage.svelte` and `ModeDetailPanel.svelte`
-render the same fields with `{@html}`. Markup therefore reads differently in
+print the same fields as plain text, tags and all. Markup therefore reads differently in
 two places; Unicode survives both.
 
 **The exception in the data**: `topologies[].point_group` and

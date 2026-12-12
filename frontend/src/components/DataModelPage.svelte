@@ -16,24 +16,24 @@
    * whichever view is showing.
    */
   export const STRUCTURE_SECTIONS: DmSection[] = [
-    { id: 'model',      label: '1 · The model', part: true },
+    { id: 'model',      label: '1 · The Model', part: true },
     { id: 'terms',      label: 'Terms' },
-    { id: 'map',        label: 'Entity map' },
+    { id: 'map',        label: 'Entity Map' },
     { id: 'entities',   label: 'Entities' },
     { id: 'relations',  label: 'Relations' },
-    { id: 'selflinks',  label: 'Band-to-band links' },
-    { id: 'state',      label: '2 · State of the model', part: true },
-    { id: 'checks',     label: 'What nothing checks yet' },
-    { id: 'open',       label: 'What is still open' },
+    { id: 'selflinks',  label: 'Band-to-Band Links' },
+    { id: 'state',      label: '2 · State of the Model', part: true },
+    { id: 'checks',     label: 'What Nothing Checks Yet' },
+    { id: 'open',       label: 'What Is Still Open' },
   ];
 
   export const CONTENTS_SECTIONS: DmSection[] = [
-    { id: 'modes',      label: 'Normal modes' },
+    { id: 'modes',      label: 'Normal Modes' },
     { id: 'species',    label: 'Species' },
     { id: 'surfaces',   label: 'Surfaces' },
     { id: 'technique',  label: 'Technique' },
-    { id: 'tags',       label: 'Tags and their roles' },
-    { id: 'sources',    label: 'References and authors' },
+    { id: 'tags',       label: 'Tags and Their Roles' },
+    { id: 'sources',    label: 'References and Authors' },
   ];
 
   export function sectionsFor(view: DmView): DmSection[] {
@@ -446,7 +446,7 @@
 
   <!-- ══════════ Part 1 ══════════ -->
 {#if view === 'structure'}
-  <h2 class="part" id="model" data-dm-section="model">1 &middot; The model</h2>
+  <h2 class="part" id="model" data-dm-section="model">1 &middot; The Model</h2>
 
   <!-- The words the atlas leans on, side by side, because the ones that sound
        alike (species, specimen) answer different questions. Two columns: what
@@ -455,7 +455,7 @@
     <h3>Terms</h3>
     <div class="terms">
       <div class="terms-col">
-        <h4 class="terms-head">What vibrates: the band</h4>
+        <h4 class="terms-head">What Vibrates: The Band</h4>
         <dl>
           <dt>Band</dt><dd>One transition of one thing that vibrates, with its window on the axis. What the chart draws.</dd>
           <dt>Species</dt><dd>The chemical identity of what vibrates: CO₂, formate, a surface hydroxyl. Every band names one.</dd>
@@ -464,7 +464,7 @@
         </dl>
       </div>
       <div class="terms-col">
-        <h4 class="terms-head">What it was seen on: the claim</h4>
+        <h4 class="terms-head">What It Was Seen On: The Claim</h4>
         <dl>
           <dt>Claim</dt><dd>One paper’s statement about one band: its number, the surface, the technique, the state. The evidence; the chart’s filters grey claims, not bands.</dd>
           <dt>Specimen</dt><dd>The solid that was investigated: a catalyst, an electrode, a zeolite, a model. Not the gas around it. A free molecule has none.</dd>
@@ -482,7 +482,7 @@
   </section>
 
   <section class="section" id="map" data-dm-section="map">
-    <h3>Entity map</h3>
+    <h3>Entity Map</h3>
 
     <div class="map-frame">
       <svg viewBox="0 0 1110 580" class="map" role="img" aria-label="Entity relationship map">
@@ -676,7 +676,7 @@
   </section>
 
   <section class="section" id="selflinks" data-dm-section="selflinks">
-    <h3>Band-to-band links</h3>
+    <h3>Band-to-Band Links</h3>
     <div class="spread">
       <div class="spread-text">
         <p>
@@ -706,10 +706,10 @@
   </section>
 
   <!-- ══════════ Part 2 ══════════ -->
-  <h2 class="part" id="state" data-dm-section="state">2 &middot; State of the model</h2>
+  <h2 class="part" id="state" data-dm-section="state">2 &middot; State of the Model</h2>
 
   <section class="section" id="checks" data-dm-section="checks">
-    <h3>What nothing checks yet</h3>
+    <h3>What Nothing Checks Yet</h3>
     <p class="section-lead">
       Computed live from the shipped JSON. The build already fails on an unresolved
       species, surface or topology key; these are the things it reports or ignores
@@ -742,7 +742,7 @@
   </section>
 
   <section class="section" id="open" data-dm-section="open">
-    <h3>What is still open</h3>
+    <h3>What Is Still Open</h3>
     <div class="spread">
       <div class="spread-text">
         <p>
@@ -782,7 +782,7 @@
   </section>
 {:else}
   <section class="section" id="modes" data-dm-section="modes">
-    <h3>Normal modes</h3>
+    <h3>Normal Modes</h3>
     <p class="section-lead">
       The molecules in <code>data/vibrations.jsonc</code>, their binding geometries and
       their normal modes, with the bands each mode is linked to. This is the same view
@@ -1052,7 +1052,7 @@
   </section>
 
   <section class="section" id="tags" data-dm-section="tags">
-    <h3>Tags and their roles</h3>
+    <h3>Tags and Their Roles</h3>
     <div class="spread">
       <div class="spread-text">
         <p>
@@ -1110,7 +1110,7 @@
   </section>
 
   <section class="section" id="sources" data-dm-section="sources">
-    <h3>References and authors</h3>
+    <h3>References and Authors</h3>
     <div class="spread">
       <div class="spread-text">
         <p>

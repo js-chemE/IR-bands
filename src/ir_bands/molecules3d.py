@@ -28,6 +28,7 @@ import math
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
@@ -48,6 +49,15 @@ BOND_TOLERANCE = 1.25
 MASS = {"H": 1.008, "C": 12.011, "N": 14.007, "O": 15.999, "F": 18.998,
         "Cl": 35.45, "Br": 79.904, "I": 126.90}
 
+# A point or a direction: three floats (x, y, z).
+Vec = list[float]
+# A 3x3 rotation or frame matrix, as three rows.
+Matrix = list[list[float]]
+# One vibration mode as data/vibrations.jsonc writes it, by mode id.
+VibModes = dict[str, dict[str, Any]]
+# Rows of the table printed after the build, one per mode.
+Report = list[tuple[Any, ...]]
+
 CCCBDB_SOURCE = "NIST CCCBDB (SRD 101), B3LYP/aug-cc-pVTZ, retrieved 2026-10-20"
 
 
@@ -55,33 +65,33 @@ CCCBDB_SOURCE = "NIST CCCBDB (SRD 101), B3LYP/aug-cc-pVTZ, retrieved 2026-10-20"
 # Small vector helpers
 # ---------------------------------------------------------------------------
 
-def _sub(a, b): return [a[i] - b[i] for i in range(3)]
-def _dot(a, b): return sum(a[i] * b[i] for i in range(3))
-def _norm(a): return math.sqrt(_dot(a, a))
-def _scale(a, s): return [x * s for x in a]
-def _cross(a, b):
+def _sub(a: Vec, b: Vec) -> Vec: return [a[i] - b[i] for i in range(3)]
+def _dot(a: Vec, b: Vec) -> float: return sum(a[i] * b[i] for i in range(3))
+def _norm(a: Vec) -> float: return math.sqrt(_dot(a, a))
+def _scale(a: Vec, s: float) -> Vec: return [x * s for x in a]
+def _cross(a: Vec, b: Vec) -> Vec:
     return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
-def _unit(a):
+def _unit(a: Vec) -> Vec:
     n = _norm(a)
     if n < 1e-9:
         raise ValueError(f"zero-length direction {a}")
     return _scale(a, 1 / n)
-def _matvec(m, v): return [_dot(row, v) for row in m]
-def _matmul(a, b):
+def _matvec(m: Matrix, v: Vec) -> Vec: return [_dot(row, v) for row in m]
+def _matmul(a: Matrix, b: Matrix) -> Matrix:
     return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
 
 
-def _rot_rotate(deg):  # in the screen plane, counter-clockwise
+def _rot_rotate(deg: float) -> Matrix:  # in the screen plane, counter-clockwise
     c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
     return [[c, -s, 0], [s, c, 0], [0, 0, 1]]
 
 
-def _rot_turn(deg):  # about the vertical; positive brings the right side forward
+def _rot_turn(deg: float) -> Matrix:  # about the vertical; positive brings the right side forward
     c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
     return [[c, 0, -s], [0, 1, 0], [s, 0, c]]
 
 
-def _rot_tip(deg):  # about the horizontal; positive brings the top forward
+def _rot_tip(deg: float) -> Matrix:  # about the horizontal; positive brings the top forward
     c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
     return [[1, 0, 0], [0, c, -s], [0, s, c]]
 
@@ -95,6 +105,18 @@ _SUB = str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789")
 
 
 def plain_symmetry(s: str) -> str:
+    """Strip a symmetry label to plain ASCII, so the two sources can be compared.
+
+    Parameters
+    ----------
+    s : str
+        The label as written in either source.
+
+    Returns
+    -------
+    str
+        The label without tags, subscript characters, primes or charges.
+    """
     s = re.sub(r"</?sub>|</?sup>", "", s or "")
     s = s.translate(_SUB).replace("′", "'").replace("″", '"').replace("⁺", "").replace("+", "")
     return s.replace(" ", "")
@@ -104,16 +126,32 @@ def plain_symmetry(s: str) -> str:
 # Building one molecule
 # ---------------------------------------------------------------------------
 
-def _direction(spec, atoms_A, centroid):
+def _direction(spec: str | list[float], atoms_A: list[Vec], centroid: Vec) -> Vec:
+    """A frame direction: written out, or `atom:N` for centroid to atom N (1-based)."""
     if isinstance(spec, str) and spec.startswith("atom:"):
         idx = int(spec.split(":")[1])
         return _sub(atoms_A[idx - 1], centroid)
     return [float(x) for x in spec]
 
 
-def frame_matrix(cfg, atoms_A, centroid):
+def frame_matrix(cfg: dict[str, Any], atoms_A: list[Vec], centroid: Vec) -> Matrix:
     """Rows are the screen axes (right, up, toward) in CCCBDB coordinates,
-    followed by the configured view rotations."""
+    followed by the configured view rotations.
+
+    Parameters
+    ----------
+    cfg : dict[str, Any]
+        The molecule's entry in data/molecules3d.jsonc.
+    atoms_A : list[Vec]
+        Atom positions in Å, in CCCBDB coordinates.
+    centroid : Vec
+        Centroid of the atoms in Å.
+
+    Returns
+    -------
+    Matrix
+        Three rows: right, up and toward the viewer.
+    """
     frame = cfg.get("frame", {"up": [0, 1, 0], "toward": [0, 0, 1]})
     up = _unit(_direction(frame["up"], atoms_A, centroid))
     toward = _direction(frame["toward"], atoms_A, centroid)
@@ -127,14 +165,35 @@ def frame_matrix(cfg, atoms_A, centroid):
     return m
 
 
-def _centre_outline(xyz):
+def _centre_outline(xyz: list[Vec]) -> list[Vec]:
     """Shift so the middle of the drawn outline (x, y extent of the rest
     geometry in this view) sits at the origin. Depth stays centroid-based."""
     shift = [(max(p[k] for p in xyz) + min(p[k] for p in xyz)) / 2 for k in (0, 1)]
     return [[p[0] - shift[0], p[1] - shift[1], p[2]] for p in xyz]
 
 
-def perceive_bonds(elements, xyz_pm, orders):
+def perceive_bonds(
+    elements: list[str],
+    xyz_pm: list[Vec],
+    orders: dict[tuple[int, int], int],
+) -> list[list[int]]:
+    """Find the bonds from the distances between atoms.
+
+    Parameters
+    ----------
+    elements : list of str
+        Element symbol of each atom.
+    xyz_pm : list of Vec
+        Position of each atom in pm.
+    orders : dict
+        Bond order for the atom pairs (i, j), i < j, that are not single.
+
+    Returns
+    -------
+    list of [i, j, order]
+        Every pair closer than the sum of its covalent radii times
+        `BOND_TOLERANCE`.
+    """
     bonds = []
     n = len(elements)
     for i in range(n):
@@ -145,7 +204,31 @@ def perceive_bonds(elements, xyz_pm, orders):
     return bonds
 
 
-def build_cccbdb(mol_id, cfg, vib_modes, report):
+def build_cccbdb(mol_id: str, cfg: dict[str, Any], vib_modes: VibModes, report: Report) -> dict[str, Any]:
+    """Build a gas-phase molecule from its CCCBDB geometry and normal modes.
+
+    Parameters
+    ----------
+    mol_id : str
+        Molecule id, as in data/vibrations.jsonc.
+    cfg : dict
+        The molecule's entry in data/molecules3d.jsonc.
+    vib_modes : VibModes
+        The modes data/vibrations.jsonc lists for it, by mode id.
+    report : Report
+        Table of mapped modes. One row per mode is appended.
+
+    Returns
+    -------
+    dict
+        The entry written to molecules3d.json: atoms (pm), bonds, modes, source.
+
+    Raises
+    ------
+    ValueError
+        If a mode is unknown, its symmetry disagrees with CCCBDB, or the
+        number of displacement vectors does not match the atoms.
+    """
     raw = json.loads((RAW_DIR / f"{cfg['cccbdb']}.json").read_text(encoding="utf-8"))
     elements = [ELEMENT_BY_Z[a["Z"]] for a in raw["atoms"]]
     atoms_A = [[float(a["x"]), float(a["y"]), float(a["z"])] for a in raw["atoms"]]
@@ -198,7 +281,38 @@ def build_cccbdb(mol_id, cfg, vib_modes, report):
     }
 
 
-def build_diatomic(mol_id, cfg, vib_modes, diatomics, report):
+def build_diatomic(
+    mol_id: str,
+    cfg: dict[str, Any],
+    vib_modes: VibModes,
+    diatomics: dict[str, dict[str, Any]],
+    report: Report,
+) -> dict[str, Any]:
+    """Build a diatomic from its bond length; the stretch follows from the masses.
+
+    Parameters
+    ----------
+    mol_id : str
+        Molecule id, as in data/vibrations.jsonc.
+    cfg : dict
+        The molecule's entry in data/molecules3d.jsonc.
+    vib_modes : VibModes
+        The modes data/vibrations.jsonc lists for it, by mode id.
+    diatomics : dict
+        Experimental bond lengths (r_e in Å) by formula.
+    report : Report
+        Table of mapped modes. One row per mode is appended.
+
+    Returns
+    -------
+    dict
+        The entry written to molecules3d.json: atoms (pm), bonds, modes, source.
+
+    Raises
+    ------
+    ValueError
+        If a mode is not in vibrations.jsonc.
+    """
     formula = cfg["diatomic"]
     r_pm = diatomics[formula]["r_e"] * 100.0
     a, b = cfg["elements"]
@@ -228,7 +342,18 @@ def build_diatomic(mol_id, cfg, vib_modes, diatomics, report):
     }
 
 
-def build() -> dict:
+def build() -> tuple[dict[str, Any], Report, list[str]]:
+    """Build every molecule and topology named in data/molecules3d.jsonc.
+
+    Returns
+    -------
+    payload : dict
+        The content of molecules3d.json.
+    report : Report
+        One row per mapped mode, for the table printed by `main`.
+    missing : list of str
+        Modes in vibrations.jsonc that have no 3D motion yet.
+    """
     config = load_jsonc(CONFIG)
     vib = load_jsonc(VIBRATIONS)
     diatomics = {d["formula"]: d for d in
@@ -260,12 +385,25 @@ def build() -> dict:
     }, report, missing
 
 
-def main() -> int:
+def main(out: Path = OUT) -> int:
+    """Write molecules3d.json and print the table of mapped modes.
+
+    Parameters
+    ----------
+    out : Path, default OUT
+        Where the JSON file is written.
+
+    Returns
+    -------
+    int
+        Exit code, 0 on success.
+    """
     payload, report, missing = build()
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
                    encoding="utf-8")
-    print(f"✓ Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size:,} bytes)")
+    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+    print(f"✓ Wrote {shown} ({out.stat().st_size:,} bytes)")
     print(f"  {'mode':34s} {'ν':4s} {'sym':4s} {'idx':>3s} {'calc':>6s} {'listed':>6s}")
     for mol, mode, herz, sym, idx, calc, listed in report:
         flag = ""

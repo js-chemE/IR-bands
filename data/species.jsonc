@@ -88,7 +88,7 @@
     "carbonic_acid": {
       "label": "Carbonic acid",
       "formula": "H₂CO₃",
-      "note": "Carbonic acid held on a hydroxylated silica surface. Free H₂CO₃ is famously unstable, but multiple hydrogen bonds to surface silanols stabilise it enough to be seen: it sits in equilibrium with adsorbed CO₂ and water rather than existing on its own."
+      "note": "Carbonic acid held on a hydroxylated silica surface. Free H₂CO₃ is unstable, but multiple hydrogen bonds to surface silanols stabilise it enough to be seen: it sits in equilibrium with adsorbed CO₂ and water rather than existing on its own."
     },
     "formaldehyde": {
       "label": "Formaldehyde",

@@ -94,7 +94,7 @@
       "family": "raman",
       "spectroscopy": "raman",
       "tip": "Raman scattering whose kind the source does not name.",
-      "note": "Inelastic scattering of a laser rather than absorption: a Raman shift, the same vibrational energy seen through the polarizability. The placeholder of its family, the way infrared is for the infrared: it says the source named Raman and nothing finer. Use srs where the paper says spontaneous."
+      "note": "Inelastic scattering of a laser rather than absorption: a Raman shift, the same vibrational energy seen through the polarisability. The placeholder of its family, the way infrared is for the infrared: it says the source named Raman and nothing finer. Use srs where the paper says spontaneous."
     },
     "srs": {
       "label": "Spontaneous Raman",

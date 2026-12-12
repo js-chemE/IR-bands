@@ -1756,7 +1756,7 @@
           ],
           "technique": "raman",
           "laser_nm": 785,
-          "note": "Fig. 2, gaseous CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, 1386.9 cm⁻¹ at 5 MPa and 1386.5 at 6 MPa, below the gas–liquid transition the paper places at 6–7 MPa; at 307 K, 1388.5 at 5 MPa to 1387.7 at 7 MPa, below the transition at 7–8 MPa; at 323 K, 1388.7 at 5 MPa to 1388.4 at 7 MPa, below the critical pressure of 7.4 MPa. The band falls as the gas densifies, and the higher the temperature the higher it sits. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
+          "note": "Fig. 2, gaseous CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, 1386.9 cm⁻¹ at 5 MPa and 1386.5 at 6 MPa, below the gas–liquid transition the paper places at 6 to 7 MPa; at 307 K, 1388.5 at 5 MPa to 1387.7 at 7 MPa, below the transition at 7 to 8 MPa; at 323 K, 1388.7 at 5 MPa to 1388.4 at 7 MPa, below the critical pressure of 7.4 MPa. The band falls as the gas densifies, and the higher the temperature the higher it sits. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
         },
         {
           "id": 443,
@@ -1769,7 +1769,7 @@
           ],
           "technique": "raman",
           "laser_nm": 785,
-          "note": "Fig. 2, liquid CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, above the gas–liquid transition at 6–7 MPa, the band drops abruptly and then holds at 1386.2 cm⁻¹ from 7 to 9 MPa and 1386.1 from 10 to 14 MPa, flat because a liquid barely compresses. The relative intensity, read by the authors as density, steps at the same pressure. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
+          "note": "Fig. 2, liquid CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, above the gas–liquid transition at 6 to 7 MPa, the band drops abruptly and then holds at 1386.2 cm⁻¹ from 7 to 9 MPa and 1386.1 from 10 to 14 MPa, flat because a liquid barely compresses. The relative intensity, read by the authors as density, steps at the same pressure. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
         },
         {
           "id": 444,
@@ -1784,7 +1784,7 @@
           ],
           "technique": "raman",
           "laser_nm": 785,
-          "note": "Fig. 2, supercritical CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 307 K, just above the critical temperature (304 K), the band steps down across the transition at 7–8 MPa and then falls from 1387.0 cm⁻¹ at 8 MPa to 1386.2 at 14 MPa; at 323 K, well above it, it falls smoothly with no step, from 1388.2 at 8 MPa to 1386.5 at 14 MPa, the continuous gas–supercritical transition the paper describes. Values above 7.4 MPa are filed here. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
+          "note": "Fig. 2, supercritical CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 307 K, just above the critical temperature (304 K), the band steps down across the transition at 7 to 8 MPa and then falls from 1387.0 cm⁻¹ at 8 MPa to 1386.2 at 14 MPa; at 323 K, well above it, it falls smoothly with no step, from 1388.2 at 8 MPa to 1386.5 at 14 MPa, the continuous gas–supercritical transition the paper describes. Values above 7.4 MPa are filed here. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
         },
         {
           "id": 445,
@@ -1901,7 +1901,7 @@
           ],
           "technique": "raman",
           "laser_nm": 785,
-          "note": "Fig. 2, gaseous CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, 1283.7 cm⁻¹ at 5 MPa and 1282.7 at 6 MPa, below the gas–liquid transition at 6–7 MPa; at 307 K, 1285.4 at 5 MPa to 1284.5 at 7 MPa; at 323 K, 1285.5 at 5 MPa to 1284.7 at 7 MPa, below the critical pressure of 7.4 MPa. The same measurement as the upper band. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
+          "note": "Fig. 2, gaseous CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, 1283.7 cm⁻¹ at 5 MPa and 1282.7 at 6 MPa, below the gas–liquid transition at 6 to 7 MPa; at 307 K, 1285.4 at 5 MPa to 1284.5 at 7 MPa; at 323 K, 1285.5 at 5 MPa to 1284.7 at 7 MPa, below the critical pressure of 7.4 MPa. The same measurement as the upper band. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
         },
         {
           "id": 447,
@@ -1914,7 +1914,7 @@
           ],
           "technique": "raman",
           "laser_nm": 785,
-          "note": "Fig. 2, liquid CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, above the gas–liquid transition at 6–7 MPa, the band drifts down slowly from 1282.3 cm⁻¹ at 7 MPa to 1281.6 at 14 MPa, the lowest position in the series. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
+          "note": "Fig. 2, liquid CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 298 K, above the gas–liquid transition at 6 to 7 MPa, the band drifts down slowly from 1282.3 cm⁻¹ at 7 MPa to 1281.6 at 14 MPa, the lowest position in the series. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
         },
         {
           "id": 448,
@@ -1929,7 +1929,7 @@
           ],
           "technique": "raman",
           "laser_nm": 785,
-          "note": "Fig. 2, supercritical CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 307 K the band drops abruptly across the transition at 7–8 MPa, from 1284.5 cm⁻¹ at 7 MPa to 1282.8 at 8 MPa, then falls to 1282.0 at 14 MPa; at 323 K it falls smoothly from 1284.3 at 8 MPa to 1282.7 at 14 MPa. Values above 7.4 MPa are filed here. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
+          "note": "Fig. 2, supercritical CO₂: Neat CO₂ flowed at 100 mL min⁻¹ (at 291 K) through a Si/glass microreactor, 785 nm excitation, 10 s spectra. At 307 K the band drops abruptly across the transition at 7 to 8 MPa, from 1284.5 cm⁻¹ at 7 MPa to 1282.8 at 8 MPa, then falls to 1282.0 at 14 MPa; at 323 K it falls smoothly from 1284.3 at 8 MPa to 1282.7 at 14 MPa. Values above 7.4 MPa are filed here. Positions read off Fig. 2 to about ±0.1 cm⁻¹: the paper tabulates none and quotes only \"ca. 1284 and 1387 cm⁻¹\" for the Fermi dyad. Which component is ν₁ and which 2ν₂ follows the atlas."
         },
         {
           "id": 449,
@@ -2399,7 +2399,7 @@
           "form": "free",
           "laser_nm": 515,
           "technique": "raman",
-          "note": "Sect. 4.1 and Fig. 2: the Raman spectrum of the dyad (about 1300–1850 cm⁻¹) is totally anisotropic and dominated by ν₂ (E), a strong central Q branch with rotational lines on both sides; spontaneous Raman of ¹²CH₄ in a heated gas cell at low density (about one amagat, below 1 atm to avoid line mixing), 4 W argon-ion laser, room temperature to 900 K. No number is recorded: the text’s only one, “near 1530 cm⁻¹”, is printed against ν₄, which the same paragraph calls very weak in Raman and leaves out of the fit. That it belongs to ν₂ is the author’s reading, not the paper’s. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
+          "note": "Sect. 4.1 and Fig. 2: the Raman spectrum of the dyad (about 1300 to 1850 cm⁻¹) is totally anisotropic and dominated by ν₂ (E), a strong central Q branch with rotational lines on both sides; spontaneous Raman of ¹²CH₄ in a heated gas cell at low density (about one amagat, below 1 atm to avoid line mixing), 4 W argon-ion laser, room temperature to 900 K. No number is recorded: the text’s only one, “near 1530 cm⁻¹”, is printed against ν₄, which the same paragraph calls very weak in Raman and leaves out of the fit. That it belongs to ν₂ is the author’s reading, not the paper’s. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
         }
       ],
       "confidence": "confirmed",
@@ -2557,7 +2557,7 @@
           "form": "free",
           "laser_nm": 515,
           "technique": "raman",
-          "note": "Sect. 4.3, Figs. 11–13 and Table 5: the octad Raman spectrum (Table 1: about 3500–4700 cm⁻¹), extremely weak, recorded over 1 h with the 300 gr/mm grating at room temperature, in the same gas cell (about one amagat, 4 W argon-ion laser). Its fit needed six first-order polarisability operators: ν₁+ν₂ (E), ν₁+ν₄ (F₂), ν₂+ν₃ (F₂) and the A₁, E and F₂ components of ν₃+ν₄, the E one the largest. The paper ties no peak to a band, so reading the main feature near 4300 cm⁻¹ as ν₃+ν₄ is the author’s inference, and no number is recorded. Its neighbours ν₁+ν₄ and ν₁+ν₂ fill the wings. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
+          "note": "Sect. 4.3, Figs. 11 to 13 and Table 5: the octad Raman spectrum (Table 1: about 3500 to 4700 cm⁻¹), very weak, recorded over 1 h with the 300 gr/mm grating at room temperature, in the same gas cell (about one amagat, 4 W argon-ion laser). Its fit needed six first-order polarisability operators: ν₁+ν₂ (E), ν₁+ν₄ (F₂), ν₂+ν₃ (F₂) and the A₁, E and F₂ components of ν₃+ν₄, the E one the largest. The paper ties no peak to a band, so reading the main feature near 4300 cm⁻¹ as ν₃+ν₄ is the author’s inference, and no number is recorded. Its neighbours ν₁+ν₄ and ν₁+ν₂ fill the wings. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
         }
       ],
       "tags": []
@@ -2587,7 +2587,7 @@
           "form": "free",
           "laser_nm": 515,
           "technique": "raman",
-          "note": "Sect. 4.3 and Figs. 11–13: the low-wavenumber side of the octad feature near 4300 cm⁻¹, at room temperature in the same gas cell (about one amagat, 4 W argon-ion laser, 300 gr/mm grating). The paper names neither the branches nor their positions and ties no peak to a band, so reading this wing as ν₃+ν₄ is the author’s inference, and no number is recorded. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
+          "note": "Sect. 4.3 and Figs. 11 to 13: the low-wavenumber side of the octad feature near 4300 cm⁻¹, at room temperature in the same gas cell (about one amagat, 4 W argon-ion laser, 300 gr/mm grating). The paper names neither the branches nor their positions and ties no peak to a band, so reading this wing as ν₃+ν₄ is the author’s inference, and no number is recorded. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
         }
       ],
       "confidence": "tentative",
@@ -2618,7 +2618,7 @@
           "form": "free",
           "laser_nm": 515,
           "technique": "raman",
-          "note": "Sect. 4.3 and Figs. 11–13: the high-wavenumber side of the octad feature near 4300 cm⁻¹, at room temperature in the same gas cell (about one amagat, 4 W argon-ion laser, 300 gr/mm grating). The paper names neither the branches nor their positions and ties no peak to a band, so reading this wing as ν₃+ν₄ is the author’s inference, and no number is recorded. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
+          "note": "Sect. 4.3 and Figs. 11 to 13: the high-wavenumber side of the octad feature near 4300 cm⁻¹, at room temperature in the same gas cell (about one amagat, 4 W argon-ion laser, 300 gr/mm grating). The paper names neither the branches nor their positions and ties no peak to a band, so reading this wing as ν₃+ν₄ is the author’s inference, and no number is recorded. Laser line assumed, not reported: the paper names only a 4 W argon-ion laser, and 515 nm is its strongest green line."
         }
       ],
       "confidence": "tentative",
@@ -2728,7 +2728,7 @@
             "pt0_ceo2_interface",
             "pt_ceo2"
           ],
-          "note": "Fig. 4a (spatially resolved SSITKA-DRIFTS, 3 wt% Pt/CeO₂ reduced in 10% H₂ at 300 °C; 200 °C, 1 bar, H₂/CO₂ = 4 in He): linear ¹²CO on Pt at 2053 cm⁻¹, red-shifted from the usual 2070–2080 cm⁻¹ of CO on Pt. The paper reads the shift as stronger back-donation from Pt, because the highly reduced ceria surface hinders electron transfer from Pt to the support, and takes it to place the carbonyls at the Pt-ceria interface. After the ¹³CO₂ switch the carbonyl exchanges at the pace of CO(g) at every bed position (Fig. 5) and is most abundant at the inlet (Fig. 6), the paper's case for it as an RWGS intermediate rather than readsorbed product. The ¹³C counterpart is its own band, ν(¹³CO) linear (μ₁).",
+          "note": "Fig. 4a (spatially resolved SSITKA-DRIFTS, 3 wt% Pt/CeO₂ reduced in 10% H₂ at 300 °C; 200 °C, 1 bar, H₂/CO₂ = 4 in He): linear ¹²CO on Pt at 2053 cm⁻¹, red-shifted from the usual 2070 to 2080 cm⁻¹ of CO on Pt. The paper reads the shift as stronger back-donation from Pt, because the highly reduced ceria surface hinders electron transfer from Pt to the support, and takes it to place the carbonyls at the Pt-ceria interface. After the ¹³CO₂ switch the carbonyl exchanges at the pace of CO(g) at every bed position (Fig. 5) and is most abundant at the inlet (Fig. 6), the paper's case for it as an RWGS intermediate rather than readsorbed product. The ¹³C counterpart is its own band, ν(¹³CO) linear (μ₁).",
           "tags": [
             "isotope-labeling"
           ]
@@ -2744,7 +2744,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "On-top (linear, μ₁) CO on Pd nanoparticles typically observed at 2080–2090 cm⁻¹ (Introduction, citing prior SFG work), distinct from this same paper's own focus on bridge-site coverage dependence (see co_bridge_mu2). The cited work spans ultrahigh vacuum to atmospheric pressure; vacuum follows the paper’s own calculations and is this collection’s choice."
+          "note": "On-top (linear, μ₁) CO on Pd nanoparticles typically observed at 2080 to 2090 cm⁻¹ (Introduction, citing prior SFG work), distinct from this same paper's own focus on bridge-site coverage dependence (see co_bridge_mu2). The cited work spans ultrahigh vacuum to atmospheric pressure; vacuum follows the paper’s own calculations and is this collection’s choice."
         },
         {
           "id": 58,
@@ -2971,7 +2971,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, RuGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040–2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930–2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
+          "note": "In situ DRIFTS section, RuGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040 to 2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930 to 2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
           "tags": []
         },
         {
@@ -2984,7 +2984,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, RuGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930–2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
+          "note": "In situ DRIFTS section, RuGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930 to 2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
           "tags": []
         },
         {
@@ -2994,7 +2994,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, OsGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040–2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930–2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
+          "note": "In situ DRIFTS section, OsGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040 to 2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930 to 2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
           "tags": []
         },
         {
@@ -3007,7 +3007,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, OsGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930–2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
+          "note": "In situ DRIFTS section, OsGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930 to 2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
           "tags": []
         },
         {
@@ -3017,7 +3017,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, RhGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040–2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930–2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
+          "note": "In situ DRIFTS section, RhGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040 to 2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930 to 2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
           "tags": []
         },
         {
@@ -3030,7 +3030,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, RhGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930–2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
+          "note": "In situ DRIFTS section, RhGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930 to 2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
           "tags": []
         },
         {
@@ -3040,7 +3040,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, IrGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040–2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930–2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
+          "note": "In situ DRIFTS section, IrGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the upper of two CO* bands on all four MGa@SiO₂ catalysts, given only as a range for the set, 2040 to 2070 cm⁻¹. Following an earlier PtGa report, the paper places it on the MGa alloy and the lower band (1930 to 2000 cm⁻¹) at MGa-GaOₓ interfaces. It speaks of two families of CO sites and names no topology; filing both as linear is the author’s reading.",
           "tags": []
         },
         {
@@ -3053,7 +3053,7 @@
           "technique": "drifts",
           "medium": "gas",
           "form": "adsorbed",
-          "note": "In situ DRIFTS section, IrGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930–2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
+          "note": "In situ DRIFTS section, IrGa@SiO₂ (made by surface organometallic chemistry, reduced in H₂ at 400 °C; in situ DRIFTS under H₂/CO₂/Ar = 3:1:1 at 20 bar; the main text gives no temperature for the DRIFTS and the SI was not read): the lower of two CO* bands, given only as a range for the four MGa@SiO₂, 1930 to 2000 cm⁻¹, placed (“likely”) at MGa-GaOₓ interfaces after an earlier PtGa report. XAS does not see these interfaces, so the paper takes their amount to be small and links them to methanol formation. No topology named; filing it as linear is the author’s reading, and the range overlaps bridged CO.",
           "tags": []
         },
         {
@@ -3307,7 +3307,7 @@
       "wn_start": 1750,
       "wn_end": 2000,
       "short": "ν(CO) bridge (μ₂)",
-      "description": "Bridging CO coordinated between two metal atoms. Lower frequency than linear CO due to increased metal→CO π-backdonation from the extra metal center, and typically broader/weaker than the linear band, often appearing as a shoulder below it rather than a fully separate peak. Usually emerges or grows in only at higher CO coverage, since it needs two adjacent free metal sites to form.",
+      "description": "Bridging CO coordinated between two metal atoms. Lower frequency than linear CO due to increased metal→CO π-backdonation from the extra metal centre, and typically broader/weaker than the linear band, often appearing as a shoulder below it rather than a fully separate peak. Usually emerges or grows in only at higher CO coverage, since it needs two adjacent free metal sites to form.",
       "based_on": [],
       "references": [
         {
@@ -3342,7 +3342,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "DFT-calculated (scaled) frequency of bridge-bound CO at the edges of Pd nanoparticles, growing from ~1886 cm⁻¹ for an isolated bridge CO up to ~1989 cm⁻¹ once the edge bridge sites are fully occupied by coadsorbed CO (Table 1): matching the experimentally observed 1980–1990 cm⁻¹ band and implying particles ≥3 nm to host the necessary 10–12-CO edge ensemble. Calculated on Pd nanoparticle models in vacuum."
+          "note": "DFT-calculated (scaled) frequency of bridge-bound CO at the edges of Pd nanoparticles, growing from ~1886 cm⁻¹ for an isolated bridge CO up to ~1989 cm⁻¹ once the edge bridge sites are fully occupied by coadsorbed CO (Table 1): matching the experimentally observed 1980 to 1990 cm⁻¹ band and implying particles ≥3 nm to host the necessary 10–12-CO edge ensemble. Calculated on Pd nanoparticle models in vacuum."
         },
         {
           "id": 67,
@@ -3552,7 +3552,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "DFT-calculated (scaled) frequencies of 3-fold hollow CO on Pd(111)-type facets/nanoparticles range from ~1802–1815 cm⁻¹ at low coverage up to ~1902 cm⁻¹ at the high-coverage (2×2)-3CO structure (0.75 ML), tracking the same coverage-dependent blue shift seen for bridge-bound CO. Calculated on Pd nanoparticle models in vacuum."
+          "note": "DFT-calculated (scaled) frequencies of 3-fold hollow CO on Pd(111)-type facets/nanoparticles range from ~1802 to 1815 cm⁻¹ at low coverage up to ~1902 cm⁻¹ at the high-coverage (2×2)-3CO structure (0.75 ML), tracking the same coverage-dependent blue shift seen for bridge-bound CO. Calculated on Pd nanoparticle models in vacuum."
         },
         {
           "id": 72,
@@ -3640,7 +3640,7 @@
       "wn_start": 1600,
       "wn_end": 1700,
       "short": "ν(CO) 4-fold (μ₄)",
-      "description": "Four-fold hollow CO coordinated to four metal atoms at once: a comparatively rare coordination geometry, since it needs a specific square arrangement of surface atoms to form. Exhibits the lowest ν(CO) frequencies among metal-CO adsorption modes, since backdonation from four neighbors at once weakens the C-O bond more than any other coordination geometry.",
+      "description": "Four-fold hollow CO coordinated to four metal atoms at once: a comparatively rare coordination geometry, since it needs a specific square arrangement of surface atoms to form. Exhibits the lowest ν(CO) frequencies among metal-CO adsorption modes, since backdonation from four neighbours at once weakens the C-O bond more than any other coordination geometry.",
       "based_on": [],
       "references": [],
       "tags": ["site-sensitive"],
@@ -3945,7 +3945,7 @@
             "zno"
           ],
           "tags": [],
-          "note": "Section 2.3.2, pp. 95–96 and Table 2.11, p. 99 (a monograph; the sampling geometry behind the number is not stated). One band at 2190 cm⁻¹ after CO adsorption on ZnO at 293 K, with photoelectron work on the same system showing the bond is made through the carbon and the 5σ orbital. On a coordinatively unsaturated cation the bond is essentially σ only, so ν(CO) sits above the 2143 cm⁻¹ of the free molecule, and the shift upward grows with the cation's ratio of charge to radius. Such complexes are relatively unstable and are usually removed by degassing at room temperature, which is one way to tell them from the far more stable M⁺ and M⁰ carbonyls (p. 274). Measured under CO: the complex is removed by degassing at room temperature."
+          "note": "Section 2.3.2, pp. 95 to 96 and Table 2.11, p. 99 (a monograph; the sampling geometry behind the number is not stated). One band at 2190 cm⁻¹ after CO adsorption on ZnO at 293 K, with photoelectron work on the same system showing the bond is made through the carbon and the 5σ orbital. On a coordinatively unsaturated cation the bond is essentially σ only, so ν(CO) sits above the 2143 cm⁻¹ of the free molecule, and the shift upward grows with the cation's ratio of charge to radius. Such complexes are relatively unstable and are usually removed by degassing at room temperature, which is one way to tell them from the far more stable M⁺ and M⁰ carbonyls (p. 274). Measured under CO: the complex is removed by degassing at room temperature."
         },
         {
           "id": 619,
@@ -4218,7 +4218,7 @@
       "wn_start": 2020,
       "wn_end": 2160,
       "short": "νₐₛ(CO) gem-M⁺(CO)₂",
-      "description": "Asymmetric ν(CO) component of a geminal dicarbonyl species: two linear CO ligands bound to a single isolated cationic metal center, stretching out of phase (one lengthens as the other shortens). The symmetric/asymmetric pair appearing together, rather than a single linear-CO band, is itself diagnostic of an atomically dispersed cationic site: a single metal atom isolated enough to bind two CO molecules at once. The symmetric component lies above the antisymmetric one, and the splitting depends on the cation: 29 cm⁻¹ for Cu⁺(CO)₂ in ZSM-5, about 70 for Rh⁺(CO)₂. The firm test of a geminal pair is a ¹²CO/¹³CO mixture: two ligands coupled on one cation give mixed-isotope bands that two neighbouring monocarbonyls cannot.",
+      "description": "Asymmetric ν(CO) component of a geminal dicarbonyl species: two linear CO ligands bound to a single isolated cationic metal centre, stretching out of phase (one lengthens as the other shortens). The symmetric/asymmetric pair appearing together, rather than a single linear-CO band, is itself diagnostic of an atomically dispersed cationic site: a single metal atom isolated enough to bind two CO molecules at once. The symmetric component lies above the antisymmetric one, and the splitting depends on the cation: 29 cm⁻¹ for Cu⁺(CO)₂ in ZSM-5, about 70 for Rh⁺(CO)₂. The firm test of a geminal pair is a ¹²CO/¹³CO mixture: two ligands coupled on one cation give mixed-isotope bands that two neighbouring monocarbonyls cannot.",
       "based_on": [],
       "references": [
         {
@@ -4236,7 +4236,7 @@
             "isotope-labeling",
             "direct-dosing"
           ],
-          "note": "Sect. 3.1.3 (Cu-ZSM-5, Si/Al 25 and 1.01 wt% Cu, ion-exchanged from copper acetate, calcined at 673 K, reduced in 5 kPa CO at 473 K and evacuated; self-supporting pellet, transmission, 2 cm⁻¹): CO dosed at 100 K in increasing amounts first gives Cu⁺–CO at 2157 cm⁻¹, then the Cu⁺(CO)₂ dicarbonyl, νₐₛ at 2151 with νₛ at 2180. Under gas-phase CO much of it goes on to the tricarbonyl (2191, 2167 cm⁻¹); evacuation at 100 K removes the tricarbonyl and leaves the dicarbonyl. The geminal structure rests on Sect. 3.3.1: the same pair forms when NO is dosed onto a sample precovered with equal ¹²CO and ¹³CO, and the mixed-isotope bands match a force-field calculation; those positions are their own bands. Corrected: this note once described that test as adsorbing the isotopic mixture alone."
+          "note": "Sect. 3.1.3 (Cu-ZSM-5, Si/Al 25 and 1.01 wt% Cu, ion-exchanged from copper acetate, calcined at 673 K, reduced in 5 kPa CO at 473 K and evacuated; self-supporting pellet, transmission, 2 cm⁻¹): CO dosed at 100 K in increasing amounts first gives Cu⁺–CO at 2157 cm⁻¹, then the Cu⁺(CO)₂ dicarbonyl, νₐₛ at 2151 with νₛ at 2180. Under gas-phase CO much of it goes on to the tricarbonyl (2191, 2167 cm⁻¹); evacuation at 100 K removes the tricarbonyl and leaves the dicarbonyl. The geminal structure rests on Sect. 3.3.1: the same pair forms when NO is dosed onto a sample precovered with equal ¹²CO and ¹³CO, and the mixed-isotope bands match a force-field calculation; those positions are their own bands."
         },
         {
           "id": 674,
@@ -4328,7 +4328,7 @@
       "wn_start": 2080,
       "wn_end": 2185,
       "short": "νₛ(CO) gem-M⁺(CO)₂",
-      "description": "Symmetric ν(CO) component of geminal dicarbonyl species with two linear CO ligands bound to a single isolated cationic metal center. Appears together with the asymmetric band and is characteristic of isolated cationic adsorption sites.",
+      "description": "Symmetric ν(CO) component of geminal dicarbonyl species with two linear CO ligands bound to a single isolated cationic metal centre. Appears together with the asymmetric band and is characteristic of isolated cationic adsorption sites.",
       "based_on": [],
       "references": [
         {
@@ -4346,7 +4346,7 @@
             "isotope-labeling",
             "direct-dosing"
           ],
-          "note": "Sect. 3.1.3 (Cu-ZSM-5, Si/Al 25 and 1.01 wt% Cu, ion-exchanged from copper acetate, calcined at 673 K, reduced in 5 kPa CO at 473 K and evacuated; self-supporting pellet, transmission, 2 cm⁻¹; CO at 100 K): νₛ of Cu⁺(CO)₂ at 2180 cm⁻¹, 29 cm⁻¹ above νₐₛ at 2151. At low coverage a second component near 2182 cm⁻¹ belongs to the dicarbonyls of a minor, more electrophilic Cu⁺ family (monocarbonyl 2166 cm⁻¹), absent on a water-precovered sample (Sect. 3.2.1). The paper's own tricarbonyl bands are at 2191 and 2167 cm⁻¹. Corrected: this note once gave 2190, 2164 and 2140 cm⁻¹, Zecchina's 1994 values that the paper only quotes in its introduction."
+          "note": "Sect. 3.1.3 (Cu-ZSM-5, Si/Al 25 and 1.01 wt% Cu, ion-exchanged from copper acetate, calcined at 673 K, reduced in 5 kPa CO at 473 K and evacuated; self-supporting pellet, transmission, 2 cm⁻¹; CO at 100 K): νₛ of Cu⁺(CO)₂ at 2180 cm⁻¹, 29 cm⁻¹ above νₐₛ at 2151. At low coverage a second component near 2182 cm⁻¹ belongs to the dicarbonyls of a minor, more electrophilic Cu⁺ family (monocarbonyl 2166 cm⁻¹), absent on a water-precovered sample (Sect. 3.2.1). The paper's own tricarbonyl bands are at 2191 and 2167 cm⁻¹."
         },
         {
           "id": 672,
@@ -4572,7 +4572,7 @@
       "wn_start": 2800,
       "wn_end": 2900,
       "short": "ν(CH) HCO*",
-      "description": "Formyl C-H stretch (HCO*); lower than formate ν(CH) at ~2870-2900 and weaker. Diagnostic when paired with C=O at ~1750.",
+      "description": "Formyl C-H stretch (HCO*); lower than formate ν(CH) at ~2870 to 2900 and weaker. Diagnostic when paired with C=O at ~1750.",
       "based_on": [],
       "references": [],
       "tags": []
@@ -4761,7 +4761,7 @@
           "measured_on": "fe3o4_111",
           "technique": "irras",
           "tags": ["direct-dosing"],
-          "note": "Table 1 and Fig. 6b, 6f (IRRAS, UHV, room temperature): a band absent from the group's earlier unpolarized work, strong in s-polarized light and much weaker in p, which puts the C=O bond tilted rather than flat. DFT for a monodentate molecular species gives 1721 cm⁻¹. It is the paper's evidence that formic acid adsorbs monodentate and undissociated alongside the formate on this facet. Nothing equivalent appears on Fe₃O₄(001) at room temperature, where a 1700 cm⁻¹ band was seen only at 190 K in earlier work."
+          "note": "Table 1 and Fig. 6b, 6f (IRRAS, UHV, room temperature): a band absent from the group's earlier unpolarised work, strong in s-polarised light and much weaker in p, which puts the C=O bond tilted rather than flat. DFT for a monodentate molecular species gives 1721 cm⁻¹. It is the paper's evidence that formic acid adsorbs monodentate and undissociated alongside the formate on this facet. Nothing equivalent appears on Fe₃O₄(001) at room temperature, where a 1700 cm⁻¹ band was seen only at 190 K in earlier work."
         }
       ],
       "confidence": "likely",
@@ -4819,7 +4819,7 @@
       "wn_start": 1050,
       "wn_end": 1100,
       "short": "ν(CO) H₂COH*",
-      "description": "Hydroxymethyl C-O stretch (H₂COH*); overlaps methoxy ν(C-O) at ~1050-1100.",
+      "description": "Hydroxymethyl C-O stretch (H₂COH*); overlaps methoxy ν(C-O) at ~1050 to 1100.",
       "based_on": [],
       "references": [],
       "tags": []
@@ -5117,7 +5117,7 @@
       "wn_start": 1500,
       "wn_end": 1670,
       "short": "νₐₛ(OCO) b-CO₃²⁻",
-      "description": "Bidentate carbonate asymmetric stretch (b-CO₃²⁻*); large splitting (Δν ~200–350 cm⁻¹). Position shifts with the base strength of the support: ~1510–1550 cm⁻¹ on less basic oxides (ZnO, CuO), ~1600–1670 cm⁻¹ on strongly basic ones (La₂O₃, CeO₂).",
+      "description": "Bidentate carbonate asymmetric stretch (b-CO₃²⁻*); large splitting (Δν ~200 to 350 cm⁻¹). Position shifts with the base strength of the support: ~1510 to 1550 cm⁻¹ on less basic oxides (ZnO, CuO), ~1600 to 1670 cm⁻¹ on strongly basic ones (La₂O₃, CeO₂).",
       "based_on": [],
       "references": [
         {
@@ -5696,7 +5696,7 @@
       "wn_start": 1015,
       "wn_end": 1100,
       "short": "ν₂(OCO) b-CO₃²⁻",
-      "description": "Bidentate carbonate ν₂ in-phase symmetric stretch of the two surface-bound C-O bonds (b-CO₃²⁻*): both surface-bonded oxygens expand and contract in unison while the free terminal oxygen counter-moves slightly. Lower-frequency member of the split degenerate pair (the out-of-phase counterpart is νₐₛ(OCO) at ~1500–1670 cm⁻¹). Rarely reported separately from the higher-frequency modes because it falls in a region also occupied by methoxy ν(CO) and formaldehyde bands.",
+      "description": "Bidentate carbonate ν₂ in-phase symmetric stretch of the two surface-bound C-O bonds (b-CO₃²⁻*): both surface-bonded oxygens expand and contract in unison while the free terminal oxygen counter-moves slightly. Lower-frequency member of the split degenerate pair (the out-of-phase counterpart is νₐₛ(OCO) at ~1500 to 1670 cm⁻¹). Rarely reported separately from the higher-frequency modes because it falls in a region also occupied by methoxy ν(CO) and formaldehyde bands.",
       "based_on": [],
       "references": [
         {
@@ -6307,7 +6307,7 @@
           "form": "adsorbed",
           "wn": 1220,
           "measured_on": "al2o3_gamma",
-          "note": "Table 3: δ(O-C-O) at 1200–1220 cm⁻¹.",
+          "note": "Table 3: δ(O-C-O) at 1200 to 1220 cm⁻¹.",
           "tags": []
         },
         {
@@ -6994,7 +6994,7 @@
             "ceo2",
             "pt_ceo2"
           ],
-          "note": "Fig. 4b (3 wt% Pt/CeO₂ reduced in 10% H₂ at 300 °C; 200 °C, 1 bar, H₂/CO₂ = 4 in He; external background under He): ν(CH) of formate at 2846 cm⁻¹, the lower member of the doublet the paper calls a Fermi resonance, with 2945 cm⁻¹ above it. Under ¹³CO₂ the pair moves to 2830 and 2910 cm⁻¹, which no ¹³C formate band here records yet. Formate exchanges more slowly than CO(g) at every position (Fig. 5), so the paper rules the formate route out as the main one at 200 °C, while noting it speeds up markedly at 250 °C (Fig. S7, not read here). Corrected: this row once carried 2910 cm⁻¹, the ¹³C position of the upper member, as the ¹²C ν(CH)."
+          "note": "Fig. 4b (3 wt% Pt/CeO₂ reduced in 10% H₂ at 300 °C; 200 °C, 1 bar, H₂/CO₂ = 4 in He; external background under He): ν(CH) of formate at 2846 cm⁻¹, the lower member of the doublet the paper calls a Fermi resonance, with 2945 cm⁻¹ above it. Under ¹³CO₂ the pair moves to 2830 and 2910 cm⁻¹, which no ¹³C formate band here records yet. Formate exchanges more slowly than CO(g) at every position (Fig. 5), so the paper rules the formate route out as the main one at 200 °C, while noting it speeds up markedly at 250 °C (Fig. S7, not read here)."
         },
         {
           "id": 175,
@@ -7037,7 +7037,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Fig. 7a, 7c, 7e (IRRAS, UHV, formic acid dosed at room temperature): ν(CH) of the flatter bidentate formate on interstitial sites (bb,int), at 2848 and 2917 cm⁻¹ and seen only in s-polarized light, so its C-H dipole lies more nearly in the surface plane. The paper notes how rarely the C-H stretch of formate is reported at all by this technique, its dipole change being much smaller than that of the OCO stretches."
+          "note": "Fig. 7a, 7c, 7e (IRRAS, UHV, formic acid dosed at room temperature): ν(CH) of the flatter bidentate formate on interstitial sites (bb,int), at 2848 and 2917 cm⁻¹ and seen only in s-polarised light, so its C-H dipole lies more nearly in the surface plane. The paper notes how rarely the C-H stretch of formate is reported at all by this technique, its dipole change being much smaller than that of the OCO stretches."
         },
         {
           "id": 178,
@@ -7245,7 +7245,7 @@
           ],
           "id": 465,
           "wn": 2868,
-          "note": "Fig. 7a, 7c, 7e (IRRAS, UHV, formic acid dosed at room temperature): ν(CH) of the upright bidentate formate on octahedral Fe with tetrahedral Fe underneath (bb,tet), at 2868 cm⁻¹ and visible only in p-polarized light. It agrees with the p-only νₐₛ(OCO) at 1555 cm⁻¹ of the same species; together they are the paper’s evidence for a vertically oriented formate."
+          "note": "Fig. 7a, 7c, 7e (IRRAS, UHV, formic acid dosed at room temperature): ν(CH) of the upright bidentate formate on octahedral Fe with tetrahedral Fe underneath (bb,tet), at 2868 cm⁻¹ and visible only in p-polarised light. It agrees with the p-only νₐₛ(OCO) at 1555 cm⁻¹ of the same species; together they are the paper’s evidence for a vertically oriented formate."
         },
         {
           "medium": "gas",
@@ -7378,7 +7378,7 @@
           "measured_on": "al2o3_gamma",
           "technique": "transmission",
           "tags": [],
-          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: the C-H band of the formate group (with 1590, 1390, 1375 cm⁻¹)."
+          "note": "Fig. 1a, transmission IR of a 20 to 30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: the C-H band of the formate group (with 1590, 1390, 1375 cm⁻¹)."
         },
         {
           "id": 707,
@@ -7565,7 +7565,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Table 1 and Fig. 6 (IRRAS, UHV, formic acid dosed at room temperature): νₐₛ(OCO) of bidentate-bridging formate on interstitial sites (νₐₛbb,int), 1548 cm⁻¹ in p- and 1538 cm⁻¹ in s-polarized light. Positive in absorbance, the opposite sign to the symmetric stretch, which places the dipole parallel to the surface."
+          "note": "Table 1 and Fig. 6 (IRRAS, UHV, formic acid dosed at room temperature): νₐₛ(OCO) of bidentate-bridging formate on interstitial sites (νₐₛbb,int), 1548 cm⁻¹ in p- and 1538 cm⁻¹ in s-polarised light. Positive in absorbance, the opposite sign to the symmetric stretch, which places the dipole parallel to the surface."
         },
         {
           "id": 196,
@@ -7649,7 +7649,7 @@
           ],
           "id": 466,
           "wn": 1555,
-          "note": "Table 1 and Fig. 6 (IRRAS, UHV, formic acid dosed at room temperature): νₐₛ(OCO) of bidentate-bridging formate on octahedral Fe with tetrahedral Fe underneath (νₐₛbb,tet), at 1555 cm⁻¹ and only in p-polarized light. The paper’s headline result: the first direct observation of this stretch for formate on that site."
+          "note": "Table 1 and Fig. 6 (IRRAS, UHV, formic acid dosed at room temperature): νₐₛ(OCO) of bidentate-bridging formate on octahedral Fe with tetrahedral Fe underneath (νₐₛbb,tet), at 1555 cm⁻¹ and only in p-polarised light. The paper’s headline result: the first direct observation of this stretch for formate on that site."
         },
         {
           "medium": "vacuum",
@@ -7662,7 +7662,7 @@
           ],
           "id": 467,
           "wn": 1548,
-          "note": "Table 1 and Fig. 6 (IRRAS, UHV, formic acid dosed at room temperature): νₐₛ(OCO) of chelating formate (νₐₛchel) at 1548 cm⁻¹, very weak, in p-polarized light. Paired with νₛ at 1380 cm⁻¹ it gives the 168 cm⁻¹ splitting of a chelate, smaller than the 253 cm⁻¹ of the quasi-bidentate species."
+          "note": "Table 1 and Fig. 6 (IRRAS, UHV, formic acid dosed at room temperature): νₐₛ(OCO) of chelating formate (νₐₛchel) at 1548 cm⁻¹, very weak, in p-polarised light. Paired with νₛ at 1380 cm⁻¹ it gives the 168 cm⁻¹ splitting of a chelate, smaller than the 253 cm⁻¹ of the quasi-bidentate species."
         },
         {
           "key": "Proano.InsituDRIFTSStudy.2019",
@@ -8019,7 +8019,7 @@
       "wn_start": 1295,
       "wn_end": 1390,
       "short": "νₛ(OCO) HCOO*",
-      "description": "Formate symmetric OCO stretch (HCOO*), paired with νₐₛ(OCO) above. The splitting Δν = νₐₛ − νₛ between the two paired bands is a standard diagnostic for adsorption geometry: how it compares between a more bridging-like and a more chelating-like coordination is a recurring theme in formate vibrational attributions. Where multiple coordination geometries coexist and overlap, polarization-dependent IRRAS/DRIFTS can resolve components that look like a single broad feature in an unpolarized spectrum.",
+      "description": "Formate symmetric OCO stretch (HCOO*), paired with νₐₛ(OCO) above. The splitting Δν = νₐₛ − νₛ between the two paired bands is a standard diagnostic for adsorption geometry: how it compares between a more bridging-like and a more chelating-like coordination is a recurring theme in formate vibrational attributions. Where multiple coordination geometries coexist and overlap, polarisation-dependent IRRAS/DRIFTS can resolve components that look like a single broad feature in an unpolarised spectrum.",
       "based_on": [],
       "references": [
         {
@@ -8080,7 +8080,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Table 1 and Figs. 6a, 6c (IRRAS, UHV, formic acid dosed at room temperature): νₛ(OCO) of bidentate-bridging formate on octahedral Fe with tetrahedral Fe underneath (νₛbb,tet), at 1369 cm⁻¹ in p-polarized light. A negative Fano feature, which places the transition dipole perpendicular to the surface and stands the formate upright. Unpolarized light cannot separate it from the interstitial-site species at 1377 cm⁻¹."
+          "note": "Table 1 and Figs. 6a, 6c (IRRAS, UHV, formic acid dosed at room temperature): νₛ(OCO) of bidentate-bridging formate on octahedral Fe with tetrahedral Fe underneath (νₛbb,tet), at 1369 cm⁻¹ in p-polarised light. A negative Fano feature, which places the transition dipole perpendicular to the surface and stands the formate upright. Unpolarised light cannot separate it from the interstitial-site species at 1377 cm⁻¹."
         },
         {
           "id": 205,
@@ -8211,7 +8211,7 @@
           ],
           "id": 468,
           "wn": 1377,
-          "note": "Table 1 and Figs. 6a, 6c (IRRAS, UHV, formic acid dosed at room temperature): νₛ(OCO) of bidentate-bridging formate on interstitial sites (νₛbb,int), at 1377 cm⁻¹ in p-polarized light, a negative Fano feature like its tetrahedral-site neighbour at 1369 cm⁻¹. The first time the two were told apart experimentally rather than by calculation."
+          "note": "Table 1 and Figs. 6a, 6c (IRRAS, UHV, formic acid dosed at room temperature): νₛ(OCO) of bidentate-bridging formate on interstitial sites (νₛbb,int), at 1377 cm⁻¹ in p-polarised light, a negative Fano feature like its tetrahedral-site neighbour at 1369 cm⁻¹. The first time the two were told apart experimentally rather than by calculation."
         },
         {
           "medium": "vacuum",
@@ -8333,7 +8333,7 @@
           "measured_on": "al2o3_gamma",
           "technique": "transmission",
           "tags": [],
-          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: formate. Mode assignment of the 1390/1375 pair is this collection's reading."
+          "note": "Fig. 1a, transmission IR of a 20 to 30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: formate. Mode assignment of the 1390/1375 pair is this collection's reading."
         },
         {
           "id": 599,
@@ -8446,7 +8446,7 @@
           "measured_on": "fe3o4_001",
           "technique": "irras",
           "tags": ["direct-dosing"],
-          "note": "Table 1 and Fig. 8a (IRRAS, UHV, room temperature): δ(CH) of bidentate-bridging formate, at 1373 cm⁻¹ in p-polarized and 1385 cm⁻¹ in s-polarized light. Its Fano line shape is inverted relative to the symmetric OCO stretch that sits almost on top of it, and that sign difference, not the position, is what separates the two. The paper reads the pair of polarizations as a C-H bond that is tilted rather than upright."
+          "note": "Table 1 and Fig. 8a (IRRAS, UHV, room temperature): δ(CH) of bidentate-bridging formate, at 1373 cm⁻¹ in p-polarised and 1385 cm⁻¹ in s-polarised light. Its Fano line shape is inverted relative to the symmetric OCO stretch that sits almost on top of it, and that sign difference, not the position, is what separates the two. The paper reads the pair of polarisations as a C-H bond that is tilted rather than upright."
         },
         {
           "id": 218,
@@ -8459,7 +8459,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Table 1 (IRRAS, UHV, formic acid dosed at room temperature): δ(CH) of quasi-bidentate formate (δqbt) at 1385 cm⁻¹, in s-polarized light."
+          "note": "Table 1 (IRRAS, UHV, formic acid dosed at room temperature): δ(CH) of quasi-bidentate formate (δqbt) at 1385 cm⁻¹, in s-polarised light."
         },
         {
           "medium": "vacuum",
@@ -8472,7 +8472,7 @@
           ],
           "id": 470,
           "wn": 1280,
-          "note": "Table 1 (IRRAS, UHV, formic acid dosed at room temperature): δ(CH) of chelating formate (δchel) at 1280 cm⁻¹, in s-polarized light, 105 cm⁻¹ below the quasi-bidentate species: far more than this mode usually moves, and the lowest position the atlas holds for a formate C-H bend."
+          "note": "Table 1 (IRRAS, UHV, formic acid dosed at room temperature): δ(CH) of chelating formate (δchel) at 1280 cm⁻¹, in s-polarised light, 105 cm⁻¹ below the quasi-bidentate species: far more than this mode usually moves, and the lowest position the atlas holds for a formate C-H bend."
         },
         {
           "id": 662,
@@ -8538,7 +8538,7 @@
           "measured_on": "al2o3_gamma",
           "technique": "transmission",
           "tags": [],
-          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: formate. Mode assignment of the 1390/1375 pair is this collection's reading."
+          "note": "Fig. 1a, transmission IR of a 20 to 30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: formate. Mode assignment of the 1390/1375 pair is this collection's reading."
         },
         {
           "id": 703,
@@ -8641,7 +8641,7 @@
             "ceo2",
             "pt_ceo2"
           ],
-          "note": "Fig. 4b (3 wt% Pt/CeO₂ reduced in 10% H₂ at 300 °C; 200 °C, 1 bar, H₂/CO₂ = 4 in He): the upper member of the formate doublet at 2945 cm⁻¹, about 100 cm⁻¹ above ν(CH) at 2846, the pair the paper calls a Fermi resonance doublet for both the ¹²C and the ¹³C formate; under ¹³CO₂ it moves to 2910 cm⁻¹. Corrected: this note once paired it with 2910 cm⁻¹ and a 35 cm⁻¹ splitting, mixing the two isotopes.",
+          "note": "Fig. 4b (3 wt% Pt/CeO₂ reduced in 10% H₂ at 300 °C; 200 °C, 1 bar, H₂/CO₂ = 4 in He): the upper member of the formate doublet at 2945 cm⁻¹, about 100 cm⁻¹ above ν(CH) at 2846, the pair the paper calls a Fermi resonance doublet for both the ¹²C and the ¹³C formate; under ¹³CO₂ it moves to 2910 cm⁻¹.",
           "technique": "drifts",
           "tags": []
         },
@@ -8681,7 +8681,7 @@
           "measured_on": "fe3o4_001",
           "technique": "irras",
           "tags": ["direct-dosing"],
-          "note": "Fig. 7 and Table 1 (IRRAS, UHV, room temperature): assigned as a coupling of the asymmetric OCO stretch with the C-H bend, and seen on both magnetite facets at the same position. It appears in p-polarized light on Fe₃O₄(001). Recorded here rather than as a C-H fundamental because the paper treats it as the combination, consistent with the earlier attribution of a band near 2950 cm⁻¹ on Cu(110)."
+          "note": "Fig. 7 and Table 1 (IRRAS, UHV, room temperature): assigned as a coupling of the asymmetric OCO stretch with the C-H bend, and seen on both magnetite facets at the same position. It appears in p-polarised light on Fe₃O₄(001). Recorded here rather than as a C-H fundamental because the paper treats it as the combination, consistent with the earlier attribution of a band near 2950 cm⁻¹ on Cu(110)."
         },
         {
           "id": 225,
@@ -8829,7 +8829,7 @@
       ],
       "tags": []
     },
-      // FIXME: second mode unidentified. Some sources call this 2ν(C=O) overtone.,
+      // Open: the second mode is unidentified. Some sources call this the 2ν(C=O) overtone.
     {
       "id": "formate_combo_bend_sym",
       "species": "formate",
@@ -9702,7 +9702,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: C-H band of bridging methoxy (with 1090 and 2845 cm⁻¹). The antisymmetric assignment is this collection's reading."
+          "note": "Fig. 1a, transmission IR of a 20 to 30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: C-H band of bridging methoxy (with 1090 and 2845 cm⁻¹). The antisymmetric assignment is this collection's reading."
         },
         {
           "id": 694,
@@ -9752,7 +9752,7 @@
       "wn_start": 2815,
       "wn_end": 2862,
       "short": "νₛ(CH₃) CH₃O*",
-      "description": "Methoxy CH₃ symmetric stretch (CH₃O*), shifting in tandem with νₐₛ(CH₃) above. Often appears as a close shoulder pair with a coadsorbed methanol band sitting a little higher in frequency. Silica-grafted methoxy is the extreme case, ~2856–2859 cm⁻¹, some 40 cm⁻¹ above the same mode on Cu: high enough that it lands directly on formate's own ν(CH) on metallic Cu (the low end of ν(CH) HCOO*). On a silica-supported Cu catalyst the two are effectively coincident and cannot be separated by position alone.",
+      "description": "Methoxy CH₃ symmetric stretch (CH₃O*), shifting in tandem with νₐₛ(CH₃) above. Often appears as a close shoulder pair with a coadsorbed methanol band sitting a little higher in frequency. Silica-grafted methoxy is the extreme case, ~2856 to 2859 cm⁻¹, some 40 cm⁻¹ above the same mode on Cu: high enough that it lands directly on formate's own ν(CH) on metallic Cu (the low end of ν(CH) HCOO*). On a silica-supported Cu catalyst the two are effectively coincident and cannot be separated by position alone.",
       "based_on": [],
       "references": [
         {
@@ -10072,7 +10072,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Fig. 1a, transmission IR of a 20-30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: C-H band of bridging methoxy (with 1090 and 2945 cm⁻¹)."
+          "note": "Fig. 1a, transmission IR of a 20 to 30 mg γ-Al₂O₃ pellet (190 m² g⁻¹) in a flow cell, conditioned in He at 450 °C, then 4% methanol in He at 250 °C, initial alumina subtracted: C-H band of bridging methoxy (with 1090 and 2945 cm⁻¹)."
         },
         {
           "id": 638,
@@ -10149,7 +10149,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Table 1, methanol dosed on TiO₂ (Degussa P25, 70% anatase and 30% rutile, ~50 m² g⁻¹) as a powder film on a tungsten mesh, measured in transmission through CaF₂ windows. Labelled δa(CH₃) there, an antisymmetric deformation, where this atlas carries the 1430–1458 cm⁻¹ region as the symmetric one; filed here on position, since the paper's own asymmetric-deformation band for methoxy would sit far lower. The disagreement is over the label, not the number. Measured after dosing 2 Torr of methanol and evacuating the cell (base pressure 1 × 10⁻⁷ Torr), the spectrum recorded at 35 °C."
+          "note": "Table 1, methanol dosed on TiO₂ (Degussa P25, 70% anatase and 30% rutile, ~50 m² g⁻¹) as a powder film on a tungsten mesh, measured in transmission through CaF₂ windows. Labelled δa(CH₃) there, an antisymmetric deformation, where this atlas carries the 1430 to 1458 cm⁻¹ region as the symmetric one; filed here on position, since the paper's own asymmetric-deformation band for methoxy would sit far lower. The disagreement is over the label, not the number. Measured after dosing 2 Torr of methanol and evacuating the cell (base pressure 1 × 10⁻⁷ Torr), the spectrum recorded at 35 °C."
         },
         {
           "id": 254,
@@ -10327,7 +10327,7 @@
       "wn_start": 1030,
       "wn_end": 1090,
       "short": "ν(CO) b-CH₃O*",
-      "description": "Bidentate methoxy C-O stretch (CH₃O* bridging two metal centers, or bonded at a bridging-O vacancy). Diagnostic threshold: ν(C-O) below roughly 1100 cm⁻¹ indicates bidentate geometry (see methoxy_co_stretch_mono for the monodentate counterpart). Overlaps closely with molecular methanol's own ν(C-O): distinguish via the absence of methanol's own νₛ(CH₃) marker band at higher frequency.",
+      "description": "Bidentate methoxy C-O stretch (CH₃O* bridging two metal centres, or bonded at a bridging-O vacancy). Diagnostic threshold: ν(C-O) below roughly 1100 cm⁻¹ indicates bidentate geometry (see methoxy_co_stretch_mono for the monodentate counterpart). Overlaps closely with molecular methanol's own ν(C-O): distinguish via the absence of methanol's own νₛ(CH₃) marker band at higher frequency.",
       "based_on": [],
       "references": [
         {
@@ -12140,7 +12140,7 @@
       "wn_start": 1310,
       "wn_end": 1350,
       "short": "δ(COH) MeOH",
-      "description": "Methanol C-O-H in-plane bend (MeOH*/MeOH(g)): weak, and sits at the low-wavenumber edge of the formate νₛ(OCO) region, so it's easy to miss against a stronger neighboring band.",
+      "description": "Methanol C-O-H in-plane bend (MeOH*/MeOH(g)): weak, and sits at the low-wavenumber edge of the formate νₛ(OCO) region, so it's easy to miss against a stronger neighbouring band.",
       "based_on": [],
       "references": [
         {
@@ -12240,7 +12240,7 @@
       "wn_start": 1060,
       "wn_end": 1080,
       "short": "ν(CO) MeOH (scaffold)",
-      "description": "Methanol's second, more delocalized C-O-region fundamental (MeOH*/MeOH(g)): mixes C-O stretching with C-O-H/O-C-H angle bending rather than being a clean bond stretch like the band below; distinguishing the two in practice relies on the C-H stretching region markers, not position alone.",
+      "description": "Methanol's second, more delocalised C-O-region fundamental (MeOH*/MeOH(g)): mixes C-O stretching with C-O-H/O-C-H angle bending rather than being a clean bond stretch like the band below; distinguishing the two in practice relies on the C-H stretching region markers, not position alone.",
       "based_on": [],
       "references": [
         {
@@ -12285,7 +12285,7 @@
       "wn_start": 1020,
       "wn_end": 1050,
       "short": "ν(CO) MeOH",
-      "description": "Methanol C-O stretch (MeOH*/MeOH(g)). Falls in the 1000–1200 cm⁻¹ window shared with monodentate and bidentate methoxy ν(C-O); CH₃OH(a) and CH₃O(a) routinely coexist after low-temperature alcohol dosing and contribute jointly to this region. Disambiguate via the CH₃ stretching region: adsorbed methanol shows νₐₛ/νₛ blue-shifted by ~10–20 cm⁻¹ relative to methoxy.",
+      "description": "Methanol C-O stretch (MeOH*/MeOH(g)). Falls in the 1000 to 1200 cm⁻¹ window shared with monodentate and bidentate methoxy ν(C-O); CH₃OH(a) and CH₃O(a) routinely coexist after low-temperature alcohol dosing and contribute jointly to this region. Disambiguate via the CH₃ stretching region: adsorbed methanol shows νₐₛ/νₛ blue-shifted by ~10 to 20 cm⁻¹ relative to methoxy.",
       "based_on": [],
       "references": [
         {
@@ -12318,7 +12318,7 @@
           "tags": [
             "direct-dosing"
           ],
-          "note": "Methanol dosed on TiO₂ at 35 °C, where CH₃OH* and CH₃O* coexist. The paper places both species' C-O stretches in the 1000–1200 cm⁻¹ region but resolves a position only for the methoxy pair (1045 and 1126 cm⁻¹), so no wavenumber is recorded for methanol here. Kept as a claim because the coexistence is the paper's own argument for why this region cannot be read as one species. Measured after dosing 2 Torr of methanol and evacuating the cell (base pressure 1 × 10⁻⁷ Torr), the spectrum recorded at 35 °C."
+          "note": "Methanol dosed on TiO₂ at 35 °C, where CH₃OH* and CH₃O* coexist. The paper places both species' C-O stretches in the 1000 to 1200 cm⁻¹ region but resolves a position only for the methoxy pair (1045 and 1126 cm⁻¹), so no wavenumber is recorded for methanol here. Kept as a claim because the coexistence is the paper's own argument for why this region cannot be read as one species. Measured after dosing 2 Torr of methanol and evacuating the cell (base pressure 1 × 10⁻⁷ Torr), the spectrum recorded at 35 °C."
         },
         {
           "id": 325,
@@ -12976,7 +12976,7 @@
           "measured_on": "fe3o4_001",
           "technique": "irras",
           "tags": ["direct-dosing"],
-          "note": "Fig. 7 region and the accompanying text (IRRAS, UHV, room temperature): O-H stretching modes found around 3640 cm⁻¹ on both magnetite facets. The polarization gives the tilt: roughly 45° from the surface normal for surface hydroxyls and about 75° for the O-H of molecularly adsorbed formic acid. These hydroxyls are where the hydrogen released by the dissociating acid ends up. The paper cautions that O-H bands on magnetite are intrinsically very weak, so the calculated positions could not be checked against experiment."
+          "note": "Fig. 7 region and the accompanying text (IRRAS, UHV, room temperature): O-H stretching modes found around 3640 cm⁻¹ on both magnetite facets. The polarisation gives the tilt: roughly 45° from the surface normal for surface hydroxyls and about 75° for the O-H of molecularly adsorbed formic acid. These hydroxyls are where the hydrogen released by the dissociating acid ends up. The paper cautions that O-H bands on magnetite are intrinsically very weak, so the calculated positions could not be checked against experiment."
         },
         {
           "id": 335,
@@ -13320,7 +13320,7 @@
           "form": "free",
           "key": "Herzberg.InfraredRamanSpectra.1945",
           "wn": 3657,
-          "note": "ν₁, the symmetric stretch. Herzberg's book tabulates the gas-phase fundamentals of H₂O; this is the band origin, not a measured peak width or a value from one spectrum. Recorded without a technique because the book compiles results from many sources rather than reporting its own. Caveat on the source itself: the PDF filed against this citekey is Bryce Crawford's one-page review of the book (J. Phys. Chem. 50, 288, 1946), not the book, so the number here is the standard tabulated value and the book itself was not opened."
+          "note": "ν₁, the symmetric stretch. Herzberg's book tabulates the gas-phase fundamentals of H₂O; this is the band origin, not a measured peak width or a value from one spectrum. Recorded without a technique because the book compiles results from many sources rather than reporting its own. The book itself was not consulted: the number is the standard tabulated value, and the source at hand is Bryce Crawford's one-page review of the book (J. Phys. Chem. 50, 288, 1946)."
         }
       ],
       "intensity": "m",
@@ -13362,7 +13362,7 @@
           "form": "free",
           "key": "Herzberg.InfraredRamanSpectra.1945",
           "wn": 1595,
-          "note": "ν₂, the bend, and the strongest of the three. Herzberg's book tabulates the gas-phase fundamentals of H₂O; this is the band origin, not a measured peak width or a value from one spectrum. Recorded without a technique because the book compiles results from many sources rather than reporting its own. Caveat on the source itself: the PDF filed against this citekey is Bryce Crawford's one-page review of the book (J. Phys. Chem. 50, 288, 1946), not the book, so the number here is the standard tabulated value and the book itself was not opened."
+          "note": "ν₂, the bend, and the strongest of the three. Herzberg's book tabulates the gas-phase fundamentals of H₂O; this is the band origin, not a measured peak width or a value from one spectrum. Recorded without a technique because the book compiles results from many sources rather than reporting its own. The book itself was not consulted: the number is the standard tabulated value, and the source at hand is Bryce Crawford's one-page review of the book (J. Phys. Chem. 50, 288, 1946)."
         }
       ],
       "intensity": "s",
@@ -13460,7 +13460,7 @@
           "form": "free",
           "key": "Herzberg.InfraredRamanSpectra.1945",
           "wn": 3756,
-          "note": "ν₃, the asymmetric stretch and the highest of the three fundamentals. Herzberg's book tabulates the gas-phase fundamentals of H₂O; this is the band origin, not a measured peak width or a value from one spectrum. Recorded without a technique because the book compiles results from many sources rather than reporting its own. Caveat on the source itself: the PDF filed against this citekey is Bryce Crawford's one-page review of the book (J. Phys. Chem. 50, 288, 1946), not the book, so the number here is the standard tabulated value and the book itself was not opened."
+          "note": "ν₃, the asymmetric stretch and the highest of the three fundamentals. Herzberg's book tabulates the gas-phase fundamentals of H₂O; this is the band origin, not a measured peak width or a value from one spectrum. Recorded without a technique because the book compiles results from many sources rather than reporting its own. The book itself was not consulted: the number is the standard tabulated value, and the source at hand is Bryce Crawford's one-page review of the book (J. Phys. Chem. 50, 288, 1946)."
         }
       ],
       "intensity": "s",
@@ -13789,7 +13789,7 @@
       "wn_start": 1000,
       "wn_end": 3000,
       "short": "Vₒ⁺ → CB ZnO₁₋ₓ",
-      "description": "Not a vibration. An electron trapped in a singly ionized oxygen vacancy of reduced zinc oxide, lifted into the conduction band by the infrared beam itself. It absorbs as one featureless rise about 2000 cm⁻¹ wide running under the whole carbonyl and fingerprint region, so every band drawn on top of it sits on a sloping baseline rather than a flat one. Its maximum reports on the metal-oxide contact: near 1000 cm⁻¹ on zinc oxide alone and near 1500 cm⁻¹ once copper is present. It needs hydrogen to exist, vanishing under nitrogen, and is strongest under methanol synthesis conditions.",
+      "description": "Not a vibration. An electron trapped in a singly ionised oxygen vacancy of reduced zinc oxide, lifted into the conduction band by the infrared beam itself. It absorbs as one featureless rise about 2000 cm⁻¹ wide running under the whole carbonyl and fingerprint region, so every band drawn on top of it sits on a sloping baseline rather than a flat one. Its maximum reports on the metal-oxide contact: near 1000 cm⁻¹ on zinc oxide alone and near 1500 cm⁻¹ once copper is present. It needs hydrogen to exist, vanishing under nitrogen, and is strongest under methanol synthesis conditions.",
       "based_on": [],
       "references": [
         {
@@ -14312,7 +14312,7 @@
           "technique": "raman",
           "laser_nm": 532,
           "form": "lattice",
-          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalized; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 130 cm⁻¹, assigned to an In-O vibration of the InO₆ units (its ref. 36). On Pd/In₂O₃ it sits slightly lower, which the paper attributes to lattice expansion and mode softening as oxygen vacancies form; no shifted position is printed.",
+          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalised; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 130 cm⁻¹, assigned to an In-O vibration of the InO₆ units (its ref. 36). On Pd/In₂O₃ it sits slightly lower, which the paper attributes to lattice expansion and mode softening as oxygen vacancies form; no shifted position is printed.",
           "tags": []
         }
       ],
@@ -14354,7 +14354,7 @@
           "technique": "raman",
           "laser_nm": 532,
           "form": "lattice",
-          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalized; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 306 cm⁻¹, attributed to the bending mode of the InO₆ octahedra.",
+          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalised; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 306 cm⁻¹, attributed to the bending mode of the InO₆ octahedra.",
           "tags": []
         }
       ],
@@ -14396,7 +14396,7 @@
           "technique": "raman",
           "laser_nm": 532,
           "form": "lattice",
-          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalized; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 364 cm⁻¹, assigned to ν(In-O-In). Its intensity grows markedly on Pd/In₂O₃, which the paper attributes in part to more oxygen vacancies, from breaking one of the double oxygen bridges In-O-In.",
+          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalised; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 364 cm⁻¹, assigned to ν(In-O-In). Its intensity grows markedly on Pd/In₂O₃, which the paper attributes in part to more oxygen vacancies, from breaking one of the double oxygen bridges In-O-In.",
           "tags": []
         }
       ],
@@ -14438,7 +14438,7 @@
           "technique": "raman",
           "laser_nm": 532,
           "form": "lattice",
-          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalized; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 493 cm⁻¹, interpreted as the stretching vibrations of the InO₆ octahedra (its ref. 37).",
+          "note": "Fig. 6 (room-temperature visible Raman, 532 nm, 7 mW, 5 s, normalised; cubic In₂O₃ from In(OH)₃ precipitated with NH₄OH, PDF 06-0416, beside Pd-P/In₂O₃ and Pd-I/In₂O₃): 493 cm⁻¹, interpreted as the stretching vibrations of the InO₆ octahedra (its ref. 37).",
           "tags": []
         }
       ],
@@ -14681,7 +14681,7 @@
           "technique": "raman",
           "laser_nm": 488,
           "form": "lattice",
-          "note": "Fig. 1 (anatase nanoparticles, Hombikat UV100, nominal size about 10 nm, as powder on a Si substrate; WITec α-SNOM Raman microscope, 488 nm argon-ion line, ×50 objective, about 0.3 mW): 639 cm⁻¹, labelled E(g); the paper maps the 600–650 cm⁻¹ window to find the anatase particles. The lines serve only as markers to find TiO₂ on red blood cells in Raman maps; the paper labels them after the literature and assigns nothing itself.",
+          "note": "Fig. 1 (anatase nanoparticles, Hombikat UV100, nominal size about 10 nm, as powder on a Si substrate; WITec α-SNOM Raman microscope, 488 nm argon-ion line, ×50 objective, about 0.3 mW): 639 cm⁻¹, labelled E(g); the paper maps the 600 to 650 cm⁻¹ window to find the anatase particles. The lines serve only as markers to find TiO₂ on red blood cells in Raman maps; the paper labels them after the literature and assigns nothing itself.",
           "tags": []
         }
       ],
@@ -15027,7 +15027,7 @@
       "wn_start": 45,
       "wn_end": 85,
       "short": "boson peak SiO₂ glass",
-      "description": "The boson peak, a broad low-frequency Raman band that is a signature of tetrahedrally connected glasses and has no counterpart in the crystal. In silica glass it lies near 50-60 cm⁻¹; distorting the tetrahedra, as light network modifiers do, raises it. Its origin is still debated, the usual reading being rotation of nearly rigid tetrahedra.",
+      "description": "The boson peak, a broad low-frequency Raman band that is a signature of tetrahedrally connected glasses and has no counterpart in the crystal. In silica glass it lies near 50 to 60 cm⁻¹; distorting the tetrahedra, as light network modifiers do, raises it. Its origin is still debated, the usual reading being rotation of nearly rigid tetrahedra.",
       "based_on": [],
       "references": [
         {
@@ -15068,7 +15068,7 @@
           "measured_on": "sio2_fumed",
           "technique": "raman",
           "laser_nm": 532,
-          "note": "Section 3.2 and Fig. 2 (in-situ Raman, 532 nm, 10 mW; dehydrated 8% V₂O₅/SiO₂ on the same fumed silica at 450 °C, during H₂¹⁸O exchange), a band the paper attributes to the silica support: the network bending mode, given as a range, 410-450 cm⁻¹, and among the bulk vibrations that do not shift during ¹⁸O exchange.",
+          "note": "Section 3.2 and Fig. 2 (in-situ Raman, 532 nm, 10 mW; dehydrated 8% V₂O₅/SiO₂ on the same fumed silica at 450 °C, during H₂¹⁸O exchange), a band the paper attributes to the silica support: the network bending mode, given as a range, 410 to 450 cm⁻¹, and among the bulk vibrations that do not shift during ¹⁸O exchange.",
           "tags": []
         },
         {
@@ -15088,7 +15088,7 @@
           "wn": 440,
           "measured_on": "sio2_glass",
           "technique": "raman",
-          "note": "Ch. 2.1 (Neuville, Cicconi, Blanc and Lancry, Raman spectroscopy of glass and glass fibre), pp. 107, 113 and 117: in SiO₂ glass, the band at about 435-440 cm⁻¹, called R in the fibre work, is the symmetric stretch of bridging oxygens, the predominant motion of oxygen in Si-O-Si bonds of five-, six- or higher-membered rings. The chapter adds that whether the motion is a stretch or a bend seems uncertain, but every study points to the oxygen of the Si-O-Si linkage.",
+          "note": "Ch. 2.1 (Neuville, Cicconi, Blanc and Lancry, Raman spectroscopy of glass and glass fibre), pp. 107, 113 and 117: in SiO₂ glass, the band at about 435 to 440 cm⁻¹, called R in the fibre work, is the symmetric stretch of bridging oxygens, the predominant motion of oxygen in Si-O-Si bonds of five-, six- or higher-membered rings. The chapter adds that whether the motion is a stretch or a bend seems uncertain, but every study points to the oxygen of the Si-O-Si linkage.",
           "tags": []
         }
       ],
@@ -15140,7 +15140,7 @@
           "wn": 490,
           "measured_on": "sio2_glass",
           "technique": "raman",
-          "note": "Ch. 2.1 (Neuville, Cicconi, Blanc and Lancry, Raman spectroscopy of glass and glass fibre), pp. 107 and 113: D1 near 485-490 cm⁻¹ (495 in the list of three peaks), breathing of the oxygens, perpendicular to the Si-O-Si plane, in regular but slightly puckered four-membered rings. Absent from the VH spectra of a transversely probed fibre (p. 117).",
+          "note": "Ch. 2.1 (Neuville, Cicconi, Blanc and Lancry, Raman spectroscopy of glass and glass fibre), pp. 107 and 113: D1 near 485 to 490 cm⁻¹ (495 in the list of three peaks), breathing of the oxygens, perpendicular to the Si-O-Si plane, in regular but slightly puckered four-membered rings. Absent from the VH spectra of a transversely probed fibre (p. 117).",
           "tags": []
         }
       ],
@@ -15494,7 +15494,7 @@
           "laser_nm": 532,
           "medium": "gas",
           "form": "free",
-          "note": "Fig. 5 and Fig. 8: the O branch of vibrational N₂, marked on the figure as the blue-side tail of the Q branch and resolved in room-temperature air at 10 atm, where its intensity relative to the Q branch fixes the polarizability ratio (a₀/b₀)² = 0.25. The paper prints no position for it, so none is recorded. In the simulated 30 atm spectra it runs into the pure-rotational H₂ S(8) and S(9) lines, overlapping by 48% at an equivalence ratio of 1.5 and by 65% for S(9). Spontaneous Raman with a pulsed Nd:YAG. The paper never states the line: 532 nm is inferred from its own figure axes, where the 2331 cm⁻¹ N₂ Q branch falls at about 607 nm.",
+          "note": "Fig. 5 and Fig. 8: the O branch of vibrational N₂, marked on the figure as the blue-side tail of the Q branch and resolved in room-temperature air at 10 atm, where its intensity relative to the Q branch fixes the polarisability ratio (a₀/b₀)² = 0.25. The paper prints no position for it, so none is recorded. In the simulated 30 atm spectra it runs into the pure-rotational H₂ S(8) and S(9) lines, overlapping by 48% at an equivalence ratio of 1.5 and by 65% for S(9). Spontaneous Raman with a pulsed Nd:YAG. The paper never states the line: 532 nm is inferred from its own figure axes, where the 2331 cm⁻¹ N₂ Q branch falls at about 607 nm.",
           "tags": []
         }
       ],
@@ -15528,7 +15528,7 @@
           "laser_nm": 532,
           "medium": "gas",
           "form": "free",
-          "note": "Fig. 5 and Fig. 8: the S branch of vibrational N₂, marked on the figure as the red-side tail of the Q branch, recorded in room-temperature air at 10 atm alongside the O branch to fix the polarizability ratio (a₀/b₀)² = 0.25. The paper prints no position for it, so none is recorded. In the simulated 30 atm spectra it overlaps the pure-rotational H₂ S(11) line. Spontaneous Raman with a pulsed Nd:YAG. The paper never states the line: 532 nm is inferred from its own figure axes, where the 2331 cm⁻¹ N₂ Q branch falls at about 607 nm.",
+          "note": "Fig. 5 and Fig. 8: the S branch of vibrational N₂, marked on the figure as the red-side tail of the Q branch, recorded in room-temperature air at 10 atm alongside the O branch to fix the polarisability ratio (a₀/b₀)² = 0.25. The paper prints no position for it, so none is recorded. In the simulated 30 atm spectra it overlaps the pure-rotational H₂ S(11) line. Spontaneous Raman with a pulsed Nd:YAG. The paper never states the line: 532 nm is inferred from its own figure axes, where the 2331 cm⁻¹ N₂ Q branch falls at about 607 nm.",
           "tags": []
         }
       ],
@@ -15836,7 +15836,7 @@
       "wn_start": 802,
       "wn_end": 826,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 2 to J = 4. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 2 to J = 4. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -15871,7 +15871,7 @@
       "wn_start": 1023,
       "wn_end": 1047,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 3 to J = 5. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 3 to J = 5. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -15907,7 +15907,7 @@
       "wn_start": 1234,
       "wn_end": 1258,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 4 to J = 6. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 4 to J = 6. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -15953,7 +15953,7 @@
       "wn_start": 1435,
       "wn_end": 1459,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 5 to J = 7. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 5 to J = 7. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -15999,7 +15999,7 @@
       "wn_start": 1625,
       "wn_end": 1649,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 6 to J = 8. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 6 to J = 8. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -16044,7 +16044,7 @@
       "wn_start": 1802,
       "wn_end": 1826,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 7 to J = 9. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 7 to J = 9. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -16079,7 +16079,7 @@
       "wn_start": 1967,
       "wn_end": 1991,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 8 to J = 10. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 8 to J = 10. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -16114,7 +16114,7 @@
       "wn_start": 2117,
       "wn_end": 2141,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 9 to J = 11. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 9 to J = 11. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -16149,7 +16149,7 @@
       "wn_start": 2254,
       "wn_end": 2278,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 10 to J = 12. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 10 to J = 12. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -16183,7 +16183,7 @@
       "wn_start": 2375,
       "wn_end": 2399,
       "short": "θ(H₂)",
-      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 11 to J = 13. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarizability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
+      "description": "One line of the pure rotational Raman spectrum of hydrogen, the transition from J = 11 to J = 13. Nothing vibrates: the molecule only turns faster, and Raman reaches the change directly through the polarisability. Only ΔJ = +2 arises for pure rotation, since the upper level is by definition the higher one, so this spectrum is an S branch and nothing else. Hydrogen spreads it over more than 2000 cm⁻¹, with lines about 180 cm⁻¹ apart, which is why they are carried one by one.",
       "based_on": [],
       "references": [
         {
@@ -16481,7 +16481,7 @@
           "medium": "gas",
           "form": "free",
           "tags": [],
-          "note": "Sect. 4.3 and Figs. 11–13: the rotational structure either side of the sharp Q branch of the octad. The paper names neither the branches nor their positions, so nothing is recorded as a position here. The O branch is carried because a spherical top allows it: the wing on this side holds O lines as well as P, and the earlier reading of that wing as P alone named only the nearer half. Spontaneous Raman of ¹²CH₄ in a gas cell at about one amagat, 4 W argon-ion laser. Laser line assumed, not reported: 515 nm is the strongest green argon-ion line."
+          "note": "Sect. 4.3 and Figs. 11 to 13: the rotational structure either side of the sharp Q branch of the octad. The paper names neither the branches nor their positions, so nothing is recorded as a position here. The O branch is carried because a spherical top allows it: the wing on this side holds O lines as well as P, and the earlier reading of that wing as P alone named only the nearer half. Spontaneous Raman of ¹²CH₄ in a gas cell at about one amagat, 4 W argon-ion laser. Laser line assumed, not reported: 515 nm is the strongest green argon-ion line."
         }
       ],
       "intensity": "w",
@@ -16514,7 +16514,7 @@
           "medium": "gas",
           "form": "free",
           "tags": [],
-          "note": "Sect. 4.3 and Figs. 11–13: the rotational structure either side of the sharp Q branch of the octad. The paper names neither the branches nor their positions, so nothing is recorded as a position here. The S branch is carried because a spherical top allows it: the wing on this side holds S lines as well as R, and the earlier reading of that wing as R alone named only the nearer half. Spontaneous Raman of ¹²CH₄ in a gas cell at about one amagat, 4 W argon-ion laser. Laser line assumed, not reported: 515 nm is the strongest green argon-ion line."
+          "note": "Sect. 4.3 and Figs. 11 to 13: the rotational structure either side of the sharp Q branch of the octad. The paper names neither the branches nor their positions, so nothing is recorded as a position here. The S branch is carried because a spherical top allows it: the wing on this side holds S lines as well as R, and the earlier reading of that wing as R alone named only the nearer half. Spontaneous Raman of ¹²CH₄ in a gas cell at about one amagat, 4 W argon-ion laser. Laser line assumed, not reported: 515 nm is the strongest green argon-ion line."
         }
       ],
       "intensity": "w",

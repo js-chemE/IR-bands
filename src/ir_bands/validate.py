@@ -80,15 +80,11 @@ def _word_count(text: str | None) -> int:
     return len(_TAG_RE.sub(" ", text).split())
 
 
-def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
-    """Raise ValueError on any structural problem.
+def _check_ids(dataset: Dataset, errors: list[str]) -> None:
+    """Band ids are unique and every claim carries its own, never reused, number.
 
-    If `references` is given, also checks that every band's reference keys
-    resolve. Without it, reference-key validation is skipped (used during
-    early development before references.bib exists).
+    Problems are appended to the lists passed in; nothing is returned.
     """
-    errors: list[str] = []
-
     # 1. Unique band IDs
     seen: dict[str, int] = {}
     for i, b in enumerate(dataset.bands):
@@ -97,7 +93,6 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
         else:
             seen[b.id] = i
 
-    id_set = set(seen)
 
     # 1b. Every claim carries its own number, unique and never reused.
     #     The numbers are handed out from metadata.next_claim_id, which
@@ -137,6 +132,12 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
             f"numbers and set metadata.next_claim_id to {start + len(unnumbered)}: {hint}"
         )
 
+
+def _check_groups(dataset: Dataset, errors: list[str]) -> None:
+    """Group keys exist, every group sits in exactly one lane, and every set names real groups.
+
+    Problems are appended to the lists passed in; nothing is returned.
+    """
     # 2. Group keys exist
     for b in dataset.bands:
         if b.group not in dataset.groups:
@@ -183,8 +184,13 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
             if ph not in VALID_PHASES:
                 errors.append(f"Set {gs.key}: phase {ph!r} is not one of {sorted(VALID_PHASES)}")
 
+
+def _check_links_and_fields(dataset: Dataset, errors: list[str], warnings: list[str], id_set: set[str], branch_group_set: set[str]) -> None:
+    """Links between bands resolve (based_on, Fermi partners, isotopologues) and field values are valid.
+
+    Problems are appended to the lists passed in; nothing is returned.
+    """
     # 3. based_on cross-references resolve (band_id or branch_group)
-    branch_group_set = {b.branch_group for b in dataset.bands if b.branch_group}
     for b in dataset.bands:
         for bo in b.based_on:
             if bo.band_id is not None and bo.band_id not in id_set:
@@ -197,7 +203,6 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
                 )
 
     # 4. Combinations SHOULD have non-empty based_on (warning only)
-    warnings: list[str] = []
     for b in dataset.bands:
         if b.is_derived and not b.based_on:
             warnings.append(f"Band {b.id}: combination has no based_on entries")
@@ -286,6 +291,12 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
         if b.wn_max < b.wn_min:
             errors.append(f"Band {b.id}: wn_max < wn_min")
 
+
+def _check_text(dataset: Dataset, warnings: list[str], id_set: set[str], branch_group_set: set[str]) -> None:
+    """Text fields keep to the editorial rules: length, Unicode instead of markup, no stray underscores.
+
+    Problems are appended to the lists passed in; nothing is returned.
+    """
     # 8. Editorial length limits (warning only). Prose that overflows the
     #    tooltip is a content problem, not a structural one, so it never fails
     #    the build. See the Style guide page for the writing rules themselves.
@@ -356,6 +367,12 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
                     f"text is a subscript that was never typed: {fix}"
                 )
 
+
+def _check_cross_file(dataset: Dataset, errors: list[str], warnings: list[str]) -> None:
+    """Keys into the species and surfaces tables resolve, and claims fit their band.
+
+    Problems are appended to the lists passed in; nothing is returned.
+    """
     # 11. Cross-file keys resolve: species and surfaces.
     #     Skipped when the table is empty, the same way reference-key
     #     validation is skipped without a references map, so the loader still
@@ -447,6 +464,12 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
                 f"species {parent.species!r} rather than {b.species!r}"
             )
 
+
+def _check_reference_keys(dataset: Dataset, references: dict | None, errors: list[str]) -> None:
+    """Every claim cites a key that references.bib holds.
+
+    Problems are appended to the lists passed in; nothing is returned.
+    """
     # 15. Reference keys resolve (if a references map is provided)
     if references is not None:
         for b in dataset.bands:
@@ -455,6 +478,40 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
                     errors.append(
                         f"Band {b.id}: reference key {ref.key!r} not found in references.bib"
                     )
+
+
+def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
+    """Raise ValueError on any structural problem.
+
+    If `references` is given, also checks that every band's reference keys
+    resolve. Without it, reference-key validation is skipped (used during
+    early development before references.bib exists).
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset.
+    references : dict | None
+        Parsed references by citekey. None skips the citekey check.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+    # The two key sets the checks look things up in.
+    id_set = {b.id for b in dataset.bands}
+    branch_group_set = {b.branch_group for b in dataset.bands if b.branch_group}
+
+    # Run in this order: it is the order the messages are printed in.
+    _check_ids(dataset, errors)
+    _check_groups(dataset, errors)
+    _check_links_and_fields(dataset, errors, warnings, id_set, branch_group_set)
+    _check_text(dataset, warnings, id_set, branch_group_set)
+    _check_cross_file(dataset, errors, warnings)
+    _check_reference_keys(dataset, references, errors)
 
     if errors:
         msg = "Dataset validation failed:\n  " + "\n  ".join(errors)
@@ -471,7 +528,18 @@ def validate_dataset(dataset: Dataset, references: dict | None = None) -> None:
 
 
 def branch_group_members_for(dataset: Dataset) -> dict[str, list[Band]]:
-    """Bands grouped by their branch_group key, skipping the unbranched ones."""
+    """Bands grouped by their branch_group key, skipping the unbranched ones.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset.
+
+    Returns
+    -------
+    dict
+        Bands by branch_group key.
+    """
     groups: dict[str, list[Band]] = {}
     for b in dataset.bands:
         if b.branch_group:
@@ -507,6 +575,16 @@ def check_phase(dataset: Dataset) -> list[str]:
     claim on them was a neon matrix, and the silica overtone said "surface"
     where its claims say "solid". This prints those rather than silently
     keeping two answers to one question.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     warnings: list[str] = []
     for b in dataset.bands:
@@ -563,6 +641,16 @@ def check_branches(dataset: Dataset) -> list[str]:
 
     Computational claims are ignored: a calculation has no technique in the
     sense that matters here and would otherwise excuse a band from the check.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     warnings: list[str] = []
     for b in dataset.bands:
@@ -588,6 +676,16 @@ def surface_warnings(surfaces: dict[str, Surface]) -> list[str]:
     Elements are typed once: a record authors only what its parts and its
     refined parent do not give it. Anything more is a second copy that can
     drift, so it is reported (not rejected).
+
+    Parameters
+    ----------
+    surfaces : dict[str, Surface]
+        The surfaces table, by key.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     out: list[str] = []
     for s in surfaces.values():
@@ -618,6 +716,25 @@ def validate_vibrations(
     Molecule.species is back-filled from Species.molecule, and Band.topology is
     checked against the topologies that species' molecule declares. Returns the
     warnings that are not errors.
+
+    Parameters
+    ----------
+    vib : Vibrations
+        The loaded vibrations data: molecules, topologies and modes.
+    dataset : Dataset
+        The loaded band dataset.
+    references : dict | None
+        Parsed references by citekey. None skips the citekey check.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
     """
     errors = link_modes_to_bands(vib, dataset)
     warnings: list[str] = []

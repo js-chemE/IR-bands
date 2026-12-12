@@ -1,3 +1,4 @@
+import { mount } from 'svelte';
 import App from './App.svelte';
 import { installTokens } from './lib/tokens';
 // The Knowledge page's formula boxes are typeset by KaTeX, which needs its
@@ -8,6 +9,7 @@ import 'katex/dist/katex.min.css';
 // renders, so every component can style itself with var(--...).
 installTokens();
 
-const app = new App({ target: document.getElementById('app')! });
+// Svelte 5 mounts a component with mount(); `new App()` no longer exists.
+const app = mount(App, { target: document.getElementById('app')! });
 
 export default app;

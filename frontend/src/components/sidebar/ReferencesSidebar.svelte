@@ -51,7 +51,7 @@
 <Divider strong />
 
 <section>
-  <h3>Group by</h3>
+  <h3>Group By</h3>
   <Dropdown
     value={$refGroupBy}
     options={GROUP_DIMS.map(d => ({ value: d.key, label: d.label, title: d.hint }))}
@@ -61,7 +61,7 @@
 </section>
 
 <section>
-  <h3>Then by</h3>
+  <h3>Then By</h3>
   <Dropdown
     value={$refThenBy}
     options={GROUP_DIMS.filter(d => d.key !== $refGroupBy).map(d => ({ value: d.key, label: d.label, title: d.hint }))}

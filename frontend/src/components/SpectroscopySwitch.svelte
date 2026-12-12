@@ -18,7 +18,7 @@
 
   const SIDES: { value: Spectroscopy; label: string; title: string }[] = [
     { value: 'ir', label: 'IR', title: 'Infrared: bands need a changing dipole' },
-    { value: 'raman', label: 'Raman', title: 'Raman: bands need a changing polarizability' },
+    { value: 'raman', label: 'Raman', title: 'Raman: bands need a changing polarisability' },
   ];
 </script>
 

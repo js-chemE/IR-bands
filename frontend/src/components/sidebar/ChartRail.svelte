@@ -48,7 +48,7 @@
     : 'Infrared selection rules. Click for Raman'}
 >{$spectroscopy === 'raman' ? 'R' : 'IR'}</button>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mini-btn-wrap"
   on:mouseenter={() => openFly('colour')} on:mouseleave={closeFly}>
   <button class="page-mini-btn ctl-btn" aria-label="Appearance"
@@ -59,7 +59,7 @@
       {#each COLOR_DIM_OPTIONS as o}
         <button class="fly-item" class:fly-on={$colorDim === o.dim}
           on:click={() => { setColorDim(o.dim); $flyOpen = null; }}
-        >Color by {o.label.toLowerCase()}</button>
+        >Colour by {o.label.toLowerCase()}</button>
       {/each}
       <div class="fly-rule"></div>
       <button class="fly-item" class:fly-on={$showRegions}
@@ -69,7 +69,7 @@
   {/if}
 </div>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mini-btn-wrap"
   on:mouseenter={() => openFly('axis')} on:mouseleave={closeFly}>
   <button class="page-mini-btn ctl-btn is-text" aria-label="X axis"
@@ -103,7 +103,7 @@
      what a band with none left does. Each flyout is its section at
      its smallest: the technique families and the calculations, the
      phase rows, the element symbols. -->
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mini-btn-wrap"
   on:mouseenter={() => openFly('techniques')} on:mouseleave={closeFly}>
   <button class="page-mini-btn ctl-btn" aria-label="Techniques"
@@ -126,7 +126,7 @@
   {/if}
 </div>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mini-btn-wrap"
   on:mouseenter={() => openFly('phases')} on:mouseleave={closeFly}>
   <button class="page-mini-btn ctl-btn" aria-label="Species state"
@@ -148,7 +148,7 @@
   {/if}
 </div>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mini-btn-wrap"
   on:mouseenter={() => openFly('elements')} on:mouseleave={closeFly}>
   <button class="page-mini-btn ctl-btn" aria-label="Specimen elements"
@@ -171,7 +171,7 @@
   {/if}
 </div>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mini-btn-wrap"
   on:mouseenter={() => openFly('endis')} on:mouseleave={closeFly}>
   <button class="page-mini-btn ctl-btn" aria-label="Band states"
@@ -198,7 +198,7 @@
   {/if}
 </div>
 
-<!-- svelte-ignore a11y-no-static-element-interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="mini-btn-wrap"
   on:mouseenter={() => openFly('groups')} on:mouseleave={closeFly}>
   <button class="page-mini-btn ctl-btn" aria-label="Species families"

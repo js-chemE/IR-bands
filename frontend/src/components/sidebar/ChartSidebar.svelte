@@ -69,7 +69,7 @@
   <Dropdown
     value={$colorDim}
     options={COLOR_DIM_OPTIONS.map(o => ({ value: o.dim, label: `Color by ${o.label.toLowerCase()}` }))}
-    label="Color by"
+    label="Colour by"
     on:change={e => pickColorDim(e.detail.value)}
   />
   <!-- The one look here is the regions'. The looks of the inactive

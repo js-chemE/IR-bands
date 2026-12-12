@@ -18,7 +18,7 @@
     "tip": "Measured by diffuse reflectance infrared spectroscopy (DRIFTS)."
   },
   "raman": {
-    "tip": "A Raman shift rather than an infrared absorption: the same vibrational energy, seen through the polarizability rather than the dipole."
+    "tip": "A Raman shift rather than an infrared absorption: the same vibrational energy, seen through the polarisability rather than the dipole."
   },
   "stokes": {
     "tip": "Read on the Stokes side of the laser line, where the photon leaves redder by the mode's energy: the usual side, and the stronger one. Tagged only where the source says which side it measured."

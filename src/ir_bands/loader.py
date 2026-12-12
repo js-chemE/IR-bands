@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable, Iterable
 from pathlib import Path
+from typing import Any
 
 from ir_bands.schema import (
     Band,
@@ -44,7 +46,18 @@ _JSONC_PATTERN = re.compile(
 
 
 def strip_jsonc_comments(text: str) -> str:
-    """Remove // and /* */ comments from JSONC text, preserving strings."""
+    """Remove // and /* */ comments from JSONC text, preserving strings.
+
+    Parameters
+    ----------
+    text : str
+        JSONC source text.
+
+    Returns
+    -------
+    str
+        The text without comments.
+    """
     def _replace(m: re.Match) -> str:
         s = m.group(0)
         return s if s.startswith('"') else ""
@@ -52,7 +65,23 @@ def strip_jsonc_comments(text: str) -> str:
 
 
 def load_jsonc(path: str | Path) -> dict:
-    """Load and parse a .jsonc file."""
+    """Load and parse a .jsonc file.
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    dict
+        The parsed content.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
+    """
     text = Path(path).read_text(encoding="utf-8")
     cleaned = strip_jsonc_comments(text)
     try:
@@ -73,7 +102,7 @@ def load_jsonc(path: str | Path) -> dict:
         ) from e
 
 
-def _parse_reference(raw) -> Reference | None:
+def _parse_reference(raw: str | dict[str, Any]) -> Reference | None:
     """Normalize one references[] entry into a Reference.
 
     Accepts either a bare BibTeX key string (shorthand for {key}) or an
@@ -150,6 +179,21 @@ def load_dataset(path: str | Path) -> Dataset:
     """Load the band dataset from a JSONC file. Nothing is validated here:
     build.py attaches the species and surfaces tables first, then calls
     validate.validate_dataset with every cross-file key in scope.
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    Dataset
+        The dataset as schema objects, not yet validated.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
     """
     raw = load_jsonc(path)
 
@@ -231,13 +275,35 @@ def _parse_molecule(raw: dict) -> Molecule:
 
 
 def load_vibrations(path: str | Path) -> Vibrations:
-    """Load the vibrations content (molecules + their named modes)."""
+    """Load the vibrations content (molecules + their named modes).
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    Vibrations
+        Molecules with their topologies and modes.
+    """
     raw = load_jsonc(path)
     return Vibrations(molecules=[_parse_molecule(m) for m in raw.get("molecules", [])])
 
 
-def as_list(value) -> list:
-    """Normalize the scalar-or-array fields (measured_on, wn) to a list."""
+def as_list(value: Any) -> list[Any]:
+    """Normalize the scalar-or-array fields (measured_on, wn) to a list.
+
+    Parameters
+    ----------
+    value : Any
+        A scalar, a list, or None.
+
+    Returns
+    -------
+    list
+        The value as a list. Empty for None.
+    """
     if value is None:
         return []
     return list(value) if isinstance(value, list) else [value]
@@ -255,7 +321,23 @@ VALID_TECHNIQUE_FAMILIES = {"infrared", "raman", "computational"}
 
 
 def load_techniques(path: str | Path) -> dict[str, dict]:
-    """Load the Technique records from data/techniques.jsonc, in file order."""
+    """Load the Technique records from data/techniques.jsonc, in file order.
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    dict
+        Technique records by key, in file order.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
+    """
     table = dict(load_jsonc(path).get("techniques", {}))
     errors = []
     for key, rec in table.items():
@@ -274,7 +356,13 @@ def load_techniques(path: str | Path) -> dict[str, dict]:
 
 
 def install_techniques(table: dict[str, dict]) -> None:
-    """Make the Technique table the one list the rest of the build checks against."""
+    """Make the Technique table the one list the rest of the build checks against.
+
+    Parameters
+    ----------
+    table : dict[str, dict]
+        The Technique records, by key.
+    """
     VALID_TECHNIQUES.clear()
     VALID_TECHNIQUES.update(table)
     RAMAN_TECHNIQUES.clear()
@@ -284,7 +372,18 @@ def install_techniques(table: dict[str, dict]) -> None:
 
 
 def load_elements(path: str | Path) -> dict[str, dict]:
-    """Load the Element entity from data/elements.jsonc: symbol -> record."""
+    """Load the Element entity from data/elements.jsonc: symbol -> record.
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    dict
+        Element records by symbol.
+    """
     return dict(load_jsonc(path).get("elements", {}))
 
 
@@ -296,6 +395,23 @@ def load_surfaces(path: str | Path, elements: dict | None = None) -> dict[str, S
     level, a refinement names what it adds, and neither link loops. Then
     computes each record's `all_elements` (the closure over parts and the
     refined parent) and its `lineage` (the refinement chain upward).
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+    elements : dict | None
+        The element table from data/elements.jsonc, by symbol.
+
+    Returns
+    -------
+    dict
+        Surfaces by key, with `all_elements` and `lineage` filled in.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
     """
     raw = load_jsonc(path)
     surfaces = {
@@ -353,7 +469,8 @@ def load_surfaces(path: str | Path, elements: dict | None = None) -> dict[str, S
                 )
 
     # Neither link may loop: walk each from every record.
-    def loops(start: str, nxt) -> bool:
+    def loops(start: str, nxt: Callable[[str], Iterable[str]]) -> bool:
+        """True if following `nxt` from `start` leads back to `start`."""
         seen, stack = set(), list(nxt(start))
         while stack:
             k = stack.pop()
@@ -374,6 +491,7 @@ def load_surfaces(path: str | Path, elements: dict | None = None) -> dict[str, S
 
     cache: dict[str, set[str]] = {}
     def closure(key: str, trail: frozenset = frozenset()) -> set[str]:
+        """Every element the record contains, through its parts and the record it refines."""
         if key in cache:
             return cache[key]
         s = surfaces[key]
@@ -396,6 +514,7 @@ def load_surfaces(path: str | Path, elements: dict | None = None) -> dict[str, S
     # One compound or a composite, read off what a material is made of:
     # only ionic sites, through its parts and the record it refines.
     def made_of(key: str) -> list[Surface]:
+        """The site records a material is made of, through its parts and the record it refines."""
         out, k = [], key
         while k:
             out += [surfaces[p] for p in surfaces[k].parts]
@@ -424,6 +543,16 @@ def load_species(path: str | Path) -> dict[str, Species]:
 
     `molecule` is validated against vibrations.jsonc later, in
     validate_vibrations(), which is where both files are in scope.
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    dict
+        Species by key.
     """
     raw = load_jsonc(path)
     return {
@@ -445,6 +574,21 @@ def load_tags(path: str | Path) -> dict:
     validated against the tags actually used in bands.jsonc/vibrations.jsonc,
     just checked for basic shape so a typo'd entry fails loudly at build time
     rather than silently rendering no tooltip.
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    dict
+        Tag tooltips: ``{tag: {"tip": str}}``.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
     """
     raw = load_jsonc(path)
     tags = raw.get("tags", {})

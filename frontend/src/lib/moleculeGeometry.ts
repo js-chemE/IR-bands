@@ -1632,7 +1632,7 @@ export function mullikenDegeneracy(symbol: string): number {
 export const VIBRATIONAL_SYMMETRY: Record<string, Record<string, PointCloudSymmetry>> = {
   co2: {
     gas: {
-      pointCloud: '3 atoms in a straight line, O-C-O, with C at the centroid and the two O\'s equivalent through it, a center of inversion, giving the full linear D∞h point group (not just C∞v, which a heteronuclear linear molecule like CO is limited to).',
+      pointCloud: '3 atoms in a straight line, O-C-O, with C at the centroid and the two O\'s equivalent through it, a centre of inversion, giving the full linear D∞h point group (not just C∞v, which a heteronuclear linear molecule like CO is limited to).',
       terms: [
         { symbol: 'Σ<sub>g</sub>⁺', count: 1 },
         { symbol: 'Σ<sub>u</sub>⁺', count: 1 },
@@ -1642,7 +1642,7 @@ export const VIBRATIONAL_SYMMETRY: Record<string, Record<string, PointCloudSymme
   },
   co: {
     gas: {
-      pointCloud: '2 atoms, necessarily collinear, a C∞ axis along the bond plus an infinite set of mirror planes containing it, but no inversion center (the two atoms are different elements), giving C∞v rather than D∞h.',
+      pointCloud: '2 atoms, necessarily collinear, a C∞ axis along the bond plus an infinite set of mirror planes containing it, but no inversion centre (the two atoms are different elements), giving C∞v rather than D∞h.',
       terms: [
         { symbol: 'Σ⁺', count: 1 },
       ],

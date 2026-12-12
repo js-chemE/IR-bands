@@ -145,7 +145,7 @@
       "kind": "metal",
       "element": "Cu",
       "oxidation_state": 0,
-      "note": "Metallic copper. Carries ν(CO) roughly 40–80 cm⁻¹ below the Cu⁺ carbonyl."
+      "note": "Metallic copper. Carries ν(CO) roughly 40 to 80 cm⁻¹ below the Cu⁺ carbonyl."
     },
     "cu_110": {
       "label": "Cu⁰(110)",
@@ -510,7 +510,7 @@
       "refines": "o_vac",
       "kind": "defect",
       "charge": 1,
-      "note": "An oxygen vacancy that has given up one of its two electrons, the donor centre whose photoionization to the conduction band is the broad electronic absorption under an operando Cu/ZnO spectrum. Its concentration, not just its existence, is what the band measures."
+      "note": "An oxygen vacancy that has given up one of its two electrons, the donor centre whose photoionisation to the conduction band is the broad electronic absorption under an operando Cu/ZnO spectrum. Its concentration, not just its existence, is what the band measures."
     },
     "zn_ovac_hf": {
       "label": "Zn–Vₒ–Hf",

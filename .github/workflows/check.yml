@@ -1,0 +1,70 @@
+# Checks every push and pull request: the data build, the tests, the
+# frontend type check and build, and a secret scan. It reads the repository
+# and writes nothing back; GitHub Pages still serves the committed docs/.
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      # Full history, so the secret scan sees every commit of the push.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      # The build fails on invalid data. Afterwards nothing may differ from
+      # what is committed: a diff means docs/data was not rebuilt, or a raw
+      # Zotero paste in references.bib was not cleaned before committing.
+      - name: Data build is clean and committed
+        run: |
+          python build.py
+          git diff --exit-code -- data docs/data
+
+      - name: Tests
+        run: python -m unittest discover tests
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Type check
+        run: npx svelte-check --tsconfig ./tsconfig.json --fail-on-warnings
+
+      - name: Known vulnerabilities in what ships
+        run: npm audit --omit=dev
+
+      # Builds into the runner only; the committed bundle is not compared,
+      # because file hashes differ between machines.
+      - name: Build
+        run: npx vite build

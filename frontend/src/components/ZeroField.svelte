@@ -112,7 +112,7 @@
     {#each RAMAN_LASERS as l (l.nm)}
       {@const c = lightTint(l.nm)}
       <!-- mousedown, so the pick lands before the field's blur closes the list. -->
-      <!-- svelte-ignore a11y-click-events-have-key-events -->
+      <!-- svelte-ignore a11y_click_events_have_key_events -->
       <li
         role="option"
         aria-selected={isPicked(l.nm)}

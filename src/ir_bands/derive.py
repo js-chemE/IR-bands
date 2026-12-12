@@ -30,13 +30,24 @@ def tag_fermi_pairs(dataset: Dataset) -> list[str]:
     branch_group, and a band never sets both. One-sided links are left
     untagged and reported as warnings: returned here rather than printed,
     so the caller controls how build output looks.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     branch_group_members: dict[str, list[str]] = {}
     for b in dataset.bands:
         if b.branch_group:
             branch_group_members.setdefault(b.branch_group, []).append(b.id)
 
-    def fermi_targets(b) -> set[str]:
+    def fermi_targets(b: Band) -> set[str]:
+        """Ids of the bands this band names as its Fermi partner, directly or through a group."""
         if b.fermi_partner:
             return {b.fermi_partner}
         if b.fermi_partner_group:
@@ -74,6 +85,16 @@ def tag_branch_groups(dataset: Dataset) -> list[str]:
     turns the molecule by dJ = +/-1, and O/S or O/Q/S in Raman, where two
     photons turn it by dJ = +/-2. A key used by only one band is most likely
     a typo or a forgotten sibling, reported as a warning rather than tagged.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     groups: dict[str, list[Band]] = {}
     for b in dataset.bands:
@@ -118,6 +139,16 @@ def share_branch_modes(dataset: Dataset) -> list[str]:
     it; the rest are filled from whichever sibling has one. Two siblings
     naming DIFFERENT modes is a real authoring error and is reported, since it
     means one of the two is in the wrong branch_group.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     groups: dict[str, list[Band]] = {}
     for b in dataset.bands:
@@ -163,6 +194,16 @@ def spread_degeneracy(dataset: Dataset) -> list[str]:
     would be forgotten on some. Transitive, because a combination built on a
     combination is no less degenerate, and a fixed point rather than one pass
     for the same reason.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     TAG = "degenerated"
     by_id = {b.id: b for b in dataset.bands}
@@ -211,6 +252,11 @@ def tag_fundamentals(dataset: Dataset) -> None:
     all: H2's rotational S(3) sits at 1035 cm-1, nowhere near its 4160 cm-1
     fundamental, precisely because it is not one. An IR-inactive mode is a
     fundamental too: being forbidden does not stop it being the first step.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
     """
     for b in dataset.bands:
         if b.vibration.category in ("combination", "electronic", "rotational"):
@@ -238,6 +284,11 @@ def tag_calculated_only(dataset: Dataset) -> None:
     Spectroscopy does not enter into it. A calculation has no sampling
     geometry, so it is neither an infrared nor a Raman claim, and a band
     resting on one alone is unmeasured in both views equally.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
     """
     for b in dataset.bands:
         if not b.references:
@@ -268,6 +319,16 @@ def tag_isotopologues(dataset: Dataset) -> list[str]:
     is no reciprocity or group cardinality left to check by this point, but
     keeps the same signature as the other two taggers so build.py can treat
     all three identically.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     for b in dataset.bands:
         if not b.isotopologue_of or not b.isotope:
@@ -299,6 +360,16 @@ def tag_techniques(dataset: Dataset) -> list[str]:
     orders the legend and still groups the filter. "infrared", "raman" and
     "computational" still appear as chips because they are technique values
     in their own right, not because they are families.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     for b in dataset.bands:
         for ref in b.references:
@@ -322,6 +393,16 @@ def tag_phases(dataset: Dataset) -> list[str]:
     field are a backlog, not a fault worth printing hundreds of times. A
     "dissolved" claim outside a liquid is reported, since a solute needs a
     solvent.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     warnings: list[str] = []
     no_medium = no_form = total = 0
@@ -362,6 +443,16 @@ def tag_lasers(dataset: Dataset) -> list[str]:
 
     Warns where the field is set on a claim that is not Raman. A wavelength
     means the excitation line, and an infrared claim has no such thing.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     warnings: list[str] = []
     for b in dataset.bands:
@@ -397,6 +488,16 @@ def tag_scattering(dataset: Dataset) -> list[str]:
 
     Warns where the field is set on a claim that is not Raman: an absorption
     has no laser line to be on either side of.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     warnings: list[str] = []
     for b in dataset.bands:
@@ -425,6 +526,16 @@ def assign_reference_uids(dataset: Dataset) -> list[str]:
     an ordinal is appended only where one paper makes several claims about the
     same band (which happens three times today, all of them a second site or
     a second reported position).
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     for b in dataset.bands:
         seen: dict[str, int] = {}
@@ -438,7 +549,20 @@ def assign_reference_uids(dataset: Dataset) -> list[str]:
 def surface_contents(key: str, surfaces: dict[str, Surface]) -> set[str]:
     """Every record `key` is made of, through parts and through the records
     it and its parts refine: what makes Al2O3 a part of Ru/Al2O3 when the
-    specimen lists only gamma-Al2O3."""
+    specimen lists only gamma-Al2O3.
+
+    Parameters
+    ----------
+    key : str
+        Key of the surface record to expand.
+    surfaces : dict[str, Surface]
+        The surfaces table, by key.
+
+    Returns
+    -------
+    set of str
+        Keys of every record the surface is made of.
+    """
     out: set[str] = set()
     stack = [key]
     while stack:
@@ -467,6 +591,16 @@ def derive_claim_elements(dataset: Dataset) -> list[str]:
 
     Warns where one claim names two specimens: one row is one measurement on
     one solid, and two unrelated materials in it are two claims in one.
+
+    Parameters
+    ----------
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     warnings: list[str] = []
     surf = dataset.surfaces
@@ -520,6 +654,18 @@ def derive_band_symmetry(vib: Vibrations, dataset: Dataset) -> list[str]:
     agree on one value; a band whose modes disagree, a degenerate pair of
     different species say, is left without one rather than given a guess.
     An authored value wins, and a disagreement with the modes is reported.
+
+    Parameters
+    ----------
+    vib : Vibrations
+        The loaded vibrations data: molecules, topologies and modes.
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Warnings to print. Empty when there is nothing to report.
     """
     warnings: list[str] = []
     modes = {m.id: m for mol in vib.molecules for m in mol.modes}
@@ -569,6 +715,18 @@ def link_modes_to_bands(vib: Vibrations, dataset: Dataset) -> list[str]:
 
     Returns a list of error strings (doesn't raise) so the caller can fold
     them into one combined validation error alongside its own checks.
+
+    Parameters
+    ----------
+    vib : Vibrations
+        The loaded vibrations data: molecules, topologies and modes.
+    dataset : Dataset
+        The loaded band dataset. Changed in place.
+
+    Returns
+    -------
+    list of str
+        Errors found while linking. Empty when every link resolves.
     """
     errors: list[str] = []
 
@@ -585,6 +743,7 @@ def link_modes_to_bands(vib: Vibrations, dataset: Dataset) -> list[str]:
                 errors.append(f"Band {b.id}: vibration_modes entry {mid!r} is not a known mode id")
 
     def parent_bands(b: Band) -> list[Band]:
+        """The bands this band is built on, one level up."""
         parents: list[Band] = []
         for bo in b.based_on:
             if bo.band_id is not None and bo.band_id in band_ids:

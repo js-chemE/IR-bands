@@ -124,7 +124,7 @@
       {@const bTags = getBandTags(b)}
       {@const cTags = [...new Set(b.references.flatMap(r => r.tags))]}
       {@const expanded = !bandsCollapsible || expandedBands.has(i)}
-      <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+      <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
       <div
         class="band-box"
         class:band-box-btn={bandsCollapsible}
@@ -152,7 +152,7 @@
         {/if}
         {#if expanded}
           {#if b.description}
-            <div class="band-desc">{@html b.description}</div>
+            <div class="band-desc">{b.description}</div>
           {/if}
           <div class="citation-line">
             {b.references.length} citation{b.references.length !== 1 ? 's' : ''} backing this band

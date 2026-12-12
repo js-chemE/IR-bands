@@ -3,7 +3,6 @@
   // The same drawings the collapsed sidebar uses, so a reader who learns a
   // symbol here recognises it in the rail.
   import Icon from './Icon.svelte';
-  import TuDelftLogo from './TuDelftLogo.svelte';
 
   /** Live scope line: what the atlas currently covers, and how much of it. */
   export let bandCount = 0;
@@ -71,7 +70,7 @@
       <h2 class="card-title">Band Chart</h2>
       <p class="card-desc">
         Interactive spectral map with zoom, pan, group filtering, and per-band
-        reference tooltips. Color by group, vibration type, atoms, or citation count.
+        reference tooltips. Colour by group, vibration type, atoms, or citation count.
       </p>
       <span class="card-cta" style="color:var(--accent-blue-fg)">Open chart →</span>
     </button>
@@ -111,16 +110,9 @@
     infrared and Raman, gas-phase and adsorbed.
   </p>
 
-  <div class="affiliation"><TuDelftLogo height={64} /></div>
 </main>
 
 <style>
-  /* Bottom left, where the brand guide prefers the logo. */
-  .affiliation {
-    align-self: flex-start;
-    margin-top: 28px;
-  }
-
   .home {
     min-height: 100%;
     display: flex;

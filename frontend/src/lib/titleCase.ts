@@ -17,8 +17,9 @@ const MINOR = new Set([
 /** A symbol that keeps its case: a variable or a unit, not a word. */
 const KEEP = new Set(['kT', 'v', 'cm⁻¹', 'pH']);
 
-const capitalise = (part: string) =>
-  /^[a-z]/.test(part) ? part[0].toUpperCase() + part.slice(1) : part;
+// Capitalise the first letter, also behind an opening bracket or quote: "(metals)".
+const capitalise = (part: string): string =>
+  part.replace(/^([("“‘']*)([a-z])/, (_, lead: string, c: string) => lead + c.toUpperCase());
 
 export function titleCase(text: string): string {
   const words = text.split(' ');
@@ -28,7 +29,11 @@ export function titleCase(text: string): string {
       const opens = i === 0 || /:$/.test(words[i - 1]);
       if (!opens && i < words.length - 1 && MINOR.has(w)) return w;
       // Hyphens and en dashes join words that are each capitalised.
-      return w.split(/(?<=[-–])/).map(capitalise).join('');
+      // A minor word inside a compound stays small: Band-to-Band.
+      return w
+        .split(/(?<=[-–])/)
+        .map((part, k) => (k > 0 && MINOR.has(part.replace(/[-–]$/, '')) ? part : capitalise(part)))
+        .join('');
     })
     .join(' ');
 }

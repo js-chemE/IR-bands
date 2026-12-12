@@ -30,6 +30,21 @@ def clean_bib_text(text: str) -> tuple[str, dict[str, int]]:
 
     Walks the file by brace depth, so a value that runs over several lines is
     kept or dropped whole. Entries, keys and the kept fields are untouched.
+
+    Parameters
+    ----------
+    text : str
+        Content of a .bib file.
+
+    Returns
+    -------
+    tuple
+        The cleaned text, and how often each removed field occurred.
+
+    Raises
+    ------
+    ValueError
+        If the data breaks a rule that the build cannot go on without.
     """
     out: list[str] = []
     dropped: dict[str, int] = {}
@@ -57,7 +72,18 @@ def clean_bib_text(text: str) -> tuple[str, dict[str, int]]:
 
 def clean_bib_file(path: str | Path) -> dict[str, int]:
     """Clean a .bib in place (see clean_bib_text). Returns {field: times removed};
-    the file is only rewritten when something was removed."""
+    the file is only rewritten when something was removed.
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the .bib file. It is rewritten when something is removed.
+
+    Returns
+    -------
+    dict
+        How often each removed field occurred. Empty when the file was already clean.
+    """
     path = Path(path)
     if not path.exists():
         return {}
@@ -74,6 +100,16 @@ def load_references(path: str | Path) -> dict[str, dict]:
 
     Returns empty dict if the file doesn't exist (so the build can run before
     references.bib has been created).
+
+    Parameters
+    ----------
+    path : str | Path
+        Path of the file to read.
+
+    Returns
+    -------
+    dict
+        The fields of every entry, by citekey.
     """
     path = Path(path)
     if not path.exists():

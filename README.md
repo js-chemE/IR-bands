@@ -10,7 +10,7 @@ Interactive vibrational spectroscopy band atlas for CO₂ hydrogenation, publish
 
 Reads the annotated data files under `data/`, validates them against each other, and emits an interactive site. The band map is the centre of it, but the atlas also carries the theory behind the bands and a written specification of its own data model.
 
-On the **Band chart** you can:
+On the **Band Chart** you can:
 
 - Filter by a named set of chemical groups, or toggle groups one at a time; empty lanes collapse automatically
 - Switch the colour dimension (group, vibration type, atom family, evidence tier)
@@ -32,15 +32,15 @@ The Impressum links to two further pages rendered live from their own source mod
 | Layer | Technology |
 |-------|-----------|
 | Data pipeline | Python · `uv` |
-| Frontend | Svelte 4 · TypeScript · Vite |
+| Frontend | Svelte 5 · TypeScript · Vite 8 |
 | Charting | Observable Plot (`@observablehq/plot`) |
 | Formulae | KaTeX |
 | Hosting | GitHub Pages (served from `docs/`) |
 
 ## Prerequisites
 
-- **Python ≥ 3.11** with [uv](https://github.com/astral-sh/uv)
-- **Node.js ≥ 18** with npm
+- **Python ≥ 3.10** with [uv](https://github.com/astral-sh/uv)
+- **Node.js 20.19 or newer** (22 LTS recommended) with npm; Vite 8 needs it
 
 ## Setup
 
@@ -64,7 +64,7 @@ cd frontend && npm run build
 
 `docs/index.html` is what GitHub Pages serves. Both steps must run after any data or source change.
 
-Validation errors are printed before any file is written, so a failed build never leaves a half-written dataset. Warnings (a wavenumber outside its band's window, a claim with no sample state, an over-long description) are printed but do not fail the build.
+Validation errors are printed before anything is written to `docs/data/`, so a failed build never leaves a half-written dataset. The one file the build edits in place is `data/references.bib`: private Zotero fields (local paths, abstracts, tags) are stripped from it first. Warnings (a wavenumber outside its band's window, a claim with no sample state, an over-long description) are printed but do not fail the build.
 
 ## Development
 
@@ -100,7 +100,7 @@ Two principles run through all of it:
 
 Edit `data/bands.jsonc`. Required per band: `id`, `species`, `group`, `vibration` (an object with `category`, optionally `subtype` / `branch`), `atoms`, `wn_start`, `wn_end`. Usually wanted: `phase`, `topology`, `intensity`, `width`, `confidence`.
 
-One row per (band, paper) claim, never an average. A claim carries its own `wn`, `technique`, `state` (what was in the beam), `measured_on` (one or more surface keys) and a `note` for anything true of that paper alone. `laser_nm` records a Raman excitation line where the paper names one.
+One row per (band, paper) claim, never an average. A claim carries its own `wn`, `technique`, `medium` and `form` (what surrounded the species and how it was held), `measured_on` (one or more surface keys) and a `note` for anything true of that paper alone. `laser_nm` records a Raman excitation line where the paper names one.
 
 ```sh
 python build.py && cd frontend && npm run build
@@ -141,6 +141,8 @@ src/ir_bands/
   validate.py            ← every check the build fails or warns on
   derive.py              ← derived tags and fields, written back onto the data
   references.py          ← cleans references.bib, parses it
+  molecules3d.py         ← 3D geometry and normal modes for the vibration views
+  adsorbates.py          ← the adsorbed species among them, built from bond lengths and angles
   layout.py              ← lane assignment (a lookup into the authored lane
                             table) and sub-lane staggering across five slots
 

@@ -337,7 +337,7 @@
     ],
     selection: [
       { swatch: 'photon', text: 'IR: the dipole μ' },
-      { swatch: 'laser', text: 'Raman: the polarizability α, the cloud' },
+      { swatch: 'laser', text: 'Raman: the polarisability α, the cloud' },
     ],
   };
 
@@ -859,7 +859,7 @@
       {/if}
       <!-- Closed, the whole card is the button; open, only its × is. The role
            switches with it, which the a11y check cannot follow statically. -->
-      <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
+      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
       <div
         class="card"
         class:open={isOpen}

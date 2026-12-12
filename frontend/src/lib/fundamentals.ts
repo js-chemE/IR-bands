@@ -233,7 +233,7 @@ export const FUNDAMENTALS: Fundamental[] = [
         lines: ['I = \\sum_i m_i r_i^2', 'B = \\frac{h}{8\\pi^2 c I}'],
         note: 'I: the moment of inertia, from each atom’s mass mᵢ and its distance rᵢ from the axis. B: the rotational constant in cm⁻¹; a heavy or long molecule has a large I and a small B.',
       },
-      'Rotation is quantized like everything else in a molecule: a manifold of energy levels numbered J = 0, 1, 2 …, each holding 2J + 1 states, the ways the same turn can be oriented in space.',
+      'Rotation is quantised like everything else in a molecule: a manifold of energy levels numbered J = 0, 1, 2 …, each holding 2J + 1 states, the ways the same turn can be oriented in space.',
       {
         label: 'Rotational Levels of a Linear Molecule',
         lines: [
@@ -304,7 +304,7 @@ export const FUNDAMENTALS: Fundamental[] = [
         ],
         note: 'The adsorbate’s own atoms, the surface taken as fixed. CO on one metal atom: 6 modes instead of 1. Methoxy: 15 instead of 9.',
       },
-      'CO standing on one metal atom shows the full set. Besides the C–O stretch it has the metal–carbon stretch, the whole molecule bouncing against the metal, which was a translation along the surface normal; a frustrated rotation, the C–O axis tilting off the normal and back; and a frustrated translation, the whole molecule sliding sideways. Tilting and sliding can go either way across the surface, so each is a degenerate pair. The atlas places the metal–carbon stretch at 400–480 cm⁻¹, the frustrated rotation at 400–600 cm⁻¹ and the frustrated translation at 40–80 cm⁻¹.',
+      'CO standing on one metal atom shows the full set. Besides the C–O stretch it has the metal–carbon stretch, the whole molecule bouncing against the metal, which was a translation along the surface normal; a frustrated rotation, the C–O axis tilting off the normal and back; and a frustrated translation, the whole molecule sliding sideways. Tilting and sliding can go either way across the surface, so each is a degenerate pair. The atlas places the metal–carbon stretch at 400 to 480 cm⁻¹, the frustrated rotation at 400 to 600 cm⁻¹ and the frustrated translation at 40 to 80 cm⁻¹.',
       'They are soft because what holds them is the bond to the surface, weaker and far more easily bent than the bonds inside the molecule, and because the whole molecule moves, not one light atom. That puts them at or below the lower edge of the mid-infrared, 400 cm⁻¹ [@busca, p. 4], and often out of the spectrometer’s reach altogether.',
       'On a metal the surface selection rule decides which of them can be seen at all [@trenary, p. 54]. The metal–carbon stretch moves charge along the surface normal and can absorb. Tilting and sliding move it along the surface, where the field of reflected light is almost zero, so both are IR-inactive in reflection although they are real vibrations; the top row of the diagram marks which is which. Techniques that do not rely on the light’s field, such as inelastic neutron scattering, can still find them.',
       'The atlas tags these modes frustrated-mode. CO’s and methoxy’s are drawn and animated on the Vibration Modes view, where a held molecule’s symmetry analysis counts all 3N of its coordinates.',
@@ -489,7 +489,7 @@ export const FUNDAMENTALS: Fundamental[] = [
         tone: 'ir',
       },
       'Stretching C–O pulls the charges further apart, so the dipole grows and shrinks with the motion: IR-active, and one of the strongest bands there is. (CO is a special case at rest: its permanent dipole is tiny, about 0.1 D, and even points the other way; what the IR sees is how strongly it changes, and that is large.) Stretching N≡N changes nothing, because there is no dipole to change at any bond length; homonuclear diatomics such as H₂, N₂ and O₂ are IR-inactive [@busca, p. 5]. A permanent dipole is not needed either: CO₂ has none at rest, yet its asymmetric stretch and bend create one as they move.',
-      'On a metal the rule tightens. Reflected p-polarized light has an enhanced field along the surface normal and almost none along the surface, so reflection-absorption IR sees only vibrations whose dynamic dipole has a component along the normal [@trenary, p. 54]. A molecule standing up shows its stretch; the same molecule lying flat can disappear.',
+      'On a metal the rule tightens. Reflected p-polarised light has an enhanced field along the surface normal and almost none along the surface, so reflection-absorption IR sees only vibrations whose dynamic dipole has a component along the normal [@trenary, p. 54]. A molecule standing up shows its stretch; the same molecule lying flat can disappear.',
       {
         label: 'Surface dipole selection rule (metals)',
         lines: [
@@ -517,17 +517,17 @@ export const FUNDAMENTALS: Fundamental[] = [
       {
         label: 'Induced Dipole',
         lines: ['\\mu_\\mathrm{ind} = \\alpha \\, E'],
-        note: 'Proportional to the field, and gone when the field is. α, the polarizability, says how easily it happens: the next card. The Raman chapter writes μ(ind) as P [@moon, p. 77].',
+        note: 'Proportional to the field, and gone when the field is. α, the polarisability, says how easily it happens: the next card. The Raman chapter writes μ(ind) as P [@moon, p. 77].',
       },
-      'Any molecule gets one, with or without a dipole of its own. N₂ has none, yet it polarizes like any other. A permanent dipole is carried; an induced one is lent by the field and lasts only while the field acts.',
-      'The field can come from anything. Light is one. An ion is another, or a charged site on a surface: a cation polarizes a molecule adsorbed on it this way. So is the permanent dipole of a neighbour, and even the fleeting dipole of a neighbour’s own fluctuating cloud, which is what holds non-polar molecules together (the dispersion force). The bottom row of the diagram shows an ion and a neighbour’s dipole at work.',
+      'Any molecule gets one, with or without a dipole of its own. N₂ has none, yet it polarises like any other. A permanent dipole is carried; an induced one is lent by the field and lasts only while the field acts.',
+      'The field can come from anything. Light is one. An ion is another, or a charged site on a surface: a cation polarises a molecule adsorbed on it this way. So is the permanent dipole of a neighbour, and even the fleeting dipole of a neighbour’s own fluctuating cloud, which is what holds non-polar molecules together (the dispersion force). The bottom row of the diagram shows an ion and a neighbour’s dipole at work.',
       'Light is an electric field that swings back and forth, across the direction it travels. As it passes, the induced dipole swings with it at the light’s frequency, and an oscillating dipole radiates: the molecule sends light out in every direction. That is scattering, and it grows steeply with the frequency, with its fourth power [@stair, p. 132].',
       {
         label: 'Scattered intensity',
         lines: ['I \\propto \\nu^4 \\, |\\mu_\\mathrm{ind}|^2 = \\nu^4 \\, \\alpha^2 E_0^2'],
         note: 'ν: frequency of the light, so I ∝ (1/λ)⁴. Against a 785 nm laser, 532 nm scatters about 4.7 times as much and 244 nm over 100 times [@stair, p. 132].',
       },
-      'Almost all of that scattered light keeps the frequency of the light that made it. When a vibration changes how easily the cloud is pushed, a little of it does not: that is the Raman effect, and the subject of the Polarizability and Raman Spectroscopy cards.',
+      'Almost all of that scattered light keeps the frequency of the light that made it. When a vibration changes how easily the cloud is pushed, a little of it does not: that is the Raman effect, and the subject of the Polarisability and Raman Spectroscopy cards.',
     ],
     related: [
       { key: 'ir-inactive', why: 'No dipole of its own, yet one can be induced' },
@@ -547,14 +547,14 @@ export const FUNDAMENTALS: Fundamental[] = [
         note: 'The induced dipole per unit of field. The Induced Dipole card shows the dipole itself [@moon, p. 77].',
       },
       'The cloud of a linear molecule such as N₂ or CO₂ is not a sphere but elongated, with a circular cross-section: an ellipsoid [@moon, p. 77]. It gives more easily along the bond than across it, so α depends on the direction of the field, which makes it in full a tensor rather than a single number [@stair, p. 132]. That is the middle row.',
-      'Now let the molecule vibrate. If the size, shape or orientation of the ellipsoid changes with the motion, α changes with it [@moon, p. 77]. Stretching N≡N makes the cloud larger when the bond is long and smaller when it is short, so α follows the motion. N₂ has no dipole for the IR to drive, yet its polarizability changes, and that is the condition for Raman activity. That is the bottom row. Two clocks run there: the light’s field swings the cloud far faster than the nuclei move (for N₂ in visible light about eight times), so the cloud follows the light, and the vibration only sets how far each swing goes.',
+      'Now let the molecule vibrate. If the size, shape or orientation of the ellipsoid changes with the motion, α changes with it [@moon, p. 77]. Stretching N≡N makes the cloud larger when the bond is long and smaller when it is short, so α follows the motion. N₂ has no dipole for the IR to drive, yet its polarisability changes, and that is the condition for Raman activity. That is the bottom row. Two clocks run there: the light’s field swings the cloud far faster than the nuclei move (for N₂ in visible light about eight times), so the cloud follows the light, and the vibration only sets how far each swing goes.',
       {
         label: 'Raman condition',
         lines: [
           '\\alpha = \\alpha_0 + \\left(\\frac{\\partial \\alpha}{\\partial Q}\\right)_0 Q + \\dots',
           '\\left(\\frac{\\partial \\alpha}{\\partial Q}\\right)_0 \\neq 0',
         ],
-        note: 'α₀: the polarizability at rest; Q: the normal coordinate. Without the term linear in Q the vibration leaves no mark on the scattered light [@moon, p. 77].',
+        note: 'α₀: the polarisability at rest; Q: the normal coordinate. Without the term linear in Q the vibration leaves no mark on the scattered light [@moon, p. 77].',
         tone: 'raman',
       },
       'The asymmetric stretch of CO₂ is the opposite case, and not because CO₂ is hard to polarize: it is more polarizable than N₂. One C=O bond lengthens while the other shortens, so what the cloud gains on one side it loses on the other, and to first order α does not change at all. Symmetry makes it exact: the molecule pushed one way is the mirror image of the molecule pushed the other way, and mirror images have the same α. So α can only rise equally on both sides of rest, like the bottom of a bowl, never tilt; its slope at rest is zero and the mode is silent in Raman [@moon, p. 77]. In the symmetric stretch, both bonds long and both bonds short are two different molecules, their α differs, and the slope is there.',
@@ -618,7 +618,7 @@ export const FUNDAMENTALS: Fundamental[] = [
         note: 'In cm⁻¹; positive for Stokes, negative for anti-Stokes, and the same whichever laser is used [@moon, p. 77].',
         tone: 'raman',
       },
-      'Classically, the three lines come from the polarizability. The laser drives the electron cloud at ν₀, and a vibration that changes α modulates the induced dipole at νᵥ; the product of the two oscillations contains three frequencies [@moon, p. 77].',
+      'Classically, the three lines come from the polarisability. The laser drives the electron cloud at ν₀, and a vibration that changes α modulates the induced dipole at νᵥ; the product of the two oscillations contains three frequencies [@moon, p. 77].',
       {
         label: 'Why the scattered light carries the vibration',
         lines: [
@@ -795,7 +795,7 @@ export const FUNDAMENTALS: Fundamental[] = [
       {
         label: 'Raman scattering',
         lines: ['\\Delta v = \\pm 1', '\\left(\\frac{\\partial \\alpha}{\\partial Q}\\right)_0 \\neq 0'],
-        note: 'The polarizability α must change as the atoms move [@busca, p. 5] [@moon, p. 77].',
+        note: 'The polarisability α must change as the atoms move [@busca, p. 5] [@moon, p. 77].',
         tone: 'raman',
       },
       'Δv = ±1 holds for a harmonic oscillator in both and is relaxed by anharmonicity [@busca, pp. 4–5]. The second rule is where the two part: a mode that changes the dipole absorbs in the IR; one that changes only the polarizability is Raman-active and IR-inactive [@busca, p. 6].',
@@ -1007,7 +1007,7 @@ export const FUNDAMENTALS: Fundamental[] = [
         ],
         note: 'The characters and functions of Cotton’s table [@cotton, p. 429]. Water lies in the yz plane, as the 1955 report recommends for any planar C₂ᵥ molecule, with x perpendicular to the plane [@mulliken, p. 2002]. Herzberg and Cotton put it in xz instead and call the asymmetric stretch B₁ [@herzberg, p. 258] [@cotton, p. 324], and the report itself notes that most infrared work did the same [@mulliken, p. 2003]. Nothing about the molecule changes; only the names of two axes do.',
       },
-      'The table also says what the label decides. A mode is active in the infrared if it belongs to the same species as x, y or z, the components of the dipole moment [@cotton, p. 327]. It is active in Raman if it belongs to the same species as one of the squares or products, the components of the polarizability [@cotton, pp. 327–328]. Those species depend only on the point group, so they are worked out once for each group and printed with its table [@long, pp. 121–122]. In C₂ᵥ every species but A₂ absorbs and all four scatter, so all three of water’s modes are seen both ways.',
+      'The table also says what the label decides. A mode is active in the infrared if it belongs to the same species as x, y or z, the components of the dipole moment [@cotton, p. 327]. It is active in Raman if it belongs to the same species as one of the squares or products, the components of the polarisability [@cotton, pp. 327–328]. Those species depend only on the point group, so they are worked out once for each group and printed with its table [@long, pp. 121–122]. In C₂ᵥ every species but A₂ absorbs and all four scatter, so all three of water’s modes are seen both ways.',
       'In a group with a centre of inversion, x, y and z are all odd under it and every square or product is even, so no species can be both [@cotton, p. 338]. That is the mutual exclusion rule, read straight off the g and u [@busca, p. 5]. CO₂ is the textbook case: its symmetric stretch, Σ(g)⁺, is Raman-only, while its asymmetric stretch Σ(u)⁺ and its bend Π(u) are infrared-only [@long, pp. 39–41]. The lone Σ(g)⁺ stretch of H₂ or N₂ never absorbs at all. The second row of the diagram carries out the inversion on both of CO₂’s stretches.',
       'A degenerate species is two or three modes that the group forces to one wavenumber: an E pair of NH₃, a T₂ triple of CH₄. They are carried into one another by the operations, so the character is taken over the whole set rather than being ±1: under the identity it is 2 for E and 3 for T. Methane’s A₁ and E modes are Raman-only, its two T₂ modes are seen both ways [@cotton, pp. 335–336].',
       'The label also sets the order of Herzberg’s numbering: the modes are grouped by species, in the order of the character table, and within a species the highest wavenumber comes first [@herzberg, pp. 271–272]. That is why water’s asymmetric stretch is ν₃ although it lies highest: B₂ comes after A₁. It is also why a number belongs to one molecule and not to a motion: the O–H stretch is ν₁ of CH₃OH, but deuterate the hydroxyl and the O–D stretch falls below two C–H stretches of the same species, so in CH₃OD it is ν₃ [@Dinu.HowVibrationalNotations.2024, p. 684]. The atlas stores the label beside each mode on the Vibration Modes view.',

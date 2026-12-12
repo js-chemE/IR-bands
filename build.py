@@ -15,10 +15,12 @@ import shutil
 import sys
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from ir_bands.layout import assign_lanes, assign_sub_lanes
+from ir_bands.schema import Band
 from ir_bands.loader import (
     load_dataset,
     load_surfaces,
@@ -78,12 +80,21 @@ ELEMENTS_SRC = DATA_DIR / "elements.jsonc"
 TECHNIQUES_SRC = DATA_DIR / "techniques.jsonc"
 SPECIES_SRC = DATA_DIR / "species.jsonc"
 
-BANDS_OUT = DOCS_DATA / "bands.json"
-REFS_OUT = DOCS_DATA / "references.json"
-VIBRATIONS_OUT = DOCS_DATA / "vibrations.json"
-TAGS_OUT = DOCS_DATA / "tags.json"
 
-def _band_to_dict(b) -> dict:
+
+def _shown(path: Path) -> str:
+    """Path as the build log prints it: relative to the repo where it lies inside."""
+    return str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path)
+
+
+def _warn(warnings: list[str]) -> None:
+    """Print each build warning to stderr."""
+    for w in warnings:
+        print(f"  ⚠ {w}", file=sys.stderr)
+
+
+def _band_to_dict(b: Band) -> dict[str, Any]:
+    """One band as the frontend reads it, with the computed window added."""
     d = asdict(b)
     d.pop("pair", None)       # internal lane-assignment field, not needed by frontend
     d["wn_min"] = b.wn_min    # computed properties: convenient for frontend
@@ -92,8 +103,31 @@ def _band_to_dict(b) -> dict:
 
 
 
-def main() -> int:
-    DOCS_DATA.mkdir(parents=True, exist_ok=True)
+def main(docs_data: Path = DOCS_DATA) -> int:
+    """Run the data build: load, validate, derive, write the JSON files.
+
+    Parameters
+    ----------
+    docs_data : Path, default DOCS_DATA
+        Folder the JSON files and the copies of the sources are written to.
+        The tests pass a temporary folder, so they never touch docs/data.
+
+    Returns
+    -------
+    int
+        Exit code, 0 on success.
+
+    Raises
+    ------
+    ValueError
+        If the data fails validation. Nothing has been written to
+        `docs_data` at that point.
+    """
+    docs_data.mkdir(parents=True, exist_ok=True)
+    bands_out = docs_data / "bands.json"
+    refs_out = docs_data / "references.json"
+    vibrations_out = docs_data / "vibrations.json"
+    tags_out = docs_data / "tags.json"
 
     print(f"→ Loading references from {REFS_SRC.relative_to(ROOT)}")
     # A fresh Zotero paste carries local paths, private tags and abstracts;
@@ -114,8 +148,7 @@ def main() -> int:
     print(f"→ Loading surfaces from {SURFACES_SRC.relative_to(ROOT)}")
     elements = load_elements(ELEMENTS_SRC)
     surfaces = load_surfaces(SURFACES_SRC, elements)
-    for w in surface_warnings(surfaces):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(surface_warnings(surfaces))
     levels = {lv: sum(1 for s in surfaces.values() if s.level == lv)
               for lv in ("site", "material")}
     print(f"  {len(surfaces)} surfaces ("
@@ -138,30 +171,24 @@ def main() -> int:
 
     validate_dataset(dataset, references=references)
     # Each claim's two element sets, from the surfaces it names.
-    for w in derive_claim_elements(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(derive_claim_elements(dataset))
 
     fermi_warnings = tag_fermi_pairs(dataset)
-    for w in fermi_warnings:
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(fermi_warnings)
 
     branch_warnings = tag_branch_groups(dataset)
-    for w in branch_warnings:
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(branch_warnings)
 
     # One vibration, several branches: the mode link is written once and
     # shared, rather than repeated on every letter and forgotten on some.
-    for w in share_branch_modes(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(share_branch_modes(dataset))
 
     # Degeneracy is authored on the mode and inherited by everything built on
     # it: an overtone of a degenerate bend is degenerate too.
-    for w in spread_degeneracy(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(spread_degeneracy(dataset))
 
     isotopologue_warnings = tag_isotopologues(dataset)
-    for w in isotopologue_warnings:
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(isotopologue_warnings)
 
     # Fields first, tags derived from them: technique -> "drifts"/"infrared"/
     # "computational". The phase is deliberately not one of them: a band has
@@ -169,21 +196,16 @@ def main() -> int:
     # and bubble up in the frontend. Band.phase is only checked against them.
     tag_techniques(dataset)
     # laser_nm -> the "514.5 nm" chip, coloured from the light in the frontend.
-    for w in tag_lasers(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(tag_lasers(dataset))
     # scattering -> "stokes" / "anti-stokes": which side of that line.
-    for w in tag_scattering(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(tag_scattering(dataset))
     # medium -> "in gas" / "in liquid" / ..., form -> "adsorbed" / "free" / ...
     # These are the only phase tags there are; a band shows the union of its
     # claims'.
-    for w in tag_phases(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
-    for w in check_phase(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(tag_phases(dataset))
+    _warn(check_phase(dataset))
     # The branch letters against the evidence: P/R are infrared, O/S Raman.
-    for w in check_branches(dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(check_branches(dataset))
     # Runs after the overtone/based_on-bearing bands are known, since it is
     # defined by what a band is not.
     tag_fundamentals(dataset)
@@ -201,10 +223,8 @@ def main() -> int:
     print(f"  {len(vibrations.molecules)} molecules, {n_modes} modes")
     # Before validate_vibrations, which back-fills vibration_modes onto
     # overtones and isotopologues: those must not inherit a parent's label.
-    for w in derive_band_symmetry(vibrations, dataset):
-        print(f"  ⚠ {w}", file=sys.stderr)
-    for w in validate_vibrations(vibrations, dataset, references=references):
-        print(f"  ⚠ {w}", file=sys.stderr)
+    _warn(derive_band_symmetry(vibrations, dataset))
+    _warn(validate_vibrations(vibrations, dataset, references=references))
 
     print(f"→ Loading tags from {TAGS_SRC.relative_to(ROOT)}")
     tags = load_tags(TAGS_SRC)
@@ -226,52 +246,52 @@ def main() -> int:
         "techniques": techniques,
         "bands": [_band_to_dict(b) for b in dataset.bands],
     }
-    BANDS_OUT.write_text(
+    bands_out.write_text(
         json.dumps(bands_payload, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    print(f"✓ Wrote {BANDS_OUT.relative_to(ROOT)} ({BANDS_OUT.stat().st_size:,} bytes)")
+    print(f"✓ Wrote {_shown(bands_out)} ({bands_out.stat().st_size:,} bytes)")
 
-    REFS_OUT.write_text(
+    refs_out.write_text(
         json.dumps(references, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    print(f"✓ Wrote {REFS_OUT.relative_to(ROOT)} ({REFS_OUT.stat().st_size:,} bytes)")
+    print(f"✓ Wrote {_shown(refs_out)} ({refs_out.stat().st_size:,} bytes)")
 
     vibrations_payload = {
         "molecules": [asdict(m) for m in vibrations.molecules],
     }
-    VIBRATIONS_OUT.write_text(
+    vibrations_out.write_text(
         json.dumps(vibrations_payload, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    print(f"✓ Wrote {VIBRATIONS_OUT.relative_to(ROOT)} ({VIBRATIONS_OUT.stat().st_size:,} bytes)")
+    print(f"✓ Wrote {_shown(vibrations_out)} ({vibrations_out.stat().st_size:,} bytes)")
 
-    TAGS_OUT.write_text(
+    tags_out.write_text(
         json.dumps(tags, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    print(f"✓ Wrote {TAGS_OUT.relative_to(ROOT)} ({TAGS_OUT.stat().st_size:,} bytes)")
+    print(f"✓ Wrote {_shown(tags_out)} ({tags_out.stat().st_size:,} bytes)")
 
     # Copy source files so the frontend can offer them as downloads.
     for src, dst in [
-        (BANDS_SRC, DOCS_DATA / "bands.jsonc"),
-        (VIBRATIONS_SRC, DOCS_DATA / "vibrations.jsonc"),
-        (REFS_SRC, DOCS_DATA / "references.bib"),
-        (TAGS_SRC, DOCS_DATA / "tags.jsonc"),
-        (SURFACES_SRC, DOCS_DATA / "surfaces.jsonc"),
-        (SPECIES_SRC, DOCS_DATA / "species.jsonc"),
-        (ELEMENTS_SRC, DOCS_DATA / "elements.jsonc"),
-        (TECHNIQUES_SRC, DOCS_DATA / "techniques.jsonc"),
+        (BANDS_SRC, docs_data / "bands.jsonc"),
+        (VIBRATIONS_SRC, docs_data / "vibrations.jsonc"),
+        (REFS_SRC, docs_data / "references.bib"),
+        (TAGS_SRC, docs_data / "tags.jsonc"),
+        (SURFACES_SRC, docs_data / "surfaces.jsonc"),
+        (SPECIES_SRC, docs_data / "species.jsonc"),
+        (ELEMENTS_SRC, docs_data / "elements.jsonc"),
+        (TECHNIQUES_SRC, docs_data / "techniques.jsonc"),
     ]:
         shutil.copy(src, dst)
-        print(f"✓ Copied {src.relative_to(ROOT)} → {dst.relative_to(ROOT)}")
+        print(f"✓ Copied {src.relative_to(ROOT)} → {_shown(dst)}")
 
     # The 3D molecules for the vibration animations (CCCBDB geometry and
     # normal modes); see data/molecules3d.jsonc. Standalone too:
     #   python src/ir_bands/molecules3d.py
     from ir_bands import molecules3d
-    molecules3d.main()
+    molecules3d.main(docs_data / "molecules3d.json")
 
     print("→ Run  cd frontend && npm run build  to generate docs/index.html")
 

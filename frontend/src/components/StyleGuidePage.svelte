@@ -14,26 +14,26 @@
   export const SECTIONS: SgSection[] = [
     { id: 'general',      label: '1 · General', part: true },
     { id: 'typography',   label: 'Typography' },
-    { id: 'color',        label: 'Colour tokens' },
-    { id: 'colormaps',    label: 'Data colormaps' },
-    { id: 'shape',        label: 'Shape & layout' },
-    { id: 'display',      label: 'Screens & presenting' },
-    { id: 'bandchart',    label: '2 · Band chart', part: true },
-    { id: 'chart-layout', label: 'Chart layout & marks' },
-    { id: 'links',        label: 'Band relationships' },
-    { id: 'tooltip',      label: 'Tooltip anatomy' },
-    { id: 'looks',        label: 'Looks a band takes' },
-    { id: 'legend',       label: 'Legend & tag chips' },
-    { id: 'contentrules', label: '3 · Content rules', part: true },
-    { id: 'voice',        label: 'Voice & register' },
-    { id: 'limits',       label: 'Length limits' },
+    { id: 'color',        label: 'Colour Tokens' },
+    { id: 'colormaps',    label: 'Data Colormaps' },
+    { id: 'shape',        label: 'Shape & Layout' },
+    { id: 'display',      label: 'Screens & Presenting' },
+    { id: 'bandchart',    label: '2 · Band Chart', part: true },
+    { id: 'chart-layout', label: 'Chart Layout & Marks' },
+    { id: 'links',        label: 'Band Relationships' },
+    { id: 'tooltip',      label: 'Tooltip Anatomy' },
+    { id: 'looks',        label: 'Looks a Band Takes' },
+    { id: 'legend',       label: 'Legend & Tag Chips' },
+    { id: 'contentrules', label: '3 · Content Rules', part: true },
+    { id: 'voice',        label: 'Voice & Register' },
+    { id: 'limits',       label: 'Length Limits' },
     { id: 'notation',     label: 'Notation' },
-    { id: 'fields',       label: 'Fields & vocabularies' },
+    { id: 'fields',       label: 'Fields & Vocabularies' },
     { id: 'pages',        label: '4 · Pages', part: true },
-    { id: 'knowledgepage', label: 'Knowledge page' },
-    { id: 'datasetpage',  label: 'Dataset page' },
-    { id: 'drawing',      label: 'Drawing molecules' },
-    { id: 'guides',       label: 'The other guides' },
+    { id: 'knowledgepage', label: 'Knowledge Page' },
+    { id: 'datasetpage',  label: 'Dataset Page' },
+    { id: 'drawing',      label: 'Drawing Molecules' },
+    { id: 'guides',       label: 'The Other Guides' },
   ];
 </script>
 
@@ -244,7 +244,7 @@
     { src: 'C<sub>2v</sub>', verdict: 'exception',
       why: 'Point group: the subscript is a letter, so this field is HTML and rendered as HTML. Note what the plain-text path can do with it.' },
     { src: '<em>metallic</em> Cu', verdict: 'bad',
-      why: 'Emphasis markup survives on the References page and is stripped in the tooltip: the same sentence reads differently in two places.' },
+      why: 'Emphasis markup prints as literal tags on the References page and is stripped in the tooltip: the same sentence reads differently in two places.' },
     { src: 'ν_as at 1605 cm⁻¹', verdict: 'bad',
       why: 'An underscore is a subscript nobody typed. Nothing converts it, so it stays broken on every surface: write νₐₛ.' },
     { src: 'see co_gemdi_sym_2035', verdict: 'ok',
@@ -270,7 +270,7 @@
 </script>
 
 <main class="content" bind:this={root}>
-  <h1 class="page-title">Style guide</h1>
+  <h1 class="page-title">Style Guide</h1>
 
   <p class="lede">
     One source of truth: <code>frontend/src/lib/tokens.ts</code>. Every colour, type
@@ -369,7 +369,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="color" data-sg-section="color">
-        <h3>Colour tokens</h3>
+        <h3>Colour Tokens</h3>
         <p>
           Tokens are named by role, never by hue. Before adding a colour, check
           whether an existing role already means what you mean: a second warm grey
@@ -418,7 +418,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="colormaps" data-sg-section="colormaps">
-        <h3>Data colormaps</h3>
+        <h3>Data Colormaps</h3>
         <p>
           Colour that carries meaning, kept apart from the chrome palette. A reader
           should be able to learn one of these scales once and trust it on every
@@ -496,7 +496,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="shape" data-sg-section="shape">
-        <h3>Shape, depth and rhythm</h3>
+        <h3>Shape, Depth and Rhythm</h3>
         <p>
           Four radii, three elevations, six spacing steps. Each is picked by role,
           the same way colours are: a pill takes <code>--radius-sm</code> because it
@@ -509,7 +509,7 @@
       </section>
 
       <section class="section" id="layout-rules">
-        <h3>Page layout</h3>
+        <h3>Page Layout</h3>
         <table class="spec-table">
           <tbody>
             {#each Object.entries(PAGE_LAYOUT) as [name, t]}
@@ -575,7 +575,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="display" data-sg-section="display">
-        <h3>Screens the atlas is read on</h3>
+        <h3>Screens the Atlas Is Read On</h3>
         <p>
           Three of them, and the difference between them is how much room the
           content was given, never how wide the window happens to be. The shell
@@ -603,7 +603,7 @@
       </section>
 
       <section class="section" id="presenting">
-        <h3>Presenting to a room</h3>
+        <h3>Presenting to a Room</h3>
         <p>
           A lecture theatre poses a problem of angular size, not of information
           density: the projector is too small for the room and everything on it
@@ -679,7 +679,7 @@
   <hr class="part-cut" />
 
   <!-- ══════════════════════════ 2 · BAND CHART ══════════════════════════ -->
-  <h2 class="part" id="bandchart" data-sg-section="bandchart">2 &middot; Band chart</h2>
+  <h2 class="part" id="bandchart" data-sg-section="bandchart">2 &middot; Band Chart</h2>
   <p class="part-sub">
     Everything above applies here too. This part adds the chart's own layout and
     the tooltip anatomy. What may go inside those slots is part 3.
@@ -689,7 +689,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="chart-layout" data-sg-section="chart-layout">
-        <h3>Chart layout</h3>
+        <h3>Chart Layout</h3>
         <p>
           Bands are packed into lanes by the <code>lanes</code> table, which names the
           groups sharing each row. Overlaps inside a lane stagger into sub-lanes
@@ -708,7 +708,7 @@
       </section>
 
       <section class="section" id="marks">
-        <h3>How a band is drawn</h3>
+        <h3>How a Band Is Drawn</h3>
         <p>
           The fill is the only thing that changes with the selected colour
           dimension. Geometry and texture never encode a category, so a band keeps
@@ -787,7 +787,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="links" data-sg-section="links">
-        <h3>Band relationships</h3>
+        <h3>Band Relationships</h3>
         <p>
           Four kinds of link exist between bands, and each one is a different
           claim. They are drawn only while a band is hovered or pinned, so the
@@ -840,7 +840,7 @@
           </tbody>
         </table>
 
-        <h4>Authoring a parent link</h4>
+        <h4>Authoring a Parent Link</h4>
         <ul class="rules">
           <li>Point at a specific band with <code>band_id</code> when the parent vibration has one reported position.</li>
           <li>Point at a <code>branch_group</code> instead when the parent is itself split into branches: a combination built from ν₃ is built from ν₃ whichever branch a paper happened to read.</li>
@@ -849,7 +849,7 @@
           <li>Never point a child at itself, and never invent a parent to justify a band whose claim is uncertain. That is what <code>confidence</code> is for.</li>
         </ul>
 
-        <h4>Why the shapes differ</h4>
+        <h4>Why the Shapes Differ</h4>
         <p>
           A straight line reads as "these are the same thing, split"; a bracket
           reads as "these two are coupled"; an arc reads as "this one is built
@@ -924,7 +924,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="tooltip" data-sg-section="tooltip">
-        <h3>Tooltip anatomy</h3>
+        <h3>Tooltip Anatomy</h3>
         <p>
           The replica on the right is built from the same tokens as the real
           tooltip, and each slot is filled with a description of itself: what it is,
@@ -953,7 +953,7 @@
           </tbody>
         </table>
       
-        <h3>Where a band's detail goes</h3>
+        <h3>Where a Band's Detail Goes</h3>
         <p>
           Two looks, one card. A <strong>hover</strong> floats it beside the
           pointer and keeps it quiet: the name, the range, the tags, the
@@ -1026,7 +1026,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="looks" data-sg-section="looks">
-        <h3>Looks a band takes</h3>
+        <h3>Looks a Band Takes</h3>
         <p>
           Three things change how a band is drawn without changing where it
           sits. All three are <strong>about the band or the evidence behind
@@ -1116,7 +1116,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="legend" data-sg-section="legend">
-        <h3>Legend &amp; tag chips</h3>
+        <h3>Legend &amp; Tag Chips</h3>
         <p>
           Every tag has a <strong>role</strong>, and the roles have one
           declared order (<code>TAG_ROLE_ORDER</code> in
@@ -1145,7 +1145,7 @@
           are facts about one experiment.
         </p>
 
-        <h4>Colour, sparingly</h4>
+        <h4>Colour, Sparingly</h4>
         <p>
           Most chips are the neutral grey pill. A tag gets a colour only where
           it earns one, and the caveat role is the single exception that is
@@ -1153,7 +1153,7 @@
           as a warning at a glance rather than after being looked up.
         </p>
 
-        <h4>The chip no vocabulary can hold</h4>
+        <h4>The Chip No Vocabulary Can Hold</h4>
         <p>
           A Raman excitation wavelength is a number, not a member of a closed
           list, so it cannot live in <code>TAG_STYLES</code>. It is matched by
@@ -1202,7 +1202,7 @@
   </div>
 
   <!-- ══════════════════════════ 3 · CONTENT RULES ══════════════════════════ -->
-  <h2 class="part" id="contentrules" data-sg-section="contentrules">3 &middot; Content rules</h2>
+  <h2 class="part" id="contentrules" data-sg-section="contentrules">3 &middot; Content Rules</h2>
   <p class="part-sub">
     What may go into a band entry, and how long it may be. These fields surface in
     more than one place, the chart tooltip, the References page and the vibration
@@ -1214,7 +1214,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="voice" data-sg-section="voice">
-        <h3>Voice &amp; register</h3>
+        <h3>Voice &amp; Register</h3>
         <p>
           The default is the register of the literature this atlas is built
           out of: scientific, professional, and written as though a referee
@@ -1229,7 +1229,7 @@
           <li><strong>No salesmanship.</strong> Nothing here is powerful, elegant or exciting. The chemistry is interesting enough without being told it is.</li>
         </ul>
 
-        <h4>Where it loosens, and how far</h4>
+        <h4>Where It Loosens, and How Far</h4>
         <p>
           This is a website and not a manuscript, so the register is allowed
           to breathe. Two places in particular:
@@ -1284,7 +1284,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="limits" data-sg-section="limits">
-        <h3>Length limits</h3>
+        <h3>Length Limits</h3>
         <p>
           Length limits are the hard part of this guide, because the tooltip is
           300px wide and read while hovering. <code>build.py</code> counts the words
@@ -1348,12 +1348,12 @@
           The reason is not taste. The same string is rendered two different ways:
           the chart tooltip is plain text and runs everything through
           <code>htmlToUnicode()</code>, which converts sub/sup tags and strips
-          every other tag, while the References page and the mode panel render
-          tags for real. Unicode is the only notation that survives both
-          untouched.
+          every other tag, while the References page and the mode panel print the
+          string as written, tags included. Unicode is the only notation that
+          survives both untouched.
         </p>
 
-        <h4>The one exception</h4>
+        <h4>The One Exception</h4>
         <p>
           Unicode has subscripts for every digit but only for a handful of
           letters, and the missing ones (g, u, v, d…) are exactly the letters
@@ -1462,8 +1462,8 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="fields" data-sg-section="fields">
-        <h3>Fields &amp; vocabularies</h3>
-        <h4>Which field takes what</h4>
+        <h3>Fields &amp; Vocabularies</h3>
+        <h4>Which Field Takes What</h4>
         <table class="spec-table">
           <tbody>
             <tr><th>short</th><td class="spec-val">a few words</td><td>The label a reader scans. No sentence, no full stop.</td></tr>
@@ -1491,7 +1491,7 @@
           </div>
         {/each}
 
-        <h4>Structural rules</h4>
+        <h4>Structural Rules</h4>
         <ul class="rules">
           <li>Band IDs are append-only. Renaming one breaks every <code>based_on</code> that points at it.</li>
           <li>An isotopologue gets its own band entry with <code>isotopologue_of</code> and an <code>isotope</code> label. Never hide its wavenumber in the parent's citation. The link is one step, child to parent, never a chain.</li>
@@ -1553,7 +1553,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="knowledgepage" data-sg-section="knowledgepage">
-        <h3>Knowledge page</h3>
+        <h3>Knowledge Page</h3>
         <p>
           Rows of cards, every card the size of a home page card
           (<code>CARD_LAYOUT</code>: {CARD_LAYOUT.width}px wide, at least
@@ -1564,7 +1564,7 @@
           reconstructed from superscripts.
         </p>
 
-        <h4>A closed card</h4>
+        <h4>A Closed Card</h4>
         <p>
           Always the same three parts, in this order, and always the same size
           so a row of them lines up: the diagram bled to the card's edges, then
@@ -1581,7 +1581,7 @@
           </tbody>
         </table>
 
-        <h4>What an opened card must have</h4>
+        <h4>What an Opened Card Must Have</h4>
         <p>
           Two things, and only their place is fixed: <strong>related</strong>
           and <strong>references</strong>, in that order, at the bottom. A card
@@ -1603,7 +1603,7 @@
           before any prose at all, it takes that instead.
         </p>
 
-        <h4>The flow, where a card uses one</h4>
+        <h4>The Flow, Where a Card Uses One</h4>
         <p>
           The diagram and every callout <code>float: left; clear: left</code>
           into a column of their own and the prose runs past them, taking the
@@ -1635,7 +1635,7 @@
           card readable on a phone without anything being measured.
         </p>
 
-        <h4>What a card's diagram looks like</h4>
+        <h4>What a Card's Diagram Looks Like</h4>
         <p>
           A technical drawing rather than an illustration: thin clean lines,
           the construction geometry left visible, one small face for every
@@ -1645,7 +1645,7 @@
           in <a href="#drawing">Drawing molecules &amp; atoms</a>.
         </p>
 
-        <h4>A diagram has two layouts, not one scaled up</h4>
+        <h4>A Diagram Has Two Layouts, Not One Scaled Up</h4>
         <p>
           A finished card's diagram is its own component with a small viewBox
           for the card (220 &times; 100) and a much larger one for the opened
@@ -1715,7 +1715,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="datasetpage" data-sg-section="datasetpage">
-        <h3>Dataset page</h3>
+        <h3>Dataset Page</h3>
         <p>
           What the atlas holds <em>and</em> how it is put together, in two
           views chosen from the sidebar. It renders itself out of
@@ -1731,7 +1731,7 @@
           </tbody>
         </table>
 
-        <h4>Status is the spine</h4>
+        <h4>Status Is the Spine</h4>
         <p>
           Every entity carries how real it is, and the map is coloured by it.
           The point of the scale is to make the weak links visible rather than
@@ -1790,7 +1790,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="drawing" data-sg-section="drawing">
-        <h3>Drawing molecules &amp; atoms</h3>
+        <h3>Drawing Molecules &amp; Atoms</h3>
         <p>
           Molecules are drawn in three places. The Vibration Modes viewer and
           the mode panel draw the computed 3D model in
@@ -1801,7 +1801,7 @@
           redraws a molecule by hand.
         </p>
 
-        <h4>Colour and size</h4>
+        <h4>Colour and Size</h4>
         <p>
           CPK colours, and radii that are the real single-bond covalent radii
           in picometres rather than arbitrary circles, so a hydrogen is
@@ -1822,7 +1822,7 @@
           <li><strong>Out of the page is a size pulse.</strong> A flat drawing cannot show a displacement towards the reader, so those vectors carry a <code>scale</code> instead and the atoms grow and shrink. CO₂'s second bend component is the worked case.</li>
         </ul>
 
-        <h4>A still molecule still says what it does</h4>
+        <h4>A Still Molecule Still Says What It Does</h4>
         <p>
           A molecule that is not moving carries faint grey arrows along its own
           displacement vectors, and loses them as soon as it starts moving, so
@@ -1831,7 +1831,7 @@
           arrows and lets its caption say the motion leaves the page.
         </p>
 
-        <h4>The drawing style: a technical drawing, not an illustration</h4>
+        <h4>The Drawing Style: A Technical Drawing, Not an Illustration</h4>
         <p>
           The reference is an old architectural plate on parchment: thin clean
           lines, construction geometry left visible, and everything labelled
@@ -1856,7 +1856,7 @@
           a lighter colour before a thinner line, and never for a thicker one.
         </p>
 
-        <h4>Labels: one face, one size, four inks</h4>
+        <h4>Labels: One Face, One Size, Four Inks</h4>
         <p>
           Every label in every diagram is set in the code face
           (<code>--t-code-ff</code>) at <code>--t-code-size</code>, never
@@ -1868,7 +1868,7 @@
           bigger label needs fewer labels.
         </p>
 
-        <h4>Perspective and construction geometry</h4>
+        <h4>Perspective and Construction Geometry</h4>
         <p>
           Where a diagram needs depth it goes through
           <code>components/knowledge/view3d.ts</code>: turn a point, then
@@ -1879,7 +1879,7 @@
           a hairline rule under a small table of counts.
         </p>
 
-        <h4>The cards to copy</h4>
+        <h4>The Cards to Copy</h4>
         <p>
           These are drawn and revised, and a new diagram should look as though
           it came from the same hand. Match them rather than inventing a
@@ -1888,7 +1888,7 @@
         </p>
         <ul class="plain-list">
           <li><strong>Molecular Motion, all of it:</strong> Normal Modes (the expanded state especially), Vibration Modes, Rotation Modes, Translation Modes, Frustrated Motion.</li>
-          <li><strong>Light&ndash;Matter Interaction, except the Lambert&ndash;Beer Law:</strong> Where the Radiation Goes, Vibrational Excitation, Dipole Moment, Induced Dipole, Polarizability.</li>
+          <li><strong>Light&ndash;Matter Interaction, except the Lambert&ndash;Beer Law:</strong> Where the Radiation Goes, Vibrational Excitation, Dipole Moment, Induced Dipole, Polarisability.</li>
           <li><strong>Spectroscopy, through Selection Rules:</strong> IR Spectroscopy, Raman Spectroscopy, Spectral Units, Spectral Representations, Selection Rules.</li>
         </ul>
         <p>
@@ -1960,7 +1960,7 @@
   <div class="spread">
     <div class="explain">
       <section class="section" id="guides" data-sg-section="guides">
-        <h3>The other guides</h3>
+        <h3>The Other Guides</h3>
         <p>
           This guide covers what the interface looks like. Two others cover the
           rest, and all three are modules the pages render themselves out of,

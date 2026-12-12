@@ -261,19 +261,19 @@
      sidebar is open, as the home page's own symbols while it is collapsed.
      The rail is only readable because the reader has already met those
      symbols on the cards, which is why both draw the same component. */
-  type NavItem = { page: Page; label: string; icon: ComponentProps<Icon>['name']; accent?: string };
+  type NavItem = { page: Page; label: string; icon: ComponentProps<typeof Icon>['name']; accent?: string };
   const NAV: NavItem[] = [
     { page: 'home',       label: 'Home',       icon: 'home' },
     { page: 'knowledge',  label: 'Knowledge',  icon: 'knowledge',  accent: 'green' },
-    { page: 'chart',      label: 'Band chart', icon: 'chart',      accent: 'blue' },
+    { page: 'chart',      label: 'Band Chart', icon: 'chart',      accent: 'blue' },
     { page: 'references', label: 'References', icon: 'references', accent: 'amber' },
     { page: 'datamodel',  label: 'Dataset',    icon: 'dataset',    accent: 'red' },
     { page: 'impressum',  label: 'Impressum',  icon: 'impressum' },
   ];
   /* The two guides have no permanent entry; they appear while open. */
   const EXTRA_NAV: NavItem[] = [
-    { page: 'styleguide',  label: 'Style guide',  icon: 'styleguide' },
-    { page: 'sourceguide', label: 'Source guide', icon: 'sourceguide' },
+    { page: 'styleguide',  label: 'Style Guide',  icon: 'styleguide' },
+    { page: 'sourceguide', label: 'Source Guide', icon: 'sourceguide' },
   ];
 
   onMount(async () => {
@@ -421,7 +421,7 @@
 {:else if $dataset}
     <!-- ── Sidebar (collapsible) ── -->
     {#if narrow && drawerOpen}
-      <!-- svelte-ignore a11y-click-events-have-key-events a11y-no-static-element-interactions -->
+      <!-- svelte-ignore a11y_click_events_have_key_events a11y_no_static_element_interactions -->
       <div class="drawer-backdrop" on:click={() => (drawerOpen = false)}></div>
     {/if}
 
@@ -442,7 +442,7 @@
         <!-- collapsed: mini page indicator buttons -->
         <div class="collapsed-page-nav">
           {#each [...NAV, ...EXTRA_NAV.filter(e => page === e.page)] as n (n.page)}
-            <!-- svelte-ignore a11y-no-static-element-interactions -->
+            <!-- svelte-ignore a11y_no_static_element_interactions -->
             <div class="mini-btn-wrap"
               on:mouseenter={() => openFly('nav:' + n.page)}
               on:mouseleave={closeFly}
