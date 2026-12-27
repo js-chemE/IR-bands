@@ -22,4 +22,4 @@ The locked system. This project already has a design system; any design work rea
 ## Writing
 - Headers in Title Case through `lib/titleCase.ts`; formula, symbol and unit case untouched (`CO₂`, `ν₁`, `kT`).
 - Axis labels `quantity / unit`, units in power notation, no em dashes.
-- Full rules: `DEVELOPMENT.md`, section Design system.
+- Full rules: `AGENTS.md`, section Design system.
